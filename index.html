@@ -7,17 +7,17 @@
 <meta name="theme-color" content="#edf0f3">
 <link rel="icon" href="data:,">
 <title>KlipLabs — AI Video Clipper Versi Kita</title>
-<meta name="kliplabs-web-version" content="2026.12.21.0009">
+<meta name="kliplabs-web-version" content="2026.12.21.0033">
 <script>
 /* Penanda versi bundle web. APK KlipLabs membaca ini (window.KLIPLABS_WEB_VERSION
    atau meta di atas) untuk membandingkan bundle yang terpasang dengan yang
    terbaru, lalu mengunduh bundle web baru saja — tanpa install ulang APK.
    String versi sengaja bisa diurutkan apa adanya: YYYY.MM.DD.HHMM (WITA). */
-window.KLIPLABS_WEB_VERSION="2026.12.21.0009";
+window.KLIPLABS_WEB_VERSION="2026.12.21.0033";
 window.KLIPLABS_WEB_BUILD={
-  version:"2026.12.21.0009",
-  builtAt:"2026-12-21T00:09:00+08:00",
-  notes:"Caption mengikuti video yang di-upload: semua teks demo dan teks video sebelumnya dibersihkan saat video user dimuat, caption karaoke dibangun dari transkrip videomu sendiri dengan timestamp asli (SRT/VTT/[00:12]), tulisan manual bisa dipulihkan, dan pratinjau YouTube memakai thumbnail dengan tombol putar supaya Error 153 tidak tampil di APK."
+  version:"2026.12.21.0033",
+  builtAt:"2026-12-21T00:33:00+08:00",
+  notes:"Auto caption dari suara video: satu klik mendengarkan voice over videomu langsung di perangkat dengan Whisper (model sekitar 90 MB diunduh sekali lalu tersimpan di cache, audio tidak keluar HP), caption karaokenya mengikuti timestamp suara asli dan tiap baris bisa diketuk serta diedit. Key OpenAI atau ElevenLabs sesi jadi jalur alternatif yang minta konfirmasi dulu, server Whisper milikmu tetap ada, dan caption manual serta pembersihan teks demo tidak berubah."
 };
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -501,6 +501,15 @@ nav.bottom button.on .nl{display:inline}
 .cue .cue-x{font-size:13.5px;line-height:1.45;min-width:0}
 .cue.out{opacity:.55}
 .cue.on{background:#fff0bf;box-shadow:inset 0 0 0 1.5px var(--y2)}
+.cue .cue-main{display:flex;gap:11px;align-items:baseline;text-align:left;background:none;border:0;padding:0;flex:1;min-width:0;min-height:24px}
+.cue .cue-edit{flex:none;background:#fff;border:0;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:800;min-height:32px;color:var(--ink)}
+.cue .cue-form{display:grid;gap:8px;flex:1;min-width:0}
+.cue .cue-form input{width:100%;min-height:44px}
+.autocap{background:#eef6ff;border-radius:20px;padding:16px;margin-bottom:16px}
+.autocap h3{margin:0 0 6px;font-size:16px}
+.autocap .progress{margin-top:12px}
+.autocap-stage{font-size:13px;font-weight:700;margin-top:10px}
+.autocap-stage:empty{margin:0}
 </style>
 </head>
 <body>
@@ -894,6 +903,39 @@ nav.bottom button.on .nl{display:inline}
         <div class="panel-head"><span class="no">04</span><h2>Caption video ini</h2><span class="sub" id="caption-sub">dari transkripmu sendiri</span></div>
         <div id="caption-status" role="status" aria-live="polite"></div>
         <div id="text-restore"></div>
+        <div class="autocap" id="autocap-panel">
+          <h3>Auto caption dari suara video</h3>
+          <p class="small mut" style="margin:0">Satu klik: KlipLabs mendengarkan voice over atau suara di video ini langsung di perangkatmu (Whisper), lalu caption karaokenya terbentuk mengikuti timestamp suara asli. <b>Audio tidak keluar HP</b> dan tidak ada biaya per video. Pertama kali dipakai, model suaranya diunduh sekali sekitar <b>90 MB</b> lalu tersimpan di cache browser/WebView bila bisa — sesudah itu auto caption bisa jalan offline.</p>
+          <div class="grid2 mt">
+            <div><label class="f" for="autocap-lang">Bahasa suara</label>
+              <select id="autocap-lang">
+                <option value="vo">Ikuti pilihan voice over</option>
+                <option value="auto">Deteksi otomatis</option>
+                <option value="id">Bahasa Indonesia</option>
+                <option value="ms">Bahasa Melayu</option>
+                <option value="en">Bahasa Inggris</option>
+              </select></div>
+            <div><label class="f" for="autocap-scope">Yang didengarkan</label>
+              <select id="autocap-scope">
+                <option value="video">Seluruh video</option>
+                <option value="clip">Klip terpilih saja (lebih cepat)</option>
+              </select></div>
+          </div>
+          <p class="tiny dim" id="autocap-lang-note" style="margin-top:7px"></p>
+          <button class="btn primary block mt" id="btn-autocap" style="min-height:56px;font-size:15px">Auto caption dari suara video</button>
+          <div class="progress" id="autocap-progress" role="progressbar" aria-label="Kemajuan auto caption"><i></i></div>
+          <p class="autocap-stage" id="autocap-stage" role="status" aria-live="polite"></p>
+          <div id="autocap-status" style="margin-top:10px"></div>
+          <div class="row" style="margin-top:9px">
+            <button class="btn ghost danger" id="btn-autocap-cancel" style="display:none;min-height:48px">Batalkan auto caption</button>
+          </div>
+          <details style="margin-top:12px">
+            <summary style="cursor:pointer;font-weight:800;font-size:14px;min-height:36px;display:flex;align-items:center">Jalur API bila key sesi sudah ada (opsional)</summary>
+            <p class="small mut" style="margin:8px 0 0">Kalau key OpenAI atau ElevenLabs sudah kamu isi di menu API Key Voice Over untuk sesi ini, transkripnya bisa dibuat provider itu — biasanya lebih akurat, tapi memakai kuotamu dan audio klipnya berangkat ke provider. <b>Sumopod tidak ada di daftar ini karena modelnya tidak mendengar audio.</b> Server Whisper milikmu tetap ada di bawah panel ini. Tujuan dan isi kiriman selalu ditampilkan dulu, dan tidak ada yang dikirim sebelum kamu mengonfirmasi.</p>
+            <div class="row mt" id="autocap-api-row"></div>
+            <p class="tiny dim" id="autocap-api-note" style="margin-top:8px"></p>
+          </details>
+        </div>
         <label class="f" for="studio-transcript">Transkrip / caption video ini <span class="dim">(dengan timestamp kalau ada)</span></label>
         <textarea id="studio-transcript" rows="6" placeholder="[00:00] kalimat pertama yang benar-benar terdengar di videomu…&#10;[00:05] kalimat berikutnya…&#10;&#10;SRT dan VTT juga terbaca apa adanya. Tanpa timestamp pun boleh — kalimatnya nanti dibagi sebanding jumlah katanya ke sepanjang klip."></textarea>
         <p class="tiny dim" style="margin-top:7px">Yang terbaca: <span class="mono">[00:12]</span>, <span class="mono">(1:02:03)</span>, rentang <span class="mono">[00:12–00:18]</span>, <span class="mono">00:12 teks</span> di awal baris, SRT, VTT, dan teks polos. Timestamp dihitung dari awal video asli, bukan awal klip, jadi caption tidak bergeser saat kamu mengubah potongan. Transkrip dari caption YouTube videomu sendiri, Whisper, atau Muse semuanya cocok.</p>
@@ -910,7 +952,7 @@ nav.bottom button.on .nl{display:inline}
 
         <div class="vo-src mt">
           <h3>Belum punya transkripnya?</h3>
-          <p class="small mut">Tiga jalur yang jujur. <b>Sumopod tidak mendengar audio</b> — modelnya menilai teks, jadi dia baru berguna setelah transkripnya ada; tombolnya di bawah membawa transkrip ini ke Momen AI untuk dinilai momennya, dengan key sesi atau proxy milikmu seperti biasa. Yang benar-benar mengubah suara jadi teks adalah Muse atau server Whisper milikmu.</p>
+          <p class="small mut">Cara tercepat ada di atas: <b>Auto caption dari suara video</b> mendengarkan audionya langsung di perangkat ini. <b>Sumopod tidak mendengar audio</b> — modelnya menilai teks, jadi dia baru berguna setelah transkripnya ada; tombolnya di bawah membawa transkrip ini ke Momen AI untuk dinilai momennya, dengan key sesi atau proxy milikmu seperti biasa. Jalur lain yang mengubah suara jadi teks: Muse, server Whisper milikmu, atau key OpenAI/ElevenLabs sesi di panel auto caption.</p>
           <div class="row mt">
             <button class="btn" id="btn-transcript-Muse" style="min-height:50px">Salin permintaan transkrip ke Muse</button>
             <button class="btn" id="btn-transcript-sumopod" style="min-height:50px">Nilai momennya dengan Sumopod</button>
@@ -2036,7 +2078,7 @@ function klRenderCaption(){
       (S.cues.length?' Transkripmu masih tersimpan di atas — ketuk <b>Buat caption dari transkrip</b> kapan pun untuk kembali ke sinkron timestamp.':"")+'</div>';
   }else{
     html='<div class="note" style="margin-bottom:14px"><b>Caption video ini masih kosong, dan preview serta export memang bersih.</b> '+
-      'KlipLabs tidak akan mengarang kalimat untuk videomu. Tempel transkripnya di bawah (dengan timestamp kalau ada, misalnya [00:12]), upload file .srt/.vtt, minta transkripnya ke Muse, atau tulis caption manualnya sendiri.</div>';
+      'KlipLabs tidak akan mengarang kalimat untuk videomu. Ketuk <b>Auto caption dari suara video</b> supaya captionnya dibentuk dari voice over videomu sendiri, atau tempel transkripnya di bawah, upload file .srt/.vtt, dan tulis manual juga tetap bisa.</div>';
   }
   box.innerHTML=html;
   var sub=$("caption-sub");
@@ -2045,21 +2087,58 @@ function klRenderCaption(){
     :S.captionMode==="manual"?"caption manual":"belum ada caption";
 }
 var klCueShown=-2;
+/* cue -> SRT terhadap waktu video asli. Inilah yang masuk kolom transkrip
+   setelah auto caption atau edit baris, supaya satu sumber teks saja yang
+   dipakai preview, export, Momen AI, dan tombol pulihkan tulisan. */
+function klSrtTime(x){x=Math.max(0,x||0);var h=Math.floor(x/3600),m=Math.floor(x%3600/60),s=x%60;
+  return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+
+    s.toFixed(3).padStart(6,"0").replace(".",",")}
+function klCuesToSrt(cues){
+  return (cues||[]).map(function(c,i){
+    return (i+1)+"\n"+klSrtTime(c.start)+" --> "+klSrtTime(c.end)+"\n"+c.text}).join("\n\n");
+}
+function klSyncTranscriptFromCues(){
+  var text=S.cuesTimed?klCuesToSrt(S.cues):S.cues.map(function(c){return c.text}).join(" ");
+  $("studio-transcript").value=text;$("transcript").value=text;
+  klMarkTexts(["studio-transcript","transcript"]);
+}
 function klRenderCues(){
   var box=$("cue-list");if(!box)return;
   klCueShown=-2;
   if(!S.cues.length||S.captionMode!=="transcript"){box.innerHTML="";return}
   var times=klCueTimes(),a=clipStart(),b=clipEnd();
-  box.innerHTML='<label class="f" style="margin-top:14px">Baris caption <span class="dim">(ketuk untuk melompat ke detik itu)</span></label>'+
+  box.innerHTML='<label class="f" style="margin-top:14px">Baris caption <span class="dim">(ketuk barisnya untuk melompat ke detik itu, Edit untuk membetulkan kata yang salah dengar)</span></label>'+
     '<div class="cuelist">'+times.map(function(c,i){
       var out=c.end<=a||c.start>=b;
-      return '<button type="button" class="cue'+(out?" out":"")+'" data-cue="'+i+'">'+
+      return '<div class="cue'+(out?" out":"")+'">'+
+        '<button type="button" class="cue-main" data-cue="'+i+'">'+
         '<span class="cue-t">'+klFmtT(c.start)+'–'+klFmtT(c.end)+'</span>'+
-        '<span class="cue-x">'+esc(c.text)+(out?' <span class="dim">· di luar klip</span>':"")+'</span></button>'}).join("")+'</div>';
+        '<span class="cue-x">'+esc(c.text)+(out?' <span class="dim">· di luar klip</span>':"")+'</span></button>'+
+        '<button type="button" class="cue-edit" data-cue-edit="'+i+'">Edit</button></div>'}).join("")+'</div>';
   box.querySelectorAll("[data-cue]").forEach(function(btn){btn.onclick=function(){
     var c=klCueTimes()[+btn.dataset.cue];if(!c)return;
     S.clipOnly=false;seekTo(clamp(c.start+.05,0,S.duration));
     var el=$("preview-col");if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
+  }});
+  box.querySelectorAll("[data-cue-edit]").forEach(function(btn){btn.onclick=function(){
+    var i=+btn.dataset.cueEdit,cue=S.cues[i];if(!cue)return;
+    var row=btn.parentNode;
+    row.innerHTML='<div class="cue-form"><input type="text" value="'+esc(cue.text)+'" aria-label="Teks baris caption">'+
+      '<div class="row"><button type="button" class="btn sm primary" data-cue-save>Simpan baris ini</button>'+
+      '<button type="button" class="btn sm ghost" data-cue-cancel>Batal</button></div></div>';
+    var inp=row.querySelector("input");inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length);
+    row.querySelector("[data-cue-cancel]").onclick=function(){klRenderCues()};
+    function save(){
+      var t=inp.value.replace(/\s+/g," ").trim();
+      if(!t){toast("Barisnya kosong — pakai Hapus caption kalau memang mau dibuang semua");return}
+      S.cues[i].text=t;klMarkTexts(["caption"]);
+      klSyncTranscriptFromCues();klSyncCaptionField();
+      klRenderCaption();klRenderCues();
+      if(typeof genPost==="function")genPost();
+      toast("Baris caption diperbarui — timestampnya tidak berubah");
+    }
+    row.querySelector("[data-cue-save]").onclick=save;
+    inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();save()}});
   }});
 }
 function klSyncCueHighlight(t){
@@ -2574,9 +2653,16 @@ function loadStudioVideo(src,name,size,badge,note,rightsOk,meta){
       '<div class="fname">'+esc(name)+'</div>'+
       '<div class="meta2">'+esc(metaLine)+'</div>'+
       '<p>Frame pertamanya ada di preview 9:16 di bawah ini. Ketuk <b>Putar bersuara</b> untuk mendengarnya.'+panjang+'</p>'+
-      '<p><b>Semua teks contoh dan teks video sebelumnya sudah dibersihkan</b>, jadi preview ini tidak membawa hook, caption, atau judul dari mana pun. Captionnya menunggu transkrip video ini — tempel di panel Caption, dan barisnya akan mengikuti timestamp videonya.</p>'+
-      '<div class="row" style="margin:4px 0 8px"><button class="btn sm primary" id="btn-goto-caption">Isi caption video ini</button></div>'+
+      '<p><b>Semua teks contoh dan teks video sebelumnya sudah dibersihkan</b>, jadi preview ini tidak membawa hook, caption, atau judul dari mana pun. Captionnya bisa dibentuk otomatis dari voice over video ini langsung di perangkatmu — audio tidak keluar HP — atau tempel transkripnya sendiri di panel Caption.</p>'+
+      '<div class="row" style="margin:4px 0 8px"><button class="btn sm primary" id="btn-banner-autocap">Auto caption dari suara video</button>'+
+      '<button class="btn sm" id="btn-goto-caption">Isi caption sendiri</button></div>'+
       (rightsOk?"":'<p>Terakhir sebelum export: centang <b>Saya punya hak atas video ini</b> tepat di bawah preview.</p>'));
+    var ba=$("btn-banner-autocap");
+    if(ba)ba.onclick=function(){
+      ba.disabled=true;ba.textContent="Auto caption berjalan di panel Caption…";
+      var el=$("caption-panel");if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
+      if(typeof window.klAutoCaption==="function")window.klAutoCaption();
+    };
     var gc=$("btn-goto-caption");
     if(gc)gc.onclick=function(){var el=$("caption-panel");
       if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
@@ -5022,6 +5108,463 @@ $("btn-voapi-gen").onclick=function(){
   })();
 };
 voapiRender();
+</script>
+<script>
+/* ================= auto caption dari suara video =================
+   Permintaan 21 Des 2026 00:15 WITA: video user 2:01 preview-nya siap dan
+   bersih dari teks demo, tapi captionnya masih menunggu transkrip manual.
+   Sekarang satu klik mendengarkan voice over videonya sendiri.
+
+   Jalur utama berjalan di perangkat: audio diekstrak dari file dengan
+   decodeAudioData, diturunkan ke 16 kHz mono, dipotong per bagian di titik
+   paling sepi supaya kata tidak terbelah, lalu ditranskrip Whisper
+   (Xenova/whisper-base, quantized) lewat transformers.js dari jsDelivr.
+   Modelnya diunduh sekali sekitar 90 MB dan tersimpan di cache
+   browser/WebView; audio tidak pernah keluar HP di jalur ini, dan tidak
+   ada biaya per video. Sumopod sengaja tidak ada di sini — modelnya tidak
+   mendengar audio, dia baru menilai teks setelah transkripnya jadi.
+
+   Jalur alternatif hanya muncul dari key sesi yang sudah ada di menu API
+   Key Voice Over (OpenAI Whisper, ElevenLabs Scribe) plus server Whisper
+   milik user yang kolomnya memang sudah ada. Jalur API menampilkan tujuan
+   dan isi kiriman dulu, mengirim hanya audio klip yang ditrim setelah
+   dikonfirmasi, dan tidak menyimpan key apa pun. Apa pun yang gagal —
+   offline, model tidak terunduh, audio tidak terdekode — dilaporkan apa
+   adanya, caption manual tetap jalan, dan tidak ada kalimat yang dikarang.
+
+   Hasilnya masuk lewat pintu yang sama dengan transkrip tempelan: SRT
+   terhadap waktu video asli di kolom transkrip, lalu klBuildCues. Karena
+   itu trim tidak menggeser caption, barisnya bisa diketuk dan diedit, dan
+   preview serta export membaca sumber yang persis sama. */
+var AC={busy:false,cancel:false,ctl:null,pipe:null,pipePromise:null,
+  audioBlob:null,audioPcm:null,phase:"",lastRun:null};
+window.KL_AUTOCAP=AC;
+var AC_CDN="https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2";
+var AC_LANGS={id:{nm:"Bahasa Indonesia",whisper:"indonesian"},
+  ms:{nm:"Bahasa Melayu",whisper:"malay"},
+  en:{nm:"Bahasa Inggris",whisper:"english"},
+  auto:{nm:"deteksi otomatis",whisper:null}};
+function acLang(){
+  var v=$("autocap-lang").value;
+  return v==="vo"?(typeof VO!=="undefined"?VO.lang:"id"):v;
+}
+function acYield(){return new Promise(function(r){setTimeout(r,30)})}
+function acStage(text,pct){
+  var st=$("autocap-stage"),bar=$("autocap-progress");
+  if(st)st.textContent=text||"";
+  if(bar){
+    bar.classList.toggle("on",pct!=null);
+    if(pct!=null){bar.firstElementChild.style.width=clamp(pct,0,100)+"%";
+      bar.setAttribute("aria-valuenow",Math.round(clamp(pct,0,100)))}
+  }
+}
+function acNote(html,ok){
+  $("autocap-status").innerHTML=html
+    ? '<div class="note'+(ok?" ok-note":"")+'" style="margin:0">'+html+"</div>" : "";
+}
+function acSetBusy(on){
+  AC.busy=on;
+  $("btn-autocap").disabled=on;
+  $("btn-autocap-cancel").style.display=on?"":"none";
+  document.querySelectorAll("#autocap-api-row button").forEach(function(b){
+    if(!b.dataset.noKey)b.disabled=on});
+  if(!on)acStage("",null);
+}
+function acLangNote(){
+  var v=$("autocap-lang").value,l=acLang();
+  $("autocap-lang-note").textContent=v==="vo"
+    ? "Mengikuti pilihan voice over saat ini: "+AC_LANGS[l].nm+". Ganti di panel Voice Over, atau pilih bahasa lain di sini."
+    : v==="auto"
+      ? "Whisper menebak bahasanya sendiri per bagian. Untuk voice over Indonesia atau Melayu, memilih bahasanya langsung biasanya lebih akurat."
+      : "Suara akan didengarkan sebagai "+AC_LANGS[l].nm+", apa pun pilihan voice over-nya.";
+}
+$("autocap-lang").addEventListener("change",acLangNote);
+document.querySelectorAll("#vo-lang-seg button").forEach(function(b){
+  b.addEventListener("click",function(){setTimeout(acLangNote,30)})});
+
+/* ---- ambil audio: file video -> 16 kHz mono, semua di perangkat ---- */
+async function acSourceBlob(){
+  if(S.sourceBlob)return S.sourceBlob;
+  var src=video&&video.currentSrc;
+  if(!src)throw new Error("file video ini tidak ada di perangkat dan alamatnya juga kosong");
+  var r=await fetch(src);
+  if(!r.ok)throw new Error("server video menjawab "+r.status+" saat file-nya diminta");
+  return await r.blob();
+}
+async function acAudio16k(){
+  AC.phase="audio";
+  var blob=await acSourceBlob();
+  if(AC.audioBlob===blob&&AC.audioPcm)return AC.audioPcm;
+  acStage("Mengambil audio dari "+(S.fileName||"video ini")+" ("+fmtSize(blob.size)+")…",4);
+  await acYield();
+  var Ctx=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+  if(!Ctx)throw new Error("perangkat ini tidak punya Web Audio, jadi audionya tidak bisa diekstrak");
+  var raw=await blob.arrayBuffer();
+  var decoded;
+  try{decoded=await new Ctx(1,16000,16000).decodeAudioData(raw)}
+  catch(e){
+    throw new Error("track audio video ini tidak bisa didekode pemutar di dalam aplikasi ("+
+      (e&&e.message?e.message:"decode gagal")+
+      "). Ini pola codec audio yang tidak didukung, misalnya AC3 atau audio 10-bit; konversi ke MP4 H.264 + AAC menyelesaikan keduanya, atau pakai server Whisper milikmu yang menerima file videonya apa adanya");
+  }
+  raw=null;
+  if(!decoded.length)throw new Error("video ini tidak punya track audio, jadi tidak ada suara yang bisa didengarkan");
+  acStage("Audio terbaca "+klFmtT(decoded.duration)+" · menyiapkan 16 kHz mono…",9);
+  await acYield();
+  var ch=[],c;
+  for(c=0;c<decoded.numberOfChannels;c++)ch.push(decoded.getChannelData(c));
+  var mono=new Float32Array(decoded.length),i,j;
+  for(i=0;i<decoded.length;i++){
+    var s=0;for(j=0;j<ch.length;j++)s+=ch[j][i];
+    mono[i]=s/ch.length;
+    if(i&&i%2000000===0)await acYield(); /* video panjang tidak membekukan UI */
+  }
+  var pcm=mono;
+  if(decoded.sampleRate!==16000){
+    var n=Math.round(mono.length*16000/decoded.sampleRate);
+    pcm=new Float32Array(n);
+    var step=decoded.sampleRate/16000;
+    for(i=0;i<n;i++){
+      var x=i*step,a=Math.floor(x),b=Math.min(mono.length-1,a+1);
+      pcm[i]=mono[a]+(mono[b]-mono[a])*(x-a);
+      if(i&&i%2000000===0)await acYield();
+    }
+  }
+  AC.audioBlob=blob;AC.audioPcm=pcm;
+  return pcm;
+}
+function acRms(pcm,from,to){
+  var s=0,n=0,i;
+  for(i=from;i<to;i+=4){s+=pcm[i]*pcm[i];n++}
+  return n?Math.sqrt(s/n):0;
+}
+/* potong di jendela 0,2 detik paling sepi di sekitar target, supaya
+   kalimat sebisa mungkin tidak terbelah di tengah kata */
+function acCut(pcm,target,lo,hi){
+  var win=3200,best=target,bestR=Infinity,x;
+  for(x=Math.max(lo,target-40000);x<=Math.min(hi,target+40000);x+=1600){
+    var r=acRms(pcm,Math.max(0,x-win/2),Math.min(pcm.length,x+win/2));
+    if(r<bestR){bestR=r;best=x}
+  }
+  return best;
+}
+function acChunks(pcm,fromS,toS){
+  var from=Math.max(0,Math.round(fromS*16000)),
+      to=Math.min(pcm.length,Math.round(toS*16000)),out=[],at=from;
+  while(at<to){
+    var end=to;
+    if(to-at>30*16000)end=acCut(pcm,at+28*16000,at+12*16000,to-6*16000);
+    if(end<=at)end=Math.min(to,at+28*16000);
+    out.push({from:at,to:end});at=end;
+  }
+  return out;
+}
+
+/* ---- cue: bersihkan, belah yang kepanjangan, pasang lewat SRT ---- */
+function acTidyCues(cues){
+  var out=[];
+  (cues||[]).forEach(function(c){
+    var text=klCleanCue(c.text||"");
+    if(!text||c.start==null||!isFinite(c.start))return;
+    if(/^[\[(][^\])]*[\])]$/.test(text))return; /* [Musik], (tepuk tangan) */
+    var start=Math.max(0,c.start),
+        end=(c.end!=null&&isFinite(c.end)&&c.end>start)?c.end:start+2;
+    if(S.duration)end=Math.min(end,S.duration);
+    if(end<=start)return;
+    var words=klWords(text);
+    if(words.length<=12){out.push({start:start,end:end,text:text});return}
+    /* kalimat Whisper bisa sepanjang napas; caption karaoke enak dibaca
+       per potongan pendek, waktunya dibagi sebanding panjang katanya */
+    var pieces=[],cur=[];
+    words.forEach(function(w){
+      cur.push(w);
+      if(cur.length>=12||(cur.length>=7&&/[,;:]$/.test(w))){pieces.push(cur);cur=[]}
+    });
+    if(cur.length){if(pieces.length&&cur.length<=3)pieces[pieces.length-1]=pieces[pieces.length-1].concat(cur);
+      else pieces.push(cur)}
+    var weights=pieces.map(function(p){return p.join(" ").length+2}),
+        total=weights.reduce(function(a,b){return a+b},0)||1,t=start;
+    pieces.forEach(function(p,i){
+      var e=i===pieces.length-1?end:t+(end-start)*weights[i]/total;
+      out.push({start:t,end:e,text:p.join(" ")});t=e;
+    });
+  });
+  return klFinishTimed(out);
+}
+function acApply(cues,label,detail){
+  cues=acTidyCues(cues);
+  if(!cues.length)
+    throw new Error("tidak ada ucapan yang terbaca dari audio itu. Kalau videonya memang hanya musik atau suaranya sangat pelan, itu jawaban yang benar — KlipLabs tidak mengarang caption untuk mengisi kekosongan");
+  $("studio-transcript").value=klCuesToSrt(cues);
+  S.transcriptIsSample=false;
+  klMarkTexts(["studio-transcript"]);
+  if(!klBuildCues({silent:true}))throw new Error("transkripnya jadi, tapi captionnya gagal dipasang");
+  var hookNote="";
+  if(!$("hook").value.trim()){
+    var first=klClipCues()[0]||klCueTimes()[0];
+    if(first){
+      $("hook").value=(typeof hookFromText==="function"
+        ? hookFromText(first.text):first.text.split(/[.!?]/)[0]).slice(0,90);
+      klMarkTexts(["hook"]);hookNote=" Hook diambil dari kalimat pertama klip karena kolomnya masih kosong.";
+    }
+  }
+  if(typeof genPost==="function")genPost();
+  var f=klClipCues()[0]||klCueTimes()[0];
+  if(f)seekTo(clamp(f.start+.05,0,S.duration));
+  acNote("<b>Caption jadi: "+S.cues.length+" baris dari suara video ini, "+
+    klClipCues().length+" masuk klip "+klFmtT(clipStart())+"–"+klFmtT(clipEnd())+".</b> "+
+    esc(label)+". Timestampnya terhadap waktu video asli, jadi menggeser trim tidak menggeser caption; "+
+    "ketuk baris di daftar bawah untuk melompat, dan Edit untuk membetulkan kata yang salah dengar — "+
+    "nama produk dan angka yang paling sering meleset."+hookNote+
+    (detail?" <span class=\"dim\">"+esc(detail)+"</span>":""),true);
+  toast(S.cues.length+" baris caption dari suara videomu");
+  return S.cues.length;
+}
+function acFail(e){
+  if(e&&e.cancelled){
+    acNote("<b>Auto caption dibatalkan.</b> Tidak ada caption setengah jadi yang dipasang, dan video, preview, serta export tidak berubah. Model yang sudah terunduh tetap tersimpan di cache, jadi percobaan berikutnya langsung mulai mendengarkan.");
+    return;
+  }
+  var msg=e&&e.message?e.message:String(e);
+  var sebab=AC.phase==="model"
+    ? (navigator.onLine===false
+        ? "Perangkat ini sedang offline, dan model suaranya belum pernah terunduh, jadi belum ada yang bisa mendengarkan. Sambungkan internet sekali untuk unduhan sekitar 90 MB itu; sesudahnya auto caption bisa offline."
+        : "Model suaranya gagal diunduh atau dimuat ("+msg+"). Biasanya jaringan putus di tengah unduhan 90 MB, atau cache WebView penuh. Coba lagi di Wi-Fi; unduhan yang sudah masuk cache tidak diulang dari nol bila browser menyimpannya.")
+    : AC.phase==="api"
+      ? "Providernya belum menjawab dengan transkrip ("+msg+"). Key salah atau kuota habis dan blokir CORS adalah sebab lazimnya; jalur di perangkat tidak butuh key sama sekali."
+      : msg.charAt(0).toUpperCase()+msg.slice(1)+".";
+  acNote("<b>Auto caption belum berhasil — clip kamu tidak terganggu.</b> "+esc(sebab)+
+    " Caption manual, tempel transkrip, upload .srt/.vtt, dan server Whisper milikmu tetap jalan seperti biasa, dan tidak ada kalimat yang dikarang untuk menutupi kegagalan ini.");
+}
+function acGuard(){
+  if(S.source!=="file"){
+    acNote("<b>Pilih dulu videomu dari galeri atau link.</b> Video demo tidak punya voice over untuk didengarkan — teks contohnya memang hanya untuk mencoba tombol.");
+    return false;
+  }
+  if(!S.fileReady){
+    acNote("<b>Video ini belum siap diputar</b>, jadi audionya juga belum bisa diambil. Lihat kartu di atas preview untuk sebabnya.");
+    return false;
+  }
+  return true;
+}
+
+/* ---- mesin utama: Whisper di perangkat ---- */
+function acPipeline(){
+  if(AC.pipe)return Promise.resolve(AC.pipe);
+  if(AC.pipePromise)return AC.pipePromise;
+  AC.phase="model";
+  var files={},t0=performance.now();
+  acStage("Menyiapkan Whisper di perangkat…",12);
+  AC.pipePromise=(async function(){
+    var mod=await import(AC_CDN+"/dist/transformers.min.js");
+    mod.env.allowLocalModels=false;
+    mod.env.useBrowserCache=true;
+    try{
+      mod.env.backends.onnx.wasm.wasmPaths=AC_CDN+"/dist/";
+      mod.env.backends.onnx.wasm.numThreads=1;
+      mod.env.backends.onnx.wasm.proxy=false;
+    }catch(e){}
+    var pipe=await mod.pipeline("automatic-speech-recognition","Xenova/whisper-base",{
+      quantized:true,
+      progress_callback:function(d){
+        if(!d||!d.file)return;
+        if(d.status==="progress"&&d.total)files[d.file]={loaded:d.loaded||0,total:d.total};
+        else if(d.status==="done"&&files[d.file])files[d.file].loaded=files[d.file].total;
+        else return;
+        var loaded=0,total=0;
+        Object.keys(files).forEach(function(k){loaded+=files[k].loaded;total+=files[k].total});
+        if(!total)return;
+        AC.modelBytes=total;
+        acStage("Mengunduh model suara sekali saja: "+fmtSize(loaded)+" dari "+fmtSize(total)+
+          " — sesudah ini tersimpan di cache dan bisa offline",
+          12+28*loaded/total);
+      }});
+    AC.pipe=pipe;AC.modelSeconds=(performance.now()-t0)/1000;
+    return pipe;
+  })().catch(function(e){AC.pipePromise=null;throw e});
+  return AC.pipePromise;
+}
+async function acRunDevice(){
+  if(AC.busy||!acGuard())return;
+  AC.cancel=false;AC.autoFallback=0;acSetBusy(true);acNote("");
+  var t0=performance.now(),lang=acLang(),
+      clip=$("autocap-scope").value==="clip",
+      fromS=clip?clipStart():0,toS=clip?clipEnd():(S.duration||0);
+  try{
+    var pcm=await acAudio16k();
+    if(AC.cancel)throw {cancelled:true};
+    if(!clip)toS=Math.min(toS||pcm.length/16000,pcm.length/16000);
+    var pipe=await acPipeline();
+    if(AC.cancel)throw {cancelled:true};
+    AC.phase="transkrip";
+    var parts=acChunks(pcm,fromS,toS),cues=[],skipped=0,t1=performance.now();
+    for(var i=0;i<parts.length;i++){
+      if(AC.cancel)throw {cancelled:true};
+      var p=parts[i];
+      acStage("Mendengarkan "+AC_LANGS[lang].nm+": bagian "+(i+1)+" dari "+parts.length+
+        " ("+klFmtT(p.from/16000)+"–"+klFmtT(p.to/16000)+") — HP bekerja penuh di bagian ini, "+
+        "tombol batal berlaku begitu bagiannya selesai",
+        42+53*i/parts.length);
+      await acYield(); /* cat progresnya dulu, baru CPU-nya dipakai Whisper */
+      if(acRms(pcm,p.from,p.to)<0.0012){skipped++;continue} /* hening tidak ditranskrip jadi karangan */
+      /* beam search 5: pada uji suara Indonesia ini yang membedakan
+         "terdengar jelas" dari tebakan ngawur model kecil, jadi kecepatan
+         dikorbankan sedikit untuk kata yang benar */
+      var opts={return_timestamps:true,task:"transcribe",num_beams:5};
+      if(AC_LANGS[lang].whisper)opts.language=AC_LANGS[lang].whisper;
+      var out=await pipe(pcm.slice(p.from,p.to),opts);
+      if(lang==="auto"&&!(out&&String(out.text||"").trim())){
+        /* deteksi otomatis model kecil kadang pulang kosong pada suara
+           Indonesia/Melayu (terbukti di uji) — bagian itu didengarkan ulang
+           dengan bahasa voice over pilihanmu, bukan dibiarkan bolong */
+        var fb=(typeof VO!=="undefined"?VO.lang:"id");
+        acStage("Deteksi otomatis kosong di bagian "+(i+1)+", mendengarkan ulang sebagai "+
+          AC_LANGS[fb].nm+"…",42+53*i/parts.length);
+        await acYield();
+        out=await pipe(pcm.slice(p.from,p.to),
+          {return_timestamps:true,task:"transcribe",num_beams:5,language:AC_LANGS[fb].whisper});
+        AC.autoFallback=(AC.autoFallback||0)+1;
+      }
+      var base=p.from/16000;
+      (out&&out.chunks&&out.chunks.length?out.chunks
+        :[{timestamp:[0,(p.to-p.from)/16000],text:out?out.text:""}]).forEach(function(c){
+        var s=c.timestamp&&c.timestamp[0]!=null?c.timestamp[0]:0,
+            e=c.timestamp&&c.timestamp[1]!=null?c.timestamp[1]:(p.to-p.from)/16000;
+        cues.push({start:base+s,end:base+Math.max(e,s+.3),text:c.text||""});
+      });
+      await acYield();
+    }
+    if(AC.cancel)throw {cancelled:true};
+    acStage("Menyusun caption karaokenya…",97);await acYield();
+    var secs=(performance.now()-t1)/1000;
+    AC.lastRun={engine:"whisper-base di perangkat",language:lang,parts:parts.length,
+      skippedSilent:skipped,transcribeSeconds:+secs.toFixed(1),
+      totalSeconds:+((performance.now()-t0)/1000).toFixed(1),
+      modelBytes:AC.modelBytes||null,modelSeconds:AC.modelSeconds?+AC.modelSeconds.toFixed(1):null,
+      audioSeconds:+(toS-fromS).toFixed(1)};
+    acApply(cues,"Didengarkan Whisper langsung di perangkat ini ("+AC_LANGS[lang].nm+
+      (clip?", klip terpilih saja":", seluruh video")+") — audio tidak keluar HP",
+      "Transkrip "+klFmtT(toS-fromS)+" audio butuh "+secs.toFixed(0).replace(".",",")+" detik"+
+      (skipped?"; "+skipped+" bagian hening dilewati":"")+
+      (AC.autoFallback?"; deteksi otomatis kosong di "+AC.autoFallback+" bagian, jadi bagian itu didengarkan ulang dengan bahasa voice over pilihanmu":"")+".");
+  }catch(e){acFail(e)}
+  finally{acSetBusy(false)}
+}
+window.klAutoCaption=acRunDevice;
+$("btn-autocap").onclick=acRunDevice;
+$("btn-autocap-cancel").onclick=function(){
+  AC.cancel=true;
+  if(AC.ctl)try{AC.ctl.abort()}catch(e){}
+  acStage(AC.phase==="model"
+    ? "Membatalkan — unduhan model yang sedang berjalan mungkin tetap selesai dan tersimpan di cache, tapi tidak ada transkrip yang dimulai"
+    : "Membatalkan begitu bagian yang sedang didengarkan selesai…",null);
+  $("autocap-progress").classList.remove("on");
+};
+
+/* ---- jalur API sesi: konfirmasi dulu, hanya audio klip yang berangkat ---- */
+var AC_API={openai:{nm:"OpenAI Whisper",host:"api.openai.com",url:"https://api.openai.com/v1/audio/transcriptions"},
+  elevenlabs:{nm:"ElevenLabs Scribe",host:"api.elevenlabs.io",url:"https://api.elevenlabs.io/v1/speech-to-text"}};
+function acRenderApi(){
+  var row=$("autocap-api-row"),note=$("autocap-api-note");if(!row)return;
+  var keys=(typeof VOAPI!=="undefined"&&VOAPI.keys)||{},ada=[];
+  row.innerHTML=Object.keys(AC_API).map(function(id){
+    var has=!!keys[id];if(has)ada.push(AC_API[id].nm);
+    return '<button class="btn" data-autocap-api="'+id+'" style="min-height:50px"'+
+      (has?"":' disabled data-no-key="1"')+">Transkrip klip ini dengan "+AC_API[id].nm+"</button>";
+  }).join("");
+  note.textContent=ada.length
+    ? "Key sesi yang terbaca: "+ada.join(", ")+". Key itu hanya hidup di memori sesi ini, tidak disimpan dan tidak ditanam di aplikasi."
+    : "Belum ada key OpenAI atau ElevenLabs untuk sesi ini. Isi di menu API Key Voice Over di panel Voice Over kalau memang mau jalur ini — tanpa key pun auto caption di perangkat di atas jalan penuh.";
+  row.querySelectorAll("[data-autocap-api]").forEach(function(b){
+    b.onclick=function(){acConfirmApi(b.dataset.autocapApi)}});
+}
+["btn-voapi-save","btn-voapi-test","btn-voapi-clear"].forEach(function(id){
+  var el=$(id);if(el)el.addEventListener("click",function(){setTimeout(acRenderApi,60)})});
+var acDetails=document.querySelector("#autocap-panel details");
+if(acDetails)acDetails.addEventListener("toggle",acRenderApi);
+function acWav(pcm,fromS,toS){
+  var from=Math.max(0,Math.round(fromS*16000)),
+      to=Math.min(pcm.length,Math.round(toS*16000)),n=Math.max(0,to-from),
+      buf=new ArrayBuffer(44+n*2),v=new DataView(buf);
+  function str(o,s){for(var i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))}
+  str(0,"RIFF");v.setUint32(4,36+n*2,true);str(8,"WAVEfmt ");
+  v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,16000,true);v.setUint32(28,32000,true);
+  v.setUint16(32,2,true);v.setUint16(34,16,true);
+  str(36,"data");v.setUint32(40,n*2,true);
+  for(var i=0;i<n;i++)v.setInt16(44+i*2,Math.round(clamp(pcm[from+i],-1,1)*32767),true);
+  return new Blob([buf],{type:"audio/wav"});
+}
+function acConfirmApi(id){
+  if(AC.busy||!acGuard())return;
+  var P=AC_API[id],lang=acLang(),a=clipStart(),b=clipEnd();
+  acNote("<b>Sebelum ada yang berangkat:</b> hanya audio klip "+klFmtT(a)+"–"+klFmtT(b)+
+    " ("+fmtSize(44+(b-a)*32000)+" WAV 16 kHz mono, tanpa gambar video) akan dikirim ke <b>"+
+    esc(P.host)+"</b> untuk ditranskrip "+esc(P.nm)+" dalam "+esc(AC_LANGS[lang].nm)+
+    ", memakai key sesi dan kuotamu sendiri. Transkrip yang sekarang ada di panel ini akan diganti hasilnya."+
+    '<div class="row" style="margin-top:11px"><button class="btn sm primary" id="btn-autocap-api-go">Ya, kirim audio klip ini</button>'+
+    '<button class="btn sm ghost" id="btn-autocap-api-no">Batal</button></div>');
+  $("btn-autocap-api-no").onclick=function(){acNote("")};
+  $("btn-autocap-api-go").onclick=function(){acRunApi(id,a,b,lang)};
+}
+async function acRunApi(id,a,b,lang){
+  var P=AC_API[id],key=VOAPI.keys[id];
+  if(!key){acRenderApi();return}
+  AC.cancel=false;acSetBusy(true);acNote("");
+  var t0=performance.now();
+  try{
+    var pcm=await acAudio16k();
+    if(AC.cancel)throw {cancelled:true};
+    AC.phase="api";
+    acStage("Mengirim audio klip "+klFmtT(a)+"–"+klFmtT(b)+" ke "+P.host+"…",35);
+    var fd=new FormData(),headers={};
+    fd.append("file",acWav(pcm,a,b),"klip.wav");
+    if(id==="openai"){
+      fd.append("model","whisper-1");
+      fd.append("response_format","verbose_json");
+      if(lang!=="auto")fd.append("language",lang);
+      headers.Authorization="Bearer "+key;
+    }else{
+      fd.append("model_id","scribe_v1");
+      fd.append("timestamps_granularity","word");
+      fd.append("tag_audio_events","false");
+      if(lang!=="auto")fd.append("language_code",lang);
+      headers["xi-api-key"]=key;
+    }
+    AC.ctl=new AbortController();
+    var timer=setTimeout(function(){if(AC.ctl)AC.ctl.abort()},300000),r;
+    try{r=await fetch(P.url,{method:"POST",headers:headers,body:fd,signal:AC.ctl.signal})}
+    catch(e){
+      if(AC.cancel)throw {cancelled:true};
+      throw new Error(e.name==="AbortError"?"tidak ada jawaban dalam 5 menit":e.message);
+    }finally{clearTimeout(timer);AC.ctl=null}
+    if(!r.ok)throw new Error(P.nm+" menjawab "+r.status+": "+(await r.text()).slice(0,220));
+    var j=await r.json(),cues=[];
+    if(id==="openai"){
+      (j.segments||[]).forEach(function(s){
+        cues.push({start:a+(+s.start||0),end:a+(+s.end||(+s.start||0)+2),text:s.text||""})});
+      if(!cues.length&&j.text)cues.push({start:a,end:b,text:j.text});
+    }else{
+      var cur=null;
+      (j.words||[]).forEach(function(w){
+        if(w.type&&w.type!=="word")return;
+        var t=String(w.text||"").trim();if(!t)return;
+        if(cur&&(w.start-cur.end>.7||klWords(cur.text).length>=12)){cues.push(cur);cur=null}
+        if(!cur)cur={start:a+(+w.start||0),end:a+(+w.end||0),text:t};
+        else{cur.text+=" "+t;cur.end=a+(+w.end||0)}
+        if(/[.!?…]$/.test(t)&&klWords(cur.text).length>=5){cues.push(cur);cur=null}
+      });
+      if(cur)cues.push(cur);
+      if(!cues.length&&j.text)cues.push({start:a,end:b,text:j.text});
+    }
+    AC.lastRun={engine:P.nm,language:lang,audioSeconds:+(b-a).toFixed(1),
+      totalSeconds:+((performance.now()-t0)/1000).toFixed(1)};
+    acApply(cues,"Ditranskrip "+P.nm+" dari audio klip ini saja",
+      "Butuh "+((performance.now()-t0)/1000).toFixed(0)+" detik termasuk jaringan.");
+  }catch(e){acFail(e)}
+  finally{acSetBusy(false);acRenderApi()}
+}
+acLangNote();acRenderApi();
 </script>
 <script>
 /* ================= Perbarui Aplikasi =================
