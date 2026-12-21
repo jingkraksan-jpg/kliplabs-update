@@ -7,17 +7,17 @@
 <meta name="theme-color" content="#edf0f3">
 <link rel="icon" href="data:,">
 <title>KlipLabs — AI Video Clipper Versi Kita</title>
-<meta name="kliplabs-web-version" content="2026.12.21.0033">
+<meta name="kliplabs-web-version" content="2026.12.21.0831">
 <script>
 /* Penanda versi bundle web. APK KlipLabs membaca ini (window.KLIPLABS_WEB_VERSION
    atau meta di atas) untuk membandingkan bundle yang terpasang dengan yang
    terbaru, lalu mengunduh bundle web baru saja — tanpa install ulang APK.
    String versi sengaja bisa diurutkan apa adanya: YYYY.MM.DD.HHMM (WITA). */
-window.KLIPLABS_WEB_VERSION="2026.12.21.0033";
+window.KLIPLABS_WEB_VERSION="2026.12.21.0831";
 window.KLIPLABS_WEB_BUILD={
-  version:"2026.12.21.0033",
-  builtAt:"2026-12-21T00:33:00+08:00",
-  notes:"Auto caption dari suara video: satu klik mendengarkan voice over videomu langsung di perangkat dengan Whisper (model sekitar 90 MB diunduh sekali lalu tersimpan di cache, audio tidak keluar HP), caption karaokenya mengikuti timestamp suara asli dan tiap baris bisa diketuk serta diedit. Key OpenAI atau ElevenLabs sesi jadi jalur alternatif yang minta konfirmasi dulu, server Whisper milikmu tetap ada, dan caption manual serta pembersihan teks demo tidak berubah."
+  version:"2026.12.21.0831",
+  builtAt:"2026-12-21T08:31:00+08:00",
+  notes:"Trend Radar diperbarui dari riset 21 Desember 2026: Leaving Behind in 2026, Wearing vs Styling 11-13 detik, expectation vs reality, thesis line plus caption karaoke, hook result-first, dan pasangan video-carousel, lengkap dengan hook siap pakai berskor 60 ke atas. Auto caption dari suara video dan semua fitur lain tidak berubah."
 };
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -510,6 +510,32 @@ nav.bottom button.on .nl{display:inline}
 .autocap .progress{margin-top:12px}
 .autocap-stage{font-size:13px;font-weight:700;margin-top:10px}
 .autocap-stage:empty{margin:0}
+
+/* Trend Radar 21 Des 2026 */
+.trend .mult{color:#8a6d00}
+.hookout .lang{color:#8a6d00}
+.src-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.src-list span{background:#fff;border-radius:999px;padding:7px 13px;font-size:12px;font-weight:700;color:var(--mut)}
+.src-list b{color:var(--ink)}
+.trend .twhen{display:inline-block;margin-top:10px;background:#fff0bf;color:#6b5600;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:900;line-height:1.35}
+.ready-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:11px}
+.ready{background:var(--bg2);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.ready .top{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.ready .chan{font-size:11.5px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:var(--dim)}
+.ready .sc{font-family:var(--mono);font-weight:600;background:#dcf5e8;color:#0b5c35;border-radius:999px;padding:4px 11px;font-size:13px;white-space:nowrap}
+.ready .hk{font-size:17px;font-weight:800;line-height:1.35;letter-spacing:-.01em;margin:0;flex:1}
+.ready .how{font-size:12.5px;color:var(--mut);margin:0;line-height:1.5}
+.dur3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:640px){.dur3{grid-template-columns:1fr}}
+.dur3 div{border-radius:20px;padding:16px}
+.dur3 .d{font-size:26px;font-weight:900;letter-spacing:-.03em;line-height:1}
+.dur3 b{display:block;margin:7px 0 3px;font-size:14px}
+.dur3 p{font-size:12.5px;margin:0;line-height:1.5;opacity:.82}
+.rule3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:720px){.rule3{grid-template-columns:1fr}}
+.rule3 div{background:#121417;color:#fff;border-radius:20px;padding:16px}
+.rule3 b{display:block;font-size:15px;margin-bottom:4px}
+.rule3 p{font-size:12.5px;color:#a7b0b8;margin:0;line-height:1.55}
 </style>
 </head>
 <body>
@@ -1371,21 +1397,66 @@ nav.bottom button.on .nl{display:inline}
 <!-- ================= TREN ================= -->
 <section class="tab" id="tab-tren">
   <div class="head">
-    <p class="kicker">Trend Radar · snapshot 20 Desember 2026</p>
-    <h1>Format hook yang sedang <span class="hl">menang sekarang</span></h1>
-    <p class="lead">Sepuluh format hook dengan performa tertinggi di TikTok dan Instagram, dari riset Volume yang diterbitkan vanpelt.studio pada 3 Desember 2026. Angkanya adalah kelipatan jangkauan dibanding postingan rata-rata akun yang sama. Talking head — orang bicara langsung ke kamera — mendominasi 9 dari 10 format ini.</p>
+    <p class="kicker">Trend Radar · riset 21 Desember 2026</p>
+    <h1>Minggu terakhir 2026: <span class="hl">wrapped, styling, hasil duluan</span></h1>
+    <p class="lead">Perubahan material minggu ini bukan peringkat baru di TikTok — SocialPilot edisi Desember 2026 tidak mengonfirmasi perubahan peringkat TikTok — melainkan jendela musiman akhir tahun dan cara mengemasnya: format <b>Leaving Behind / 2026 Wrapped</b> yang harus dipakai sebelum 31 Desember, <b>Wearing vs Styling</b> 11–13 detik, dan hook <b>result-first</b> yang menunjukkan hasil dalam 0,8–1,5 detik pertama. Enam format Volume terkuat (POV, Before/After, Day N, If You Know This, Ranking, Under Price) tetap dipertahankan di bawahnya, lengkap dengan kelipatan jangkauannya.</p>
     <div class="row mt">
-      <span class="pill"><span class="dot"></span>Snapshot: 20 Des 2026</span>
-      <span class="pill">Sumber: Volume via vanpelt.studio, 3 Des 2026</span>
+      <span class="pill"><span class="dot"></span>Riset: 21 Des 2026</span>
+      <span class="pill hot">Jendela Wrapped tutup 31 Des</span>
       <button class="btn sm" id="btn-refresh-trend">Perbarui Tren</button>
+    </div>
+    <div class="src-list" aria-label="Sumber riset">
+      <span><b>Volume</b> via vanpelt.studio · 3 Des 2026</span>
+      <span><b>Hook Studio</b> · 15 Des 2026</span>
+      <span><b>New Engen</b> Instagram Trends · diperbarui 18 Des 2026</span>
+      <span><b>SocialPilot</b> · Des 2026 (peringkat TikTok belum terkonfirmasi berubah)</span>
+      <span><b>WK Media Indonesia</b> · 9–11 Des 2026</span>
     </div>
     <div class="note mt" id="trend-refresh-note" style="display:none"></div>
   </div>
 
   <div class="trend-grid" id="trend-grid"></div>
+  <p class="tiny dim" style="margin-top:10px">Kartu 1–6 adalah temuan riset 21 Desember; kartu berikutnya adalah format Volume 3 Desember yang dipertahankan, dan hanya kartu Volume itu yang punya kelipatan jangkauan terbitan. Tren musiman sengaja tidak saya beri angka kelipatan, karena sumbernya memang tidak menerbitkannya.</p>
+
+  <div class="bigcard mint" style="margin-top:18px">
+    <h2>Uji minggu ini — dua eksperimen saja</h2>
+    <div class="grid2 mt">
+      <div style="background:rgba(255,255,255,.75);border-radius:20px;padding:16px">
+        <b>1 · Wearing vs Styling, 11–13 detik</b>
+        <p class="small" style="margin:6px 0 0;color:#14532d">Satu item yang sama: dipakai polos dulu, lalu potong tepat di beat ke versi yang sudah ditata. Paling pas untuk mukena/gamis dan barang Review Semua. Aturan design-lock tidak berubah — motif, warna, dan detailnya harus persis listing, yang berubah hanya penataannya.</p>
+      </div>
+      <div style="background:rgba(255,255,255,.75);border-radius:20px;padding:16px">
+        <b>2 · Leaving-Behind + kembaran carousel</b>
+        <p class="small" style="margin:6px 0 0;color:#14532d">“3 hal yang kutinggalkan di 2026” sebagai video pendek untuk jangkauan, lalu isi yang sama jadi carousel Wrapped untuk save dan share. Terbitkan sebelum 31 Desember; jendela hijack tren musiman seperti ini biasanya hanya 48–72 jam setelah puncaknya.</p>
+      </div>
+    </div>
+    <p class="small" style="margin:14px 0 0;color:#14532d">Nilai hasilnya dari angka akunmu sendiri setelah 48 jam — retensi, save, dan share — bukan dari views yang diklaim orang lain.</p>
+  </div>
 
   <div class="panel" style="margin-top:18px">
-    <div class="panel-head"><span class="no">✦</span><h2>Generator Hook Tren</h2><span class="sub" id="hookgen-format">POV situasi relatable · 11×</span></div>
+    <div class="panel-head"><span class="no">★</span><h2>Hook siap pakai minggu ini</h2><span class="sub">hanya yang skornya ≥60</span></div>
+    <p class="small mut" style="margin-bottom:14px">Skornya penilaian editor dari riset 21 Desember, bukan janji viral. Bagian dalam kurung siku wajib kamu ganti dengan data nyata — harga listing hari itu, hari ke-berapa yang sebenarnya — sebelum posting.</p>
+    <div class="ready-grid" id="ready-hooks"></div>
+  </div>
+
+  <div class="panel" style="margin-top:18px">
+    <div class="panel-head"><span class="no">◷</span><h2>Durasi dan audio</h2><span class="sub">riset 21 Des 2026</span></div>
+    <div class="dur3">
+      <div class="rose"><span class="d">11–18 dtk</span><b>Styling &amp; punchline</b><p>Wearing vs Styling cukup 11–13 detik; expectation vs reality boleh sampai 18. Lebih panjang dari itu, punchline-nya kehilangan tenaga.</p></div>
+      <div class="sky"><span class="d">15–35 dtk</span><b>Satu tips</b><p>Satu ide, satu bukti, satu CTA. Ide kedua jadi klip berikutnya, bukan diselipkan di akhir.</p></div>
+      <div class="sand"><span class="d">25–45 dtk</span><b>Explainer</b><p>Pajak, kajian, dan garapan yang butuh langkah. Thesis line tetap di atas layar supaya penonton yang masuk di tengah tetap paham.</p></div>
+    </div>
+    <div class="note mt"><b>Audio:</b> untuk akun monetisasi dan affiliate, pakai audio original atau yang berlisensi platform saja. Lagu tren berhak cipta bisa membuat klip affiliate dibisukan atau kehilangan komisi — beat cut-nya tetap bisa kamu buat dari suara dan jeda bicaramu sendiri.</div>
+  </div>
+
+  <div class="rule3" style="margin-top:14px" aria-label="Aturan yang tidak berubah">
+    <div><b>Skor hook di bawah 60? Jangan posting.</b><p>Tajamkan angkanya atau ganti formatnya dulu. Generator di bawah menilai hook-nya sebelum kamu export.</p></div>
+    <div><b>Hanya video milikmu atau berizin</b><p>Semua format di halaman ini untuk bahanmu sendiri. KlipLabs tidak membypass login, DRM, atau paywall.</p></div>
+    <div><b>Tidak mengarang angka</b><p>Views, harga, dan komisi hanya ditulis kalau terlihat di dashboard atau listing hari itu. Kosong lebih baik daripada karangan.</p></div>
+  </div>
+
+  <div class="panel" style="margin-top:18px">
+    <div class="panel-head"><span class="no">✦</span><h2>Generator Hook Tren</h2><span class="sub" id="hookgen-format">Things I'm Leaving Behind in 2026 · sebelum 31 Des</span></div>
     <div class="grid3">
       <div><label class="f" for="hg-topic">Topik / situasi</label><input type="text" id="hg-topic" placeholder="mis. situasi yang dialami penontonmu"></div>
       <div><label class="f" for="hg-detail">Angka / detail spesifik</label><input type="text" id="hg-detail" placeholder="angka nyata dari videomu"></div>
@@ -3518,8 +3589,43 @@ $("btn-sample").onclick=function(){
 };
 </script>
 <script>
-/* ================= trend radar (snapshot 20 Des 2026) ================= */
+/* ================= trend radar (riset 21 Des 2026) =================
+   Sumber: Volume via vanpelt.studio 3 Des, Hook Studio 15 Des, New Engen
+   Instagram Trends diperbarui 18 Des, SocialPilot Des 2026 (peringkat TikTok
+   belum terkonfirmasi berubah), WK Media Indonesia 9-11 Des 2026.
+   Kartu tanpa mult memang tidak punya kelipatan terbitan. */
 var TRENDS=[
+ {id:"leaving",nm:"Things I'm Leaving Behind in 2026",mult:null,big:"31 Des",bigSub:"batas pakainya",when:"Musiman · jendela hijack 48–72 jam",
+  desc:"Carousel 2026 Wrapped dan daftar hal yang ditinggalkan. Format paling tepat waktu minggu ini, tapi umurnya pendek: terbitkan sebelum 31 Desember 2026, sesudah itu topiknya basi.",
+  idT:function(t,d,p){return (d||"3")+" hal soal "+t+" yang kutinggalkan di 2026 — yang terakhir paling berat."},
+  enT:function(t,d,p){return (d||"3")+" things about "+t+" I'm leaving behind in 2026 — the last one cost me the most."},
+  scr:function(t,d){return (d||"3")+" HAL KUTINGGALKAN 2026 "+t}},
+ {id:"styling",nm:"Wearing vs Styling",mult:null,big:"11–13 dtk",bigSub:"potong di beat",when:"Mukena/gamis · Review Semua",
+  desc:"Item yang sama dua kali: dipakai polos, lalu hard cut tepat di beat ke versi yang sudah ditata. Design-lock tidak berubah — detail produk harus persis listing, yang berubah hanya penataan dan pasangannya.",
+  idT:function(t,d,p){return "Memakai vs menata "+t+" yang sama — barangnya tidak berubah, hasilnya iya."},
+  enT:function(t,d,p){return "Wearing vs styling the same "+t+" — same item, completely different result."},
+  scr:function(t){return "MEMAKAI vs MENATA "+t}},
+ {id:"expect",nm:"Expectation vs reality",mult:null,big:"Hard cut",bigSub:"tanpa transisi",when:"11–18 detik",
+  desc:"Ekspektasi ditampilkan serius, lalu realitanya masuk dengan potongan keras. Bekerja karena jujur — untuk affiliate, realitanya harus memang barang dari listing, bukan versi yang dipercantik.",
+  idT:function(t,d,p){return "Ekspektasi saya soal "+t+" vs realitanya setelah "+(d||"dicoba sendiri")+"."},
+  enT:function(t,d,p){return "My expectation for "+t+" vs the reality after "+(d||"actually trying it")+"."},
+  scr:function(t){return "EKSPEKTASI vs REALITA "+t}},
+ {id:"thesis",nm:"Satu thesis line + karaoke kata",mult:null,big:"1 baris",bigSub:"tetap di atas",when:"Explainer 25–45 detik",
+  desc:"Satu kalimat tesis menetap di bagian atas layar sepanjang klip, sementara caption karaoke per kata dibakar ke video di bawahnya. Auto caption KlipLabs sudah mengikuti timestamp suara aslimu, jadi tinggal kunci tesisnya.",
+  idT:function(t,d,p){return t.charAt(0).toUpperCase()+t.slice(1)+": "+(d||"satu kalimat yang harus diingat penonton sampai akhir")+"."},
+  enT:function(t,d,p){return t.charAt(0).toUpperCase()+t.slice(1)+": "+(d||"the one line to remember until the end")+"."},
+  scr:function(t){return t+" WAJIB KAMU TAHU"}},
+ {id:"resultfirst",nm:"Result-first hook",mult:null,big:"0,8–1,5 dtk",bigSub:"hasil muncul duluan",when:"Kata kunci diucapkan + di layar",
+  desc:"Hasil atau angka akhirnya tampil dalam 0,8–1,5 detik pertama, baru caranya. Kata kunci pencariannya diucapkan sekaligus ditulis di layar, dan caption postingnya pendek saja, 1–15 kata.",
+  idT:function(t,d,p){return "Hasilnya "+(d||p||"sudah kelihatan di detik pertama")+" — ini cara saya beresin "+t+"."},
+  enT:function(t,d,p){return "The result is "+(d||p||"right here in the first second")+" — here's how I fixed "+t+"."},
+  scr:function(t,d,p){return "HASILNYA "+(d||p||t)+" "+t}},
+ {id:"twin",nm:"Video + kembaran carousel",mult:null,big:"2 format",bigSub:"satu isi",when:"Jangkauan + save/share",
+  desc:"Reel atau Short mengejar jangkauan, carousel kembarannya menangkap save dan share dari orang yang mau menyimpannya. Satu riset, dua kali terbit — bukan dua ide berbeda.",
+  idT:function(t,d,p){return (d||"5")+" hal soal "+t+" yang layak kamu simpan — videonya di sini, carouselnya menyusul."},
+  enT:function(t,d,p){return (d||"5")+" things about "+t+" worth saving — video here, carousel next."},
+  scr:function(t,d){return (d||"5")+" HAL LAYAK DISIMPAN "+t}},
+
  {id:"pov",nm:"POV situasi relatable",mult:11,desc:"Penonton jadi tokohnya. Situasi spesifik yang langsung dikenali orang yang pernah mengalaminya.",
   idT:function(t,d,p){return "POV: kamu lagi ngadepin "+t+", dan ternyata solusinya cuma "+(d||"satu hal kecil ini")+"."},
   enT:function(t,d,p){return "POV: you're dealing with "+t+", and the fix turned out to be "+(d||"one small thing")+"."},
@@ -3565,12 +3671,13 @@ S.trend=TRENDS[0];
 function buildTrends(){
   $("trend-grid").innerHTML=TRENDS.map(function(tr,i){
     return '<button class="trend'+(tr.id===S.trend.id?" on":"")+'" data-tr="'+tr.id+'">'+
-    '<span class="rank">#'+(i+1)+' · DESEMBER 2026</span><br>'+
-    '<span class="mult">'+(tr.mult?String(tr.mult).replace(".",",")+"×":'Top 10')+' <small>'+(tr.mult?"jangkauan":"kelipatan tidak diterbitkan")+'</small></span>'+
-    '<b class="nm">'+esc(tr.nm)+'</b><p>'+esc(tr.desc)+'</p></button>'}).join("");
+    '<span class="rank">#'+(i+1)+' · '+(tr.big?"RISET 21 DES 2026":"VOLUME · DIPERTAHANKAN")+'</span><br>'+
+    '<span class="mult">'+(tr.big?esc(tr.big):tr.mult?String(tr.mult).replace(".",",")+"×":'Top 10')+' <small>'+(tr.big?esc(tr.bigSub||""):tr.mult?"jangkauan":"kelipatan tidak diterbitkan")+'</small></span>'+
+    '<b class="nm">'+esc(tr.nm)+'</b><p>'+esc(tr.desc)+'</p>'+
+    (tr.when?'<span class="twhen">'+esc(tr.when)+'</span>':"")+'</button>'}).join("");
   $("trend-grid").querySelectorAll("[data-tr]").forEach(function(b){b.onclick=function(){
     S.trend=TRENDS.filter(function(t){return t.id===b.dataset.tr})[0];buildTrends();
-    $("hookgen-format").textContent=S.trend.nm+(S.trend.mult?" · "+String(S.trend.mult).replace(".",",")+"×":" · Top 10");
+    $("hookgen-format").textContent=S.trend.nm+(S.trend.big?" · "+S.trend.big:S.trend.mult?" · "+String(S.trend.mult).replace(".",",")+"×":" · Top 10");
     if($("hookgen-out").style.display!=="none")genHook();
   }});
 }
@@ -3582,7 +3689,7 @@ function fitScreen(s){
 }
 function scoreHook(hook,screen,tr,detail,price){
   var words=hook.split(/\s+/).filter(Boolean);
-  var kejutan=clamp(Math.round(((tr.mult||8.6)-7.5)*5.2)+(/\?|ternyata|nobody|tidak ada|kenapa|why|sebelum/i.test(hook)?5:0),4,20);
+  var kejutan=clamp(Math.round(((tr.mult||(tr.big?9.2:8.6))-7.5)*5.2)+(/\?|ternyata|nobody|tidak ada|kenapa|why|sebelum/i.test(hook)?5:0),4,20);
   var jelas=words.length<=16?19:words.length<=22?15:words.length<=28?10:6;
   var celah=clamp(8+(/\?/.test(hook)?5:0)+(/ternyata|justru|padahal|bukan|not |nobody|tidak ada|berubah|changed/i.test(hook)?5:0)+(detail?2:0),3,20);
   var angka=/\d/.test(hook)?(detail&&price?20:16):4;
@@ -3634,10 +3741,40 @@ $("btn-copy-hook-id").onclick=function(){if(S.hookGen)copyText(S.hookGen.id+"\nT
 $("btn-copy-hook-en").onclick=function(){if(S.hookGen)copyText(S.hookGen.en+"\nOn-screen: "+S.hookGen.scrEn,"English hook copied")};
 $("btn-refresh-trend").onclick=function(){
   var n=$("trend-refresh-note");n.style.display="block";
-  n.innerHTML="<b>Snapshot ini bertanggal 20 Desember 2026.</b> Aplikasi ini sengaja tidak mengarang angka “live” dari dalam browser — tren diperbarui oleh Muse lewat riset sungguhan, jadwalnya <span class='mono'>kliplabs-update-tren-mingguan</span> tiap Senin sekitar 08.29 WITA, dan setiap pembaruan mencantumkan sumber serta tanggalnya. Kalau kamu mau pembaruan di luar jadwal, minta saja di chat: “Perbarui Trend Radar KlipLabs dari riset minggu ini.” "+
+  n.innerHTML="<b>Riset ini bertanggal 21 Desember 2026</b> (Volume via vanpelt.studio 3 Des, Hook Studio 15 Des, New Engen 18 Des, SocialPilot Des, WK Media Indonesia 9–11 Des). Aplikasi ini sengaja tidak mengarang angka “live” dari dalam browser — tren diperbarui oleh Muse lewat riset sungguhan, jadwalnya <span class='mono'>kliplabs-update-tren-mingguan</span> tiap Senin sekitar 08.29 WITA, dan setiap pembaruan mencantumkan sumber serta tanggalnya. Kalau kamu mau pembaruan di luar jadwal, minta saja di chat: “Perbarui Trend Radar KlipLabs dari riset minggu ini.” "+
   "<span class='row' style='margin-top:10px'><button class='btn sm' id='btn-copy-refresh'>Copy permintaan pembaruan</button></span>";
   $("btn-copy-refresh").onclick=function(){copyText("Perbarui Trend Radar KlipLabs dari riset minggu ini — format hook terkuat TikTok, Reels, dan Shorts, lengkap dengan sumber dan tanggal snapshot, lalu terapkan ke aplikasinya.","Permintaan tersalin — tempel di chat Muse")};
 };
+
+
+/* hook siap pakai riset 21 Des 2026 — hanya skor >=60 */
+var READY_HOOKS=[
+ {chan:"Simple Tax Law · EN",sc:88,hk:"If you earn $75,000, 20% fails",how:"Result-first: angkanya diucapkan dan tampil di layar dalam 0,8–1,5 detik, thesis line menetap di atas. Education only, bukan nasihat pajak."},
+ {chan:"Review Semua",sc:82,hk:"Sebelum vs sesudah: [barang] Rp[harga terverifikasi]",how:"Before/After 15–35 detik. Harga hanya dari listing Shopee hari itu — kalau belum terlihat di dashboard, hook ini belum boleh terbit."},
+ {chan:"Mukena / gamis",sc:80,hk:"Memakai vs menata mukena yang sama",how:"Wearing vs Styling 11–13 detik, potong di beat. Motif dan warna terkunci persis listing; satu detail berbeda berarti rekam ulang."},
+ {chan:"Kajian",sc:78,hk:"3 hal yang kutinggalkan di 2026",how:"Leaving-Behind sebelum 31 Desember, lalu kembaran carouselnya untuk save dan share. Isinya dari kajianmu sendiri."},
+ {chan:"TikTok GO",sc:76,hk:"POV: tempat ini sebelum vs sesudah jam 19.00",how:"POV bertemu Before/After. Tag lokasi dan voucher tetap dipasang lewat aplikasi TikTok, angkanya dicek ulang di sana."},
+ {chan:"Airdropmania",sc:76,hk:"Hari ke-[N] garap gratis, tanpa deposit",how:"Day N dengan taruhan nyata. Isi [N] dengan hari sebenarnya dan sertakan link garapan resminya; gratis berarti benar-benar tanpa deposit."}
+];
+$("ready-hooks").innerHTML=READY_HOOKS.map(function(r,i){
+  return '<div class="ready"><div class="top"><span class="chan">'+esc(r.chan)+'</span><span class="sc">'+r.sc+'/100</span></div>'+
+  '<p class="hk">“'+esc(r.hk)+'”</p><p class="how">'+esc(r.how)+'</p>'+
+  '<div class="row"><button class="btn sm primary" data-ready-use="'+i+'">Pakai di Studio</button>'+
+  '<button class="btn sm" data-ready-copy="'+i+'">Copy</button></div></div>'}).join("");
+$("ready-hooks").querySelectorAll("[data-ready-copy]").forEach(function(b){b.onclick=function(){
+  var r=READY_HOOKS[+b.dataset.readyCopy];
+  copyText(r.hk+"\n\n"+r.chan+" · skor hook "+r.sc+"/100 (riset 21 Des 2026)\n"+r.how,"Hook "+r.chan+" tersalin");
+}});
+$("ready-hooks").querySelectorAll("[data-ready-use]").forEach(function(b){b.onclick=function(){
+  var r=READY_HOOKS[+b.dataset.readyUse];
+  /* hanya hook-nya yang diganti; caption bertimestamp videomu tidak disentuh */
+  $("hook").value=r.hk.slice(0,90);
+  $("cover-title").value=r.hk.toUpperCase().slice(0,60);
+  if(!$("post-title").value.trim())$("post-title").value=r.hk.slice(0,90);
+  klMarkTexts(["hook","cover-title","post-title"]);
+  genPost();showTab("studio");
+  toast(/\[/.test(r.hk)?"Hook masuk Studio — ganti bagian [kurung siku] dengan data nyata dulu":"Hook "+r.chan+" masuk Studio, caption videomu tidak disentuh");
+}});
 
 /* checklist */
 var CHECKS=[
@@ -3647,7 +3784,7 @@ var CHECKS=[
  ["Payoff menjawab hook","Kalau hook menjanjikan sesuatu, klip harus benar-benar menunjukkannya."],
  ["Loop ending nyambung ke awal","Kalimat terakhir mengantar kembali ke kalimat pertama."],
  ["Satu CTA saja, sesuai platform","TikTok rewatch, Reels share ke DM, Shorts retensi 3 detik. Bukan tiga-tiganya."],
- ["Hak video dan klaim sudah dicek","Video milik sendiri atau berizin, harga dan klaim sesuai listing hari ini."]
+ ["Hak video, audio, dan klaim sudah dicek","Video milik sendiri atau berizin, audio original atau berlisensi platform untuk monetisasi/affiliate, harga dan klaim sesuai listing hari ini. Skor hook di bawah 60 berarti belum posting."]
 ];
 $("checklist").innerHTML=CHECKS.map(function(c,i){
   return '<label class="check" style="margin-bottom:8px"><input type="checkbox" class="ck"><span><b>'+c[0]+'</b><span>'+c[1]+'</span></span></label>'}).join("");
