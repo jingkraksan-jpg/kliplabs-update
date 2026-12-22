@@ -7,17 +7,17 @@
 <meta name="theme-color" content="#edf0f3">
 <link rel="icon" href="data:,">
 <title>KlipLabs — AI Video Clipper Versi Kita</title>
-<meta name="kliplabs-web-version" content="2026.12.22.2308">
+<meta name="kliplabs-web-version" content="2026.12.22.2355">
 <script>
 /* Penanda versi bundle web. APK KlipLabs membaca ini (window.KLIPLABS_WEB_VERSION
    atau meta di atas) untuk membandingkan bundle yang terpasang dengan yang
    terbaru, lalu mengunduh bundle web baru saja — tanpa install ulang APK.
    String versi sengaja bisa diurutkan apa adanya: YYYY.MM.DD.HHMM (WITA). */
-window.KLIPLABS_WEB_VERSION="2026.12.22.2308";
+window.KLIPLABS_WEB_VERSION="2026.12.22.2355";
 window.KLIPLABS_WEB_BUILD={
-  version:"2026.12.22.2308",
-  builtAt:"2026-12-22T23:08:00+08:00",
-  notes:"Auto caption diperbaiki untuk file galeri yang ditolak decodeAudioData WebView: rantai ekstraksi native APK, decodeAudioData, demux MP4 + WebCodecs, lalu tangkap realtime. Batch Klip Quick Process multi-klip dari transkrip dengan export berurutan. Potong hening otomatis + loudness aproksimasi -14 LUFS dengan limiter. Panel Konektor & Auto Posting dan draf balas komentar sesuai status audit 22 Des 2026. Semua fitur lama tetap."
+  version:"2026.12.22.2355",
+  builtAt:"2026-12-22T23:55:00+08:00",
+  notes:"Pilihan penggunaan Repliz ditautkan ke panel Konektor & Auto Posting: kartu Repliz sejajar Postpone/Buffer dengan status jujur belum terhubung, tautan resmi repliz.app untuk daftar/upgrade Premium Rp29.000/bulan dan menghubungkan YouTube @reviewsemua99 + TikTok @sportscenterltd, kolom Access Key + Secret Key + Account ID sesi saja termasker, Tes Koneksi GET api.repliz.com/public/account dengan daftar akun untuk dipilih, dan Repliz sebagai pilihan jalur utama auto posting (Postpone/Buffer/Repliz/Web Share/salin paket) dengan konfirmasi caption persis + slot WITA + URL media publik, kirim POST /public/schedule satu jadwal satu akun, daftar langkah yang kurang dan paket salin untuk Muse bila syarat belum lengkap. Auto caption berlapis, batch multi-klip, potong hening, loudness, dan semua fitur lama tetap."
 };
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -752,7 +752,7 @@ nav.bottom button.on .nl{display:inline}
   <div class="panel" style="border-radius:30px">
     <h2 style="margin-bottom:12px">Platform · audit 22 Des 2026, 22:56 WITA</h2>
     <div id="akun-platforms"></div>
-    <p class="tiny dim" style="margin-top:10px">Kuota Postpone Free 5 post/bulan total lintas akun dan Desember sudah penuh. Threads/Facebook/Instagram langsung: tombol Hubungkan resmi ada di panel 08 Konektor &amp; Auto Posting di Studio. X belum terhubung di mana pun. Rincian per platform juga di panel 08.</p>
+    <p class="tiny dim" style="margin-top:10px">Kuota Postpone Free 5 post/bulan total lintas akun dan Desember sudah penuh. Repliz Premium (Rp29.000/bulan, Schedule API) ditambahkan sebagai pilihan jalur di panel 08 — belum terhubung sampai Access/Secret Key sesi dimasukkan dan Tes Koneksi berhasil. Threads/Facebook/Instagram langsung: tombol Hubungkan resmi ada di panel 08 Konektor &amp; Auto Posting di Studio. X belum terhubung di mana pun. Rincian per platform juga di panel 08.</p>
   </div>
   <div class="duo">
     <button class="bigcard mint" id="btn-akun-key" style="margin:0;min-height:150px"><h2>API Key<br>Sumopod</h2><span class="tagpill">Sisa ±US$0,80</span></button>
@@ -1324,19 +1324,52 @@ nav.bottom button.on .nl{display:inline}
       </div>
 
       <div class="panel" id="conn-panel">
-        <div class="panel-head"><span class="no">08</span><h2>Konektor &amp; Auto Posting</h2><span class="sub">status audit 22 Des 2026 · 22:56 WITA</span></div>
-        <p class="small mut" style="margin-top:0">Status di bawah dari audit live 22 Desember 2026 pukul 22:56 WITA dan bisa berubah — verifikasi slotnya di Postpone/Buffer sebelum mengandalkan jadwal. Tombol Hubungkan membuka halaman resmi platform/layanan; KlipLabs tidak pernah meminta password akunmu di aplikasi ini. WoopSocial tidak dipakai: nol akun terhubung dan trial berkartunya kamu tolak.</p>
+        <div class="panel-head"><span class="no">08</span><h2>Konektor &amp; Auto Posting</h2><span class="sub">status audit 22 Des 2026 · 22:56 WITA · Repliz ditambahkan 23:55 WITA</span></div>
+        <p class="small mut" style="margin-top:0">Status di bawah dari audit live 22 Desember 2026 pukul 22:56 WITA dan bisa berubah — verifikasi slotnya di Postpone/Buffer sebelum mengandalkan jadwal. Tombol Hubungkan membuka halaman resmi platform/layanan; KlipLabs tidak pernah meminta password akunmu di aplikasi ini. WoopSocial tidak dipakai: nol akun terhubung dan trial berkartunya kamu tolak. <b>Repliz</b> ditambahkan 22 Des malam sebagai pilihan jalur baru pengganti kuota Postpone yang penuh — statusnya di kartu Repliz di bawah, dan belum terhubung sampai kamu memasukkan key-nya dan tesnya berhasil.</p>
         <div id="conn-cards"></div>
+
+        <div class="pfcard" id="repliz-card">
+          <div class="head2"><div class="tx"><h3>Repliz <span class="dim" style="font-weight:700">· jalur posting pilihanmu 22 Des 2026</span></h3>
+          <span class="acct off2" id="repliz-status-pill">Belum terhubung · menunggu Access Key + Secret Key dan tes berhasil</span></div></div>
+          <p class="tiny dim" style="margin:9px 0 4px"><b>Kenapa Repliz:</b> paket Premium Rp29.000/bulan (cek harga live-nya di dashboard Repliz sebelum bayar) membuka Schedule API untuk menjadwalkan posting langsung dari KlipLabs, sedangkan Postpone Free hanya 5 post/bulan total lintas akun dan kuota Desember sudah penuh. Daftar/upgrade Premium di repliz.app, lalu hubungkan YouTube Review Semua <b>@reviewsemua99</b> dan TikTok <b>@sportscenterltd</b> lewat login resmi masing-masing platform di sana — KlipLabs tidak pernah meminta password akun platformmu. Pendaftaran/pembayaranmu sedang berjalan, jadi kartu ini jujur berstatus belum terhubung sampai key di bawah tersimpan dan Tes Koneksi berhasil membaca daftar akunmu.</p>
+          <p class="tiny dim" style="margin:0 0 10px">Satu jadwal Repliz = satu akun. Media wajib berupa <b>URL publik</b> karena API Repliz mengambil file-nya saat jadwal tayang — file yang hanya ada di HP/galeri tidak cukup. Untuk TikTok GO @sportscenterltd, tag lokasi/voucher tetap harus dicek di aplikasi TikTok; jadwal lewat Repliz tidak menjamin tag itu menempel. Jangan menjadwalkan klip yang sama dobel dengan jadwal yang sudah ada di Postpone.</p>
+          <div class="row">
+            <a class="btn sm" href="https://repliz.app" target="_blank" rel="noopener" style="min-height:44px">Buka repliz.app — daftar / upgrade Premium</a>
+            <button type="button" class="btn sm ghost" id="btn-repliz-main" style="min-height:44px">Jadikan jalur utama auto posting</button>
+          </div>
+          <div class="grid2" style="margin-top:14px">
+            <div><label class="f" for="repliz-access">Access Key Repliz <span class="dim">(Settings → Public API)</span></label>
+              <div class="keyrow"><input type="password" id="repliz-access" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="tempel Access Key kamu">
+              <button type="button" class="btn sm ghost" id="btn-repliz-access-vis" style="min-height:48px">Lihat</button></div></div>
+            <div><label class="f" for="repliz-secret">Secret Key Repliz</label>
+              <div class="keyrow"><input type="password" id="repliz-secret" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="tempel Secret Key kamu">
+              <button type="button" class="btn sm ghost" id="btn-repliz-secret-vis" style="min-height:48px">Lihat</button></div></div>
+          </div>
+          <label class="f mt" for="repliz-account">Account ID tujuan <span class="dim">(pilih dari hasil Tes Koneksi, atau isi manual dari daftar akun Repliz)</span></label>
+          <input type="text" id="repliz-account" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="mis. 64f1… — _id akun dari GET /public/account">
+          <p class="tiny dim" style="margin-top:8px">Access Key, Secret Key, dan Account ID hanya hidup di memori sesi ini: tidak masuk localStorage/sessionStorage/cookie/URL/log/export JSON, dan hilang saat halaman di-reload. Tujuan persis sebelum key dipakai: Tes Koneksi mengirim <span class="mono">GET https://api.repliz.com/public/account</span> dan penjadwalan mengirim <span class="mono">POST https://api.repliz.com/public/schedule</span>, keduanya dengan HTTP Basic auth dari key sesi ini langsung dari HP-mu ke Repliz.</p>
+          <div class="row mt">
+            <button type="button" class="btn sm primary" id="btn-repliz-save" style="min-height:48px">Simpan sesi</button>
+            <button type="button" class="btn sm" id="btn-repliz-test" style="min-height:48px">Tes Koneksi</button>
+            <button type="button" class="btn sm ghost" id="btn-repliz-clear" style="min-height:48px">Hapus</button>
+          </div>
+          <div class="keystate" id="repliz-keystate"><span>Belum ada key sesi Repliz. Kartu ini belum terhubung; jalur Postpone/Buffer/Web Share/salin paket tetap jalan.</span></div>
+          <div id="repliz-accounts" style="margin-top:10px"></div>
+          <div id="repliz-result" style="margin-top:10px" role="status" aria-live="polite"></div>
+        </div>
 
         <div class="vo-src mt">
           <h3>Kirim hasil export / antrian / batch</h3>
-          <p class="small mut">Pilih sumbernya dan platform yang <b>benar-benar terhubung</b>, periksa caption persis per platform, lalu satu konfirmasi. Jalur kirim dari HP ini ada tiga: salin paket posting untuk Muse jadwalkan via Postpone/Buffer, server relay milikmu (URL di panel 07), atau Web Share ke aplikasi di HP. <b>Tidak ada yang diklaim terposting sebelum terverifikasi</b> — status tiap platform ditulis apa adanya sesudah kirim. Ingat: kuota Postpone Free Desember sudah penuh.</p>
+          <p class="small mut">Pilih sumbernya dan platform yang <b>benar-benar terhubung</b>, periksa caption persis per platform, lalu satu konfirmasi. Pilihan jalur auto postingnya: <b>Repliz</b> (jadwal langsung dari HP bila key sesi + Account ID + URL media publik lengkap), <b>Postpone</b> atau <b>Buffer</b> (salin paket untuk Muse jadwalkan), <b>Web Share</b> ke aplikasi di HP, <b>salin paket</b> posting umum, atau server relay milikmu (URL di panel 07). Pilihan jalurmu diingat selama sesi ini. <b>Tidak ada yang diklaim terposting/terjadwal sebelum respons sukses terverifikasi</b> — status tiap platform ditulis apa adanya sesudah kirim. Ingat: kuota Postpone Free Desember sudah penuh, dan jangan dobel jadwal yang sudah ada di Postpone.</p>
           <div class="grid2 mt">
             <div><label class="f" for="conn-source">Sumber klip</label>
               <select id="conn-source"></select></div>
             <div><label class="f" for="conn-route">Jalur kirim</label>
               <select id="conn-route">
-                <option value="copy">Salin paket untuk Muse jadwalkan (Postpone/Buffer)</option>
+                <option value="repliz">Repliz — jadwal langsung dari HP (key sesi + URL media publik)</option>
+                <option value="postpone">Postpone — salin paket untuk Muse jadwalkan</option>
+                <option value="buffer">Buffer — salin paket untuk Muse jadwalkan</option>
+                <option value="copy" selected>Salin paket posting untuk Muse jadwalkan</option>
                 <option value="relay">Server relay saya (URL panel 07)</option>
                 <option value="share">Web Share ke aplikasi di HP</option>
               </select></div>
@@ -1357,6 +1390,11 @@ nav.bottom button.on .nl{display:inline}
           <div id="conn-schedule-box" style="display:none;margin-top:12px">
             <label class="f" for="conn-datetime">Tanggal dan jam (WITA)</label>
             <input type="datetime-local" id="conn-datetime">
+          </div>
+          <div id="conn-repliz-box" style="display:none;margin-top:12px">
+            <label class="f" for="conn-media-url">URL media publik untuk Repliz <span class="dim">(video hasil export yang sudah diunggah ke hosting publik)</span></label>
+            <input type="url" id="conn-media-url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://…/klip.mp4">
+            <p class="tiny dim" style="margin-top:6px">API Repliz mengambil media dari URL ini saat jadwal tayang, jadi URL-nya harus bisa dibuka publik tanpa login sampai slotnya lewat. Satu jadwal Repliz = satu akun: pilih satu platform tujuan per kiriman, dan jangan dobel jadwal yang sudah ada di Postpone.</p>
           </div>
           <div class="row mt">
             <button class="btn primary" id="btn-conn-review" style="min-height:52px;flex:1">Tinjau &amp; konfirmasi kirim</button>
@@ -4902,7 +4940,7 @@ var TOOLS=[
  ["AI Analysis","Cut & Edit Clips","","Jalan di HP","momen","","Skor momen transparan dari transkrip, lengkap dengan alasan per poin."],
  ["Batch Quick Process","Cut & Edit Clips","BARU","Jalan di HP","studio","batch-panel","Satu video jadi rencana 3–5 klip terbaik tidak tumpang tindih dari transkripnya, export berurutan sekali jalan, hasil per klip masuk antrian posting."],
  ["Potong Hening + Loudness","Cut & Edit Clips","BARU","Jalan di HP","studio","silence-panel","Deteksi jeda hening di trim, preview/export melompatinya, gain loudness aproksimasi mendekati −14 LUFS dengan limiter ceiling."],
- ["Konektor & Auto Posting","Research, Distribution & Library","BARU","Status audit 22 Des","studio","conn-panel","Status YouTube/TikTok via Postpone, Instagram via Buffer, Threads/Facebook/X belum terhubung — kirim hasil export/antrian/batch dengan satu konfirmasi, tanpa klaim terposting sebelum terverifikasi."],
+ ["Konektor & Auto Posting","Research, Distribution & Library","BARU","Repliz ditambahkan 22 Des","studio","conn-panel","Status YouTube/TikTok via Postpone, Instagram via Buffer, Threads/Facebook/X belum terhubung, plus pilihan jalur Repliz Premium (key sesi + Tes Koneksi + Account ID + URL media publik, belum terhubung sampai tes berhasil) — kirim hasil export/antrian/batch dengan satu konfirmasi, tanpa klaim terposting/terjadwal sebelum terverifikasi."],
  ["Draf Balas Komentar","Research, Distribution & Library","BARU","Manual dulu","studio","reply-panel","Generator draf sesuai aturan Review Semua, Simple Tax Law, dan @worldofmoslem_. Balas otomatis belum aktif di platform mana pun hari ini."],
  ["Sports Highlight","Cut & Edit Clips","BARU","Butuh server/AI","","","Deteksi gol dan momen pertandingan butuh WhisperX plus analisis visual di server. Yang jalan hari ini: preset Gaming/Podcast, skor momen dari transkrip, dan split cam manual untuk rekaman milikmu sendiri."],
  ["Manual Setup","Cut & Edit Clips","","Jalan di HP","studio","","Titik mulai-selesai, fokus wajah, zoom, dan area aman platform."],
@@ -7117,7 +7155,7 @@ var KL_CONN=[
   reply:"Balas komentar: bisa sebagai Page setelah konektor langsung terhubung; hari ini belum aktif.",
   connect:"https://agent.meta.ai/foa_ac_link/facebook",connectLabel:"Hubungkan Facebook"}
 ];
-var KL_CONN_STATE={on:{youtube:true,tiktok:false,instagram:false},when:"queue",sources:[]};
+var KL_CONN_STATE={on:{youtube:true,tiktok:false,instagram:false},when:"queue",sources:[],route:"copy"};
 function klConnCards(){
   $("conn-cards").innerHTML=KL_CONN.map(function(p){
     return '<div class="pfcard'+(p.connected?"":" off")+'">'+
@@ -7216,10 +7254,38 @@ window.klConnRefresh=function(){
   sel.innerHTML=KL_CONN_STATE.sources.map(function(s){
     return '<option value="'+esc(s.id)+'">'+esc(s.label)+"</option>"}).join("");
   if(KL_CONN_STATE.sources.some(function(s){return s.id===prev}))sel.value=prev;
+  $("conn-route").value=KL_CONN_STATE.route;
+  klConnRouteSync(false);
   klConnRenderPlatforms();
 };
 $("btn-conn-refresh").onclick=function(){klConnRefresh();toast("Daftar sumber dimuat ulang dari export, batch, dan antrian sesi ini")};
 $("conn-source").addEventListener("change",klConnRenderCaptions);
+function klConnRouteSync(announce){
+  var route=$("conn-route").value;
+  KL_CONN_STATE.route=route;
+  $("conn-repliz-box").style.display=route==="repliz"?"block":"none";
+  if(route==="repliz"&&KL_CONN_STATE.when!=="schedule"){
+    /* Repliz selalu butuh slot scheduleAt, jadi pindah ke mode Jadwalkan. */
+    KL_CONN_STATE.when="schedule";
+    $("conn-when").querySelectorAll("button").forEach(function(x){
+      x.classList.toggle("on",x.dataset.cw==="schedule")});
+    $("conn-schedule-box").style.display="block";
+    if(!$("conn-datetime").value){
+      var d=new Date(Date.now()+3600000);
+      $("conn-datetime").value=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+
+        String(d.getDate()).padStart(2,"0")+"T19:00";
+    }
+  }
+  $("conn-confirm").style.display="none";
+  if(announce)toast(route==="repliz"
+    ? "Repliz jadi jalur utama sesi ini — lengkapi key, Account ID, slot, dan URL media publik"
+    : "Jalur auto posting sesi ini: "+$("conn-route").selectedOptions[0].textContent.split(" — ")[0]);
+}
+$("conn-route").addEventListener("change",function(){klConnRouteSync(true)});
+$("btn-repliz-main").onclick=function(){
+  $("conn-route").value="repliz";klConnRouteSync(true);
+  $("conn-route").scrollIntoView({behavior:"smooth",block:"center"});
+};
 $("conn-when").querySelectorAll("button").forEach(function(b){
   b.onclick=function(){
     KL_CONN_STATE.when=b.dataset.cw;
@@ -7239,15 +7305,15 @@ function klConnWhenText(){
   var v=$("conn-datetime").value;
   return v?("terjadwal "+v.replace("T"," ")+" WITA"):"terjadwal (jam belum dipilih)";
 }
-function klConnStatus(html){
-  $("conn-status").innerHTML=html?'<div class="note" style="margin:0">'+html+"</div>":"";
+function klConnStatus(html,ok){
+  $("conn-status").innerHTML=html?'<div class="note'+(ok?" ok-note":"")+'" style="margin:0">'+html+"</div>":"";
 }
 $("btn-conn-review").onclick=function(){
   var src=klConnSelectedSource();
   var sel=KL_CONN.filter(function(p){return p.connected&&KL_CONN_STATE.on[p.id]});
   if(!src){klConnStatus("<b>Belum ada sumber klip.</b> Export dulu, atau masukkan rencana ke antrian.");return}
   if(!sel.length){klConnStatus("<b>Centang minimal satu platform yang terhubung</b> (YouTube, TikTok, atau Instagram).");return}
-  if(KL_CONN_STATE.when==="schedule"&&!$("conn-datetime").value){
+  if(KL_CONN_STATE.when==="schedule"&&!$("conn-datetime").value&&$("conn-route").value!=="repliz"){
     klConnStatus("<b>Pilih tanggal dan jam tayangnya dulu (WITA).</b>");return}
   var over=sel.filter(function(p){return $("conn-cap-"+p.id).value.length>p.limit});
   if(over.length){klConnStatus("<b>Caption "+over.map(function(p){return p.nm}).join(", ")+
@@ -7256,26 +7322,59 @@ $("btn-conn-review").onclick=function(){
   if(empty.length){klConnStatus("<b>Caption "+empty.map(function(p){return p.nm}).join(", ")+
     " masih kosong.</b> KlipLabs tidak mengarang caption untuk videomu — isi hook/caption di Studio atau tulis langsung di kotaknya.");return}
   var route=$("conn-route").value;
-  var routeText=route==="copy"?"salin paket posting untuk Muse jadwalkan via Postpone/Buffer"
+  KL_CONN_STATE.route=route;
+  var routeText=route==="repliz"?"Repliz — jadwal langsung dari HP ini (POST https://api.repliz.com/public/schedule)"
+    :route==="postpone"?"Postpone — salin paket posting untuk Muse jadwalkan"
+    :route==="buffer"?"Buffer — salin paket posting untuk Muse jadwalkan"
+    :route==="copy"?"salin paket posting untuk Muse jadwalkan"
     :route==="relay"?"kirim ke server relay milikmu (URL panel 07)"
     :"Web Share ke aplikasi di HP ini";
   var box=$("conn-confirm");
   box.style.display="block";
+  var replizMissing=route==="repliz"?klReplizMissing(sel):[];
+  var replizBlocking=replizMissing.filter(function(s){return s.blocking});
   box.innerHTML='<div class="note" style="margin:0"><b>Konfirmasi terakhir — periksa persisnya:</b><br>'+
     "Sumber: <b>"+esc(src.label)+"</b>"+(src.blob?"":" <b>(tanpa file video — rencana antrian saja)</b>")+"<br>"+
     "Jalur: <b>"+esc(routeText)+"</b> · Kapan: <b>"+esc(klConnWhenText())+"</b><br>"+
+    (route==="repliz"
+      ? "Slot Repliz: <b>"+esc($("conn-datetime").value?$("conn-datetime").value.replace("T"," ")+" WITA":"belum dipilih")+"</b> · URL media publik: <b>"+
+        esc($("conn-media-url").value.trim()||"belum diisi")+"</b> · Account ID: <b>"+
+        esc(KL_REPLIZ.accountId||"belum diisi")+"</b><br>"
+      : "")+
     sel.map(function(p){
-      return "<br><b>"+esc(p.nm)+" "+esc(p.acct)+" via "+esc(p.via)+":</b><br>"+
+      return "<br><b>"+esc(p.nm)+" "+esc(p.acct)+" via "+esc(route==="repliz"?"Repliz":p.via)+":</b><br>"+
         esc($("conn-cap-"+p.id).value).replace(/\n/g,"<br>");
     }).join("")+
-    (sel.some(function(p){return p.via==="Postpone"})
+    (route!=="repliz"&&sel.some(function(p){return p.via==="Postpone"})
       ? "<br><br><b>Kuota Postpone Free Desember sudah penuh</b> (5 post/bulan lintas akun) — paket ini mungkin baru bisa dijadwalkan bulan berikutnya atau setelah kuota dicek ulang di Postpone."
       : "")+
-    '<div class="row" style="margin-top:12px"><button class="btn sm primary" id="btn-conn-send">Ya, '+
-    (route==="copy"?"salin paketnya":route==="relay"?"kirim ke relay saya":"bagikan sekarang")+
-    '</button><button class="btn sm ghost" id="btn-conn-no">Batal</button></div></div>';
+    (route==="repliz"
+      ? "<br><br><b>Langkah Repliz:</b><br>"+replizMissing.map(function(s){
+          return (s.done?"✓ ":"○ ")+esc(s.label)+(s.done?"":" — <b>belum</b>");
+        }).join("<br>")+
+        (replizBlocking.length
+          ? "<br><br><b>Belum bisa dijadwalkan via Repliz</b> — selesaikan langkah yang belum di atas dulu. Statusnya sekarang: <b>belum terposting dan belum terjadwal</b>. Sambil menunggu, salin paket postingnya untuk Muse jadwalkan."
+          : "<br><br>Semua syarat kirim lengkap. Jadwal baru dianggap terjadwal setelah Repliz membalas sukses — responsnya ditampilkan apa adanya.")+
+        '<label class="check" style="margin-top:12px"><input type="checkbox" id="repliz-nodup">'+
+        "<span><b>Jadwal ini belum ada di Postpone</b><span>Satu jadwal Repliz = satu akun, dan klip yang sama tidak dijadwalkan dobel di Postpone.</span></span></label>"
+      : "")+
+    '<div class="row" style="margin-top:12px"><button class="btn sm primary" id="btn-conn-send"'+
+    (route==="repliz"&&replizBlocking.length?" disabled":"")+'>Ya, '+
+    (route==="repliz"?"jadwalkan via Repliz"
+      :route==="relay"?"kirim ke relay saya"
+      :route==="share"?"bagikan sekarang":"salin paketnya")+
+    '</button>'+
+    (route==="repliz"
+      ? '<button class="btn sm" id="btn-repliz-copy">Salin paket untuk Muse jadwalkan</button>'
+      : "")+
+    '<button class="btn sm ghost" id="btn-conn-no">Batal</button></div></div>';
   $("btn-conn-no").onclick=function(){box.style.display="none"};
   $("btn-conn-send").onclick=function(){klConnSend(src,sel,route)};
+  if(route==="repliz")$("btn-repliz-copy").onclick=function(){
+    copyText(klReplizPackage(src,sel),"Paket posting Repliz tersalin — tempel di chat Muse untuk dijadwalkan");
+    klConnStatus("<b>Paket tersalin, belum terposting dan belum terjadwal.</b> Tempel paketnya di chat Muse; Muse memverifikasi langkah Repliz/Postpone yang masih kurang sebelum menjadwalkan apa pun.");
+    box.style.display="none";
+  };
   box.scrollIntoView({behavior:"smooth",block:"center"});
 };
 async function klConnSend(src,sel,route){
@@ -7283,19 +7382,21 @@ async function klConnSend(src,sel,route){
   var lines=sel.map(function(p){
     return {p:p,caption:$("conn-cap-"+p.id).value};
   });
-  if(route==="copy"){
-    var txt="PAKET POSTING KLIPLABS — tolong jadwalkan setelah caption persis ini saya setujui.\n"+
+  if(route==="repliz"){await klReplizSend(src,sel,lines);return}
+  if(route==="copy"||route==="postpone"||route==="buffer"){
+    var viaLabel=route==="postpone"?"Postpone":route==="buffer"?"Buffer":null;
+    var txt="PAKET POSTING KLIPLABS — tolong jadwalkan"+(viaLabel?" via "+viaLabel:"")+" setelah caption persis ini saya setujui.\n"+
       "Sumber: "+src.label+"\nKapan: "+when+"\n"+
       (src.blob?"File video: "+src.name+" (sudah saya unduh dari KlipLabs; lampirkan file ini)\n"
               :"File video: belum ada hasil export untuk sumber ini — ini rencana captionnya saja.\n")+
       lines.map(function(x){
-        return "\n----- "+x.p.nm+" "+x.p.acct+" via "+x.p.via+" -----\n"+x.caption+"\n";
+        return "\n----- "+x.p.nm+" "+x.p.acct+" via "+(viaLabel||x.p.via)+" -----\n"+x.caption+"\n";
       }).join("")+
-      "\nCatatan kuota: Postpone Free 5 post/bulan lintas akun, Desember penuh per audit 22 Des 2026 22:56 WITA; Buffer @worldofmoslem_ antrean 5/10. Verifikasi slot sebelum menjadwalkan, dan jangan klaim terposting sebelum terverifikasi.";
+      "\nCatatan kuota: Postpone Free 5 post/bulan lintas akun, Desember penuh per audit 22 Des 2026 22:56 WITA; Buffer @worldofmoslem_ antrean 5/10. Repliz adalah pilihan jalur baru (Premium Rp29.000/bulan, Schedule API) dan belum terhubung sampai key + tes berhasil. Verifikasi slot sebelum menjadwalkan, jangan dobel jadwal yang sudah ada, dan jangan klaim terposting sebelum terverifikasi.";
     copyText(txt,"Paket posting tersalin — tempel di chat Muse untuk dijadwalkan");
     klConnStatus("<b>Paket tersalin, belum terposting.</b> Status per platform: "+
-      lines.map(function(x){return esc(x.p.nm)+" "+esc(x.p.acct)+": menunggu Muse menjadwalkan via "+esc(x.p.via)}).join(" · ")+
-      ". Tempel paketnya di chat Muse (lampirkan file videonya bila diminta), lalu Muse memverifikasi slot Postpone/Buffer sebelum menjadwalkan.");
+      lines.map(function(x){return esc(x.p.nm)+" "+esc(x.p.acct)+": menunggu Muse menjadwalkan via "+esc(viaLabel||x.p.via)}).join(" · ")+
+      ". Tempel paketnya di chat Muse (lampirkan file videonya bila diminta), lalu Muse memverifikasi slot "+esc(viaLabel||"Postpone/Buffer")+" sebelum menjadwalkan.");
     $("conn-confirm").style.display="none";
     return;
   }
@@ -7362,6 +7463,279 @@ async function klConnSend(src,sel,route){
     $("conn-confirm").style.display="none";
   }
 }
+
+/* ---- Repliz: pilihan jalur auto posting (22 Des 2026 malam) ----
+   API yang dipakai hanya yang sudah diteliti: Basic auth Access Key +
+   Secret Key (Settings -> Public API), GET /public/account untuk daftar
+   akun (_id = accountId), POST /public/schedule satu jadwal = satu akun
+   dengan media URL publik dan scheduleAt ISO offset +08:00. Key hanya
+   hidup di variabel sesi ini — tidak ada storage/cookie/URL/log/export
+   yang menyentuhnya, reload menghapusnya. Status terhubung/terjadwal
+   hanya diklaim setelah respons sukses terverifikasi. */
+var KL_REPLIZ={access:"",secret:"",accountId:"",tested:false,accounts:[],sent:{}};
+function klReplizMask(k){return k.length>4?"••••"+k.slice(-4):"••••"}
+function klReplizResult(html,ok){
+  $("repliz-result").innerHTML=html?'<div class="note'+(ok?" ok-note":"")+'" style="margin:0">'+html+"</div>":"";
+}
+function klReplizRender(){
+  var pill=$("repliz-status-pill"),ks=$("repliz-keystate");
+  if(KL_REPLIZ.tested){
+    pill.className="acct on";
+    pill.textContent=KL_REPLIZ.accounts.length
+      ? "Terhubung · tes berhasil ("+KL_REPLIZ.accounts.length+" akun terbaca)"
+      : "Terhubung · tes berhasil, belum ada akun terhubung di Repliz";
+  }else if(KL_REPLIZ.access&&KL_REPLIZ.secret){
+    pill.className="acct off2";
+    pill.textContent="Key sesi tersimpan · belum terhubung (Tes Koneksi belum berhasil)";
+  }else{
+    pill.className="acct off2";
+    pill.textContent="Belum terhubung · menunggu Access Key + Secret Key dan tes berhasil";
+  }
+  ks.innerHTML=(KL_REPLIZ.access&&KL_REPLIZ.secret)
+    ? '<span class="keymask">Access '+esc(klReplizMask(KL_REPLIZ.access))+'</span>'+
+      '<span class="keymask">Secret '+esc(klReplizMask(KL_REPLIZ.secret))+'</span>'+
+      "<span><b>Key sesi aktif, termasker.</b> "+
+      (KL_REPLIZ.accountId?"Account ID tujuan: <span class=\"mono\">"+esc(KL_REPLIZ.accountId)+"</span>. "
+                           :"Account ID belum dipilih — jalankan Tes Koneksi lalu pilih akunnya. ")+
+      "Reload atau Hapus membuang semuanya.</span>"
+    : "<span>Belum ada key sesi Repliz. Kartu ini belum terhubung; jalur Postpone/Buffer/Web Share/salin paket tetap jalan.</span>";
+}
+function klReplizAuth(){
+  return "Basic "+btoa(unescape(encodeURIComponent(KL_REPLIZ.access+":"+KL_REPLIZ.secret)));
+}
+async function klReplizFetch(path,opts,timeoutMs){
+  var ctl=new AbortController(),timer=setTimeout(function(){ctl.abort()},timeoutMs||45000);
+  try{
+    var r=await fetch("https://api.repliz.com"+path,Object.assign({},opts,{
+      headers:Object.assign({"Authorization":klReplizAuth(),"Accept":"application/json"},
+        (opts&&opts.headers)||{}),
+      signal:ctl.signal}));
+    var text=await r.text(),json=null;
+    try{json=JSON.parse(text)}catch(e){}
+    return {ok:r.ok,status:r.status,text:text,json:json};
+  }finally{clearTimeout(timer)}
+}
+function klReplizScheduleAt(v){
+  if(!v)return "";
+  return (/T\d\d:\d\d$/.test(v)?v+":00":v)+"+08:00";
+}
+function klReplizMediaOk(u){
+  try{
+    var p=new URL(u);
+    if(p.protocol!=="https:")return false;
+    if(/^(localhost|127\.|192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(p.hostname))return false;
+    return p.hostname.indexOf(".")>0;
+  }catch(e){return false}
+}
+function klReplizMissing(sel){
+  var keys=!!(KL_REPLIZ.access&&KL_REPLIZ.secret);
+  var slot=$("conn-datetime").value;
+  var slotOk=!!slot&&Date.parse(klReplizScheduleAt(slot))>Date.now();
+  var media=$("conn-media-url").value.trim();
+  return [
+    {label:"Daftar/upgrade Repliz Premium di repliz.app (Schedule API mulai Premium Rp29.000/bulan; cek harga live di dashboard)",
+     done:KL_REPLIZ.tested,blocking:false},
+    {label:"Hubungkan YouTube @reviewsemua99 dan/atau TikTok @sportscenterltd lewat login resmi platform di Repliz",
+     done:KL_REPLIZ.tested&&KL_REPLIZ.accounts.length>0,blocking:false},
+    {label:"Isi Access Key + Secret Key (Settings → Public API) lalu Simpan sesi",
+     done:keys,blocking:!keys},
+    {label:"Tes Koneksi berhasil membaca daftar akun (GET https://api.repliz.com/public/account)",
+     done:KL_REPLIZ.tested,blocking:false},
+    {label:"Account ID tujuan terisi (pilih _id akun dari hasil tes)",
+     done:!!KL_REPLIZ.accountId,blocking:!KL_REPLIZ.accountId},
+    {label:"Tepat satu platform tujuan terpilih — satu jadwal Repliz = satu akun (sekarang "+sel.length+" terpilih)",
+     done:sel.length===1,blocking:sel.length!==1},
+    {label:"Slot tanggal + jam WITA di masa depan terpilih"+(slot?" ("+slot.replace("T"," ")+" WITA)":""),
+     done:slotOk,blocking:!slotOk},
+    {label:"URL media publik https terisi dan bisa dibuka tanpa login sampai slotnya tayang",
+     done:klReplizMediaOk(media),blocking:!klReplizMediaOk(media)}
+  ];
+}
+function klReplizPackage(src,sel){
+  var slot=$("conn-datetime").value;
+  return "PAKET POSTING KLIPLABS — tolong jadwalkan via Repliz setelah caption persis ini saya setujui.\n"+
+    "Sumber: "+src.label+"\n"+
+    "Slot: "+(slot?slot.replace("T"," ")+" WITA":"belum dipilih")+"\n"+
+    "URL media publik: "+($("conn-media-url").value.trim()||"belum diisi — media wajib URL publik untuk Repliz")+"\n"+
+    "Account ID Repliz: "+(KL_REPLIZ.accountId||"belum dipilih")+"\n"+
+    sel.map(function(p){
+      return "\n----- "+p.nm+" "+p.acct+" via Repliz -----\n"+$("conn-cap-"+p.id).value+"\n";
+    }).join("")+
+    "\nLangkah yang masih kurang:\n"+
+    klReplizMissing(sel).filter(function(s){return !s.done})
+      .map(function(s){return "- "+s.label}).join("\n")+
+    "\nCatatan: key Repliz tidak ikut paket ini (sesi HP saja). Satu jadwal = satu akun, jangan dobel jadwal yang sudah ada di Postpone, dan jangan klaim terjadwal sebelum respons sukses Repliz terverifikasi. TikTok GO: tag lokasi/voucher tetap dicek di aplikasi TikTok.";
+}
+function klReplizStatusWithCopy(html,src,sel){
+  klConnStatus(html+'<div class="row" style="margin-top:10px">'+
+    '<button class="btn sm" id="btn-repliz-copy2">Salin paket untuk Muse jadwalkan</button></div>');
+  $("btn-repliz-copy2").onclick=function(){
+    copyText(klReplizPackage(src,sel),"Paket posting Repliz tersalin — tempel di chat Muse untuk dijadwalkan");
+  };
+}
+async function klReplizSend(src,sel,lines){
+  var blocking=klReplizMissing(sel).filter(function(s){return s.blocking});
+  if(blocking.length){
+    klReplizStatusWithCopy("<b>Belum bisa dijadwalkan via Repliz — belum terposting dan belum terjadwal.</b> Yang masih kurang:<br>"+
+      blocking.map(function(s){return "○ "+esc(s.label)}).join("<br>"),src,sel);
+    return;
+  }
+  var nodup=$("repliz-nodup");
+  if(nodup&&!nodup.checked){
+    klConnStatus("<b>Centang dulu konfirmasi &ldquo;jadwal ini belum ada di Postpone&rdquo;</b> di kotak konfirmasi, supaya klip yang sama tidak tayang dobel.");
+    return;
+  }
+  var caption=lines[0].caption;
+  var title=String(src.plan.title||src.plan.hook||caption.split("\n")[0]||src.name||"KlipLabs").slice(0,100);
+  var media=$("conn-media-url").value.trim();
+  var scheduleAt=klReplizScheduleAt($("conn-datetime").value);
+  var sig=KL_REPLIZ.accountId+"|"+scheduleAt+"|"+media+"|"+caption;
+  if(KL_REPLIZ.sent[sig]){
+    klConnStatus("<b>Jadwal yang persis sama sudah terkirim di sesi ini</b> (scheduleId/respons: "+
+      esc(String(KL_REPLIZ.sent[sig]))+"), jadi tidak dikirim ulang supaya tidak dobel. "+
+      "Ubah slot/caption/media bila memang mau jadwal kedua.");
+    return;
+  }
+  var btn=$("btn-conn-send");if(btn)btn.disabled=true;
+  klConnStatus("<b>Mengirim POST https://api.repliz.com/public/schedule…</b> Statusnya belum terjadwal sampai Repliz membalas sukses.");
+  try{
+    var res=await klReplizFetch("/public/schedule",{method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({title:title,description:caption,type:"video",
+        medias:[{type:"video",url:media}],accountId:KL_REPLIZ.accountId,
+        scheduleAt:scheduleAt})},60000);
+    if(!res.ok){
+      klReplizStatusWithCopy("<b>Repliz menolak jadwalnya (HTTP "+res.status+") — belum terjadwal.</b> Respons apa adanya: "+
+        esc(res.text.slice(0,400)||"(kosong)")+
+        "<br>Periksa status Premium, Account ID, dan URL media publiknya, lalu coba lagi. Clip dan export tidak terganggu.",src,sel);
+      return;
+    }
+    var j=res.json||{},d=j.data||{};
+    var sid=j.scheduleId||j._id||j.id||d.scheduleId||d._id||d.id||"";
+    KL_REPLIZ.sent[sig]=sid||"sukses tanpa id terbaca";
+    klConnStatus("<b>Terjadwal via Repliz — respons sukses terverifikasi.</b>"+
+      (sid?" scheduleId: <span class=\"mono\">"+esc(String(sid))+"</span>.":"")+
+      "<br>Akun: "+esc(sel[0].nm)+" "+esc(sel[0].acct)+" · slot "+esc($("conn-datetime").value.replace("T"," "))+" WITA."+
+      "<br>Respons Repliz apa adanya: "+esc(res.text.slice(0,400)||"(kosong)")+
+      "<br>Cek lagi di dashboard Repliz dan di platformnya saat slot tayang; untuk TikTok GO, tag lokasi/voucher tetap dicek di aplikasi TikTok.",true);
+    $("conn-confirm").style.display="none";
+  }catch(e){
+    klReplizStatusWithCopy("<b>Kirim jadwal ke Repliz belum berhasil — belum terjadwal.</b> "+
+      esc(e&&e.name==="AbortError"
+        ? "api.repliz.com tidak menjawab dalam 60 detik."
+        : "Browser tidak bisa menghubungi api.repliz.com langsung — penyebab paling umum CORS (API tidak mengizinkan panggilan dari asal halaman ini) atau jaringan HP putus. Ini bukan bukti key-nya salah.")+
+      "<br>Clip, caption, dan export tidak terganggu. Salin paketnya untuk Muse jadwalkan, atau coba lagi dari jaringan lain.",src,sel);
+  }finally{
+    if(btn)btn.disabled=false;
+  }
+}
+function klReplizSave(quiet){
+  var access=$("repliz-access").value.trim(),secret=$("repliz-secret").value.trim();
+  if((access&&access.length<4)||(secret&&secret.length<4)){
+    klReplizResult("<b>Key-nya kelihatan belum lengkap.</b> Tempel Access Key dan Secret Key utuh dari Settings → Public API di dashboard Repliz.");
+    return false;
+  }
+  if(access||secret){
+    if(access)KL_REPLIZ.access=access;
+    if(secret)KL_REPLIZ.secret=secret;
+    KL_REPLIZ.tested=false;KL_REPLIZ.accounts=[];$("repliz-accounts").innerHTML="";
+  }
+  KL_REPLIZ.accountId=$("repliz-account").value.trim();
+  $("repliz-access").value="";$("repliz-access").type="password";$("btn-repliz-access-vis").textContent="Lihat";
+  $("repliz-secret").value="";$("repliz-secret").type="password";$("btn-repliz-secret-vis").textContent="Lihat";
+  klReplizRender();
+  if(!KL_REPLIZ.access||!KL_REPLIZ.secret){
+    if(!quiet)klReplizResult("<b>Isi Access Key dan Secret Key dua-duanya dulu</b> dari Settings → Public API, lalu Simpan sesi. Belum ada yang tersimpan sebagai pasangan key yang lengkap.");
+    return false;
+  }
+  if(!quiet){
+    klReplizResult("<b>Key tersimpan untuk sesi ini saja</b> (Access "+esc(klReplizMask(KL_REPLIZ.access))+
+      ", Secret "+esc(klReplizMask(KL_REPLIZ.secret))+"). Kolomnya sudah dikosongkan dan key utuhnya tidak ditampilkan lagi. "+
+      "Statusnya masih <b>belum terhubung</b> — ketuk Tes Koneksi untuk membuktikannya ke GET https://api.repliz.com/public/account.",true);
+    toast("Key Repliz sesi aktif — hilang saat reload");
+  }
+  return true;
+}
+$("btn-repliz-save").onclick=function(){klReplizSave(false)};
+$("btn-repliz-clear").onclick=function(){
+  KL_REPLIZ={access:"",secret:"",accountId:"",tested:false,accounts:[],sent:{}};
+  $("repliz-access").value="";$("repliz-access").type="password";$("btn-repliz-access-vis").textContent="Lihat";
+  $("repliz-secret").value="";$("repliz-secret").type="password";$("btn-repliz-secret-vis").textContent="Lihat";
+  $("repliz-account").value="";$("repliz-accounts").innerHTML="";
+  klReplizRender();
+  klReplizResult("<b>Key dan Account ID Repliz sudah dihapus dari memori sesi.</b> Tidak ada salinannya di penyimpanan browser, URL, log, atau export apa pun. Status kembali belum terhubung.");
+  toast("Key Repliz sesi dihapus");
+};
+[["btn-repliz-access-vis","repliz-access"],["btn-repliz-secret-vis","repliz-secret"]].forEach(function(pair){
+  $(pair[0]).onclick=function(){
+    var i=$(pair[1]),show=i.type==="password";
+    i.type=show?"text":"password";this.textContent=show?"Sembunyikan":"Lihat";
+  };
+});
+function klReplizRenderAccounts(){
+  var box=$("repliz-accounts");
+  if(!KL_REPLIZ.accounts.length){box.innerHTML="";return}
+  box.innerHTML='<p class="small mut" style="margin:0 0 8px"><b>Akun terhubung di Repliz</b> — pilih satu sebagai Account ID tujuan (satu jadwal = satu akun):</p>'+
+    KL_REPLIZ.accounts.map(function(a,i){
+      var id=a._id||a.id||a.accountId||"";
+      var platform=a.platform||a.type||a.provider||a.social||"platform tidak terbaca";
+      var handle=a.username||a.handle||a.name||a.title||a.displayName||"";
+      return '<div class="pfcard" style="margin-bottom:8px"><div class="head2"><div class="tx">'+
+        "<h3>"+esc(String(platform))+(handle?' <span class="dim" style="font-weight:700">· '+esc(String(handle))+"</span>":"")+"</h3>"+
+        '<span class="tiny dim mono">'+esc(id?String(id):JSON.stringify(a).slice(0,160))+"</span></div></div>"+
+        (id?'<div class="row" style="margin-top:8px"><button type="button" class="btn sm'+
+          (KL_REPLIZ.accountId===String(id)?" primary":" ghost")+'" data-repliz-acct="'+i+'" style="min-height:44px">'+
+          (KL_REPLIZ.accountId===String(id)?"Account ID ini sedang dipakai":"Pakai accountId ini")+"</button></div>":"")+
+        "</div>";
+    }).join("");
+  box.querySelectorAll("[data-repliz-acct]").forEach(function(b){
+    b.onclick=function(){
+      var a=KL_REPLIZ.accounts[+b.dataset.replizAcct];
+      KL_REPLIZ.accountId=String(a._id||a.id||a.accountId||"");
+      $("repliz-account").value=KL_REPLIZ.accountId;
+      klReplizRender();klReplizRenderAccounts();
+      toast("Account ID Repliz dipilih untuk sesi ini");
+    };
+  });
+}
+$("btn-repliz-test").onclick=async function(){
+  if($("repliz-access").value.trim()||$("repliz-secret").value.trim())klReplizSave(true);
+  else KL_REPLIZ.accountId=$("repliz-account").value.trim();
+  klReplizRender();
+  if(!KL_REPLIZ.access||!KL_REPLIZ.secret){
+    klReplizResult("<b>Belum ada key untuk dites.</b> Isi Access Key + Secret Key dari Settings → Public API, Simpan sesi, baru Tes Koneksi. Status: belum terhubung.");
+    return;
+  }
+  this.disabled=true;
+  klReplizResult("Menghubungi <span class=\"mono\">GET https://api.repliz.com/public/account</span> dengan Basic auth key sesi ini…");
+  try{
+    var res=await klReplizFetch("/public/account",{method:"GET"},45000);
+    if(!res.ok){
+      KL_REPLIZ.tested=false;klReplizRender();
+      klReplizResult("<b>Tes Koneksi belum berhasil — Repliz menjawab HTTP "+res.status+", status tetap belum terhubung.</b> Respons apa adanya: "+
+        esc(res.text.slice(0,400)||"(kosong)")+
+        "<br>Periksa Access/Secret Key dari Settings → Public API dan status paket Premium-nya di repliz.app. Clip, caption, dan export tidak terganggu.");
+      return;
+    }
+    var j=res.json;
+    var list=Array.isArray(j)?j:(j&&(j.data||j.accounts||j.result))||[];
+    if(!Array.isArray(list))list=[];
+    KL_REPLIZ.tested=true;KL_REPLIZ.accounts=list;
+    klReplizRender();klReplizRenderAccounts();
+    klReplizResult(list.length
+      ? "<b>Koneksi Repliz berhasil: "+list.length+" akun terbaca.</b> Pilih Account ID tujuan dari daftar di atas, lalu jadwalkan dari bagian Kirim hasil export di bawah dengan jalur Repliz."
+      : "<b>Koneksi Repliz berhasil, tapi belum ada akun terhubung.</b> Hubungkan YouTube @reviewsemua99 dan/atau TikTok @sportscenterltd lewat login resmi platform di repliz.app, lalu Tes Koneksi lagi untuk memilih Account ID-nya.",true);
+    toast("Tes Repliz berhasil — "+list.length+" akun terbaca");
+  }catch(e){
+    KL_REPLIZ.tested=false;klReplizRender();
+    klReplizResult("<b>Tes Koneksi belum berhasil — status tetap belum terhubung.</b> "+
+      esc(e&&e.name==="AbortError"
+        ? "api.repliz.com tidak menjawab dalam 45 detik; cek koneksi HP lalu coba sekali lagi."
+        : "Browser tidak bisa menghubungi api.repliz.com langsung — penyebab paling umum CORS (API tidak mengizinkan panggilan dari asal halaman ini) atau jaringan HP putus. Ini bukan bukti key-nya salah.")+
+      "<br>Key sesi tetap hanya di memori; clip, caption, dan export tidak terganggu, dan paket salin untuk Muse tetap jalan.");
+  }finally{this.disabled=false}
+};
+klReplizRender();
 
 /* ---- draf balas komentar sesuai aturan channel ---- */
 var KL_REPLY_RULES={
