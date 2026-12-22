@@ -7,17 +7,17 @@
 <meta name="theme-color" content="#edf0f3">
 <link rel="icon" href="data:,">
 <title>KlipLabs — AI Video Clipper Versi Kita</title>
-<meta name="kliplabs-web-version" content="2026.12.21.0831">
+<meta name="kliplabs-web-version" content="2026.12.22.2308">
 <script>
 /* Penanda versi bundle web. APK KlipLabs membaca ini (window.KLIPLABS_WEB_VERSION
    atau meta di atas) untuk membandingkan bundle yang terpasang dengan yang
    terbaru, lalu mengunduh bundle web baru saja — tanpa install ulang APK.
    String versi sengaja bisa diurutkan apa adanya: YYYY.MM.DD.HHMM (WITA). */
-window.KLIPLABS_WEB_VERSION="2026.12.21.0831";
+window.KLIPLABS_WEB_VERSION="2026.12.22.2308";
 window.KLIPLABS_WEB_BUILD={
-  version:"2026.12.21.0831",
-  builtAt:"2026-12-21T08:31:00+08:00",
-  notes:"Trend Radar diperbarui dari riset 21 Desember 2026: Leaving Behind in 2026, Wearing vs Styling 11-13 detik, expectation vs reality, thesis line plus caption karaoke, hook result-first, dan pasangan video-carousel, lengkap dengan hook siap pakai berskor 60 ke atas. Auto caption dari suara video dan semua fitur lain tidak berubah."
+  version:"2026.12.22.2308",
+  builtAt:"2026-12-22T23:08:00+08:00",
+  notes:"Auto caption diperbaiki untuk file galeri yang ditolak decodeAudioData WebView: rantai ekstraksi native APK, decodeAudioData, demux MP4 + WebCodecs, lalu tangkap realtime. Batch Klip Quick Process multi-klip dari transkrip dengan export berurutan. Potong hening otomatis + loudness aproksimasi -14 LUFS dengan limiter. Panel Konektor & Auto Posting dan draf balas komentar sesuai status audit 22 Des 2026. Semua fitur lama tetap."
 };
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -536,6 +536,27 @@ nav.bottom button.on .nl{display:inline}
 .rule3 div{background:#121417;color:#fff;border-radius:20px;padding:16px}
 .rule3 b{display:block;font-size:15px;margin-bottom:4px}
 .rule3 p{font-size:12.5px;color:#a7b0b8;margin:0;line-height:1.55}
+
+/* Batch Klip (Quick Process) + potong hening — 22 Des 2026 */
+.batch-item{border:1px solid var(--line);border-radius:20px;padding:15px;background:#fbfcfd;margin-bottom:12px;min-width:0}
+.batch-item.off{opacity:.55}
+.batch-item .bhead{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.batch-item .bscore{width:54px;height:54px;flex:none;border-radius:50%;display:grid;place-items:center;position:relative;
+  background:conic-gradient(var(--y2) calc(var(--p)*1%),#e8edf0 0)}
+.batch-item .bscore:after{content:"";position:absolute;inset:5px;border-radius:50%;background:#fbfcfd}
+.batch-item .bscore b{position:relative;z-index:1;font-size:17px;font-weight:900;letter-spacing:-.03em}
+.batch-item .btime{font-family:var(--mono);font-size:12.5px;font-weight:600;color:#8a6d00}
+.batch-item .bcap{font-size:13.5px;line-height:1.55;color:var(--mut);margin:9px 0 0;overflow-wrap:anywhere}
+.batch-item label.f{margin-top:11px}
+.batch-item .bstatus{font-size:13px;font-weight:700;margin-top:11px}
+.batch-item .bstatus:empty{margin:0}
+.batch-item .bresult{margin-top:12px;display:none}
+.batch-item .bresult.on{display:block}
+.batch-item .bresult video{width:100%;max-width:240px;aspect-ratio:9/16;border-radius:16px;background:#000;display:block}
+.batch-check{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:13.5px;cursor:pointer;min-height:44px}
+.batch-check input{width:22px;height:22px;accent-color:#121417;flex:none}
+.sil-segs{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.sil-segs span{font-family:var(--mono);font-size:11.5px;font-weight:600;background:#fff0bf;color:#6b5600;border-radius:999px;padding:4px 10px}
 </style>
 </head>
 <body>
@@ -729,9 +750,9 @@ nav.bottom button.on .nl{display:inline}
     <p class="tiny dim" style="margin-top:12px">Pembaruan hanya mengganti tampilan dan fitur KlipLabs. Video di galeri, hasil export di Download/KlipLabs, dan file kamu tidak disentuh. Yang memang tidak ikut terbawa adalah isi sesi: API key yang kamu ketik dan video yang sedang terbuka perlu dimasukkan lagi setelah aplikasi dimuat ulang, karena keduanya sengaja tidak pernah disimpan permanen.</p>
   </div>
   <div class="panel" style="border-radius:30px">
-    <h2 style="margin-bottom:12px">Platform · Postpone, 20 Des 2026</h2>
+    <h2 style="margin-bottom:12px">Platform · audit 22 Des 2026, 22:56 WITA</h2>
     <div id="akun-platforms"></div>
-    <p class="tiny dim" style="margin-top:10px">Menghubungkan yang belum: postpone.app → Settings → Social Accounts, lalu kabari Muse supaya statusnya diperbarui dari pemeriksaan live.</p>
+    <p class="tiny dim" style="margin-top:10px">Kuota Postpone Free 5 post/bulan total lintas akun dan Desember sudah penuh. Threads/Facebook/Instagram langsung: tombol Hubungkan resmi ada di panel 08 Konektor &amp; Auto Posting di Studio. X belum terhubung di mana pun. Rincian per platform juga di panel 08.</p>
   </div>
   <div class="duo">
     <button class="bigcard mint" id="btn-akun-key" style="margin:0;min-height:150px"><h2>API Key<br>Sumopod</h2><span class="tagpill">Sisa ±US$0,80</span></button>
@@ -931,7 +952,7 @@ nav.bottom button.on .nl{display:inline}
         <div id="text-restore"></div>
         <div class="autocap" id="autocap-panel">
           <h3>Auto caption dari suara video</h3>
-          <p class="small mut" style="margin:0">Satu klik: KlipLabs mendengarkan voice over atau suara di video ini langsung di perangkatmu (Whisper), lalu caption karaokenya terbentuk mengikuti timestamp suara asli. <b>Audio tidak keluar HP</b> dan tidak ada biaya per video. Pertama kali dipakai, model suaranya diunduh sekali sekitar <b>90 MB</b> lalu tersimpan di cache browser/WebView bila bisa — sesudah itu auto caption bisa jalan offline.</p>
+          <p class="small mut" style="margin:0">Satu klik: KlipLabs mendengarkan voice over atau suara di video ini langsung di perangkatmu (Whisper), lalu caption karaokenya terbentuk mengikuti timestamp suara asli. <b>Audio tidak keluar HP</b> dan tidak ada biaya per video. Pertama kali dipakai, model suaranya diunduh sekali sekitar <b>90 MB</b> lalu tersimpan di cache browser/WebView bila bisa — sesudah itu auto caption bisa jalan offline. Kalau pemutar di dalam aplikasi menolak mendekode audio file galerimu, KlipLabs otomatis mencoba jalur lain berurutan: ekstraksi lewat aplikasi, demux MP4 + WebCodecs, lalu menangkap audio realtime dari pemutar — tahap yang sedang dipakai selalu ditampilkan.</p>
           <div class="grid2 mt">
             <div><label class="f" for="autocap-lang">Bahasa suara</label>
               <select id="autocap-lang">
@@ -1161,10 +1182,30 @@ nav.bottom button.on .nl{display:inline}
           <div class="slider"><div class="top"><b>Volume master export</b><span class="val" id="v-vol">100%</span></div>
             <input type="range" id="vol" min="0" max="150" value="100"></div>
           <div>
-            <label class="switchrow"><span class="tx"><b>Normalisasi suara</b><span>Kompresor WebAudio — target sekitar −14 LUFS, standar TikTok &amp; YouTube</span></span>
+            <label class="switchrow"><span class="tx"><b>Normalisasi suara</b><span>Kompresor + limiter ceiling −1 dB. Setelah audio dianalisis di bawah, gain otomatis mendekati target −14 LUFS (aproksimasi, bukan LUFS terukur penuh)</span></span>
             <span class="sw"><input type="checkbox" id="normalize" checked><i></i></span></label>
           </div>
         </div>
+
+        <div class="vo-src mt" id="silence-panel">
+          <h3>Potong hening otomatis + loudness</h3>
+          <p class="small mut">KlipLabs mendengarkan level audio video ini di perangkatmu, menandai jeda hening di dalam rentang trim, dan mengukur kerasnya suara klip. Dengan toggle di bawah menyala, preview dan export melompati jeda itu — caption tetap sinkron terhadap waktu video asli, karena yang dilompati hanya jedanya. Angka loudness-nya <b>aproksimasi dari level RMS</b>, bukan pengukuran LUFS terstandar penuh, jadi perlakukan sebagai patokan kasar mendekati −14 LUFS.</p>
+          <div class="row mt">
+            <button class="btn primary" id="btn-sil-analyze" style="min-height:50px">Analisis audio video ini</button>
+            <span class="tiny dim" id="sil-analyze-note">Sekali analisis berlaku untuk semua trim dan batch klip video ini. Audio tidak keluar HP.</span>
+          </div>
+          <div class="grid2" style="gap:6px 18px">
+            <div class="slider"><div class="top"><b>Ambang hening</b><span class="val" id="v-sil-thr">−38 dB</span></div>
+              <input type="range" id="sil-thr" min="-60" max="-20" step="1" value="-38" aria-label="Ambang hening dalam dB"></div>
+            <div class="slider"><div class="top"><b>Jeda minimum yang dipotong</b><span class="val" id="v-sil-min">0,6 dtk</span></div>
+              <input type="range" id="sil-min" min="0.3" max="1.5" step="0.1" value="0.6" aria-label="Jeda hening minimum dalam detik"></div>
+          </div>
+          <label class="switchrow"><span class="tx"><b>Lewati bagian hening</b><span>Preview dan export melompati jeda hening di dalam trim. Voice over file tetap berjalan terus, jadi bila VO aktif sinkronnya bergeser sebesar jeda yang dilompati.</span></span>
+            <span class="sw"><input type="checkbox" id="sil-skip"><i></i></span></label>
+          <div id="sil-status" role="status" aria-live="polite"></div>
+          <div id="sil-loud" style="margin-top:10px"></div>
+        </div>
+
         <div class="grid2 mt">
           <div><label class="f" for="res">Resolusi export</label>
             <select id="res"><option value="720">720 × 1280 — cepat, hemat kuota</option><option value="1080">1080 × 1920 — tajam, HP kelas atas</option></select></div>
@@ -1199,6 +1240,28 @@ nav.bottom button.on .nl{display:inline}
             </div>
           </div>
         </div>
+      </div>
+
+      <div class="panel" id="batch-panel">
+        <div class="panel-head"><span class="no">QP</span><h2>Batch Klip — Quick Process</h2><span class="sub">satu video, beberapa klip sekali jalan</span></div>
+        <p class="small mut" style="margin-top:0">Dari transkrip/caption video ini, KlipLabs menyusun rencana 3–5 klip terbaik yang tidak tumpang tindih, dinilai dengan skor momen transparan yang sama seperti tab Momen AI. Tiap klip bisa dicentang, hook-nya diedit, dan di-preview trim-nya dulu. Export berjalan berurutan memakai mesin, layout, caption karaoke, brand, dan campuran voice over yang sedang aktif — termasuk potong hening bila toggle-nya menyala. Render-nya real-time di HP ini, jadi 5 klip 30 detik butuh sekitar 2,5 menit dan layar sebaiknya tetap menyala.</p>
+        <label class="f">Durasi tiap klip batch</label>
+        <div class="seg" id="batch-dur" role="group" aria-label="Durasi tiap klip batch">
+          <button type="button" data-bdur="15">15 dtk</button>
+          <button type="button" data-bdur="30" class="on">30 dtk</button>
+          <button type="button" data-bdur="45">45 dtk</button>
+          <button type="button" data-bdur="60">60 dtk</button>
+        </div>
+        <div class="row mt">
+          <button class="btn primary" id="btn-batch-plan" style="min-height:52px;flex:1">Buat rencana batch dari transkrip</button>
+        </div>
+        <div id="batch-status" role="status" aria-live="polite" style="margin-top:12px"></div>
+        <div id="batch-list"></div>
+        <div class="row" id="batch-actions" style="display:none">
+          <button class="btn primary" id="btn-batch-export" style="min-height:54px;flex:1;font-size:15px">Export semua klip terpilih</button>
+          <button class="btn danger" id="btn-batch-cancel" style="min-height:54px;display:none">Berhenti</button>
+        </div>
+        <p class="tiny dim" style="margin-top:9px">Pernyataan hak di panel 05 tetap wajib sebelum batch export, sama seperti export tunggal. Klip yang selesai dan audionya terbukti tidak sunyi otomatis masuk antrian posting dengan caption klipnya sendiri; satu klip gagal tidak menghentikan sisanya, dan Berhenti membatalkan klip yang sedang dirender tanpa merusak yang sudah jadi.</p>
       </div>
 
       <div class="panel">
@@ -1251,15 +1314,88 @@ nav.bottom button.on .nl{display:inline}
         <div id="upload-confirm" style="display:none;margin-top:14px"></div>
         <div id="upload-status" style="margin-top:14px"></div>
         <details style="margin-top:14px">
-          <summary style="cursor:pointer;font-weight:800;font-size:14px;min-height:36px;display:flex;align-items:center">Menghubungkan Threads, X, dan @andes.ads</summary>
+          <summary style="cursor:pointer;font-weight:800;font-size:14px;min-height:36px;display:flex;align-items:center">Status koneksi per audit 22 Des 2026</summary>
           <ol class="steps" style="margin-top:10px">
-            <li><span><b>Buka postpone.app lalu Settings → Social Accounts.</b> Status per 20 Des 2026: yang terhubung baru TikTok @sportscenterltd dan YouTube @reviewsemua99.</span></li>
-            <li><span><b>Hubungkan Threads, X @lingarajveera, dan TikTok @andes.ads</b> satu per satu lewat tombol Connect, lalu setujui izinnya di aplikasi masing-masing. Ini harus kamu sendiri yang melakukannya karena menyangkut login akunmu.</span></li>
-            <li><span><b>Kabari Muse setelah terhubung.</b> Status di panel ini akan diperbarui dari pemeriksaan live Postpone, dan Muse bisa menjadwalkan paket posting yang kamu salin. Sebelum itu, KlipLabs tidak akan mengklaim Threads atau X bisa auto upload.</span></li>
+            <li><span><b>Terhubung:</b> YouTube @reviewsemua99 dan TikTok @sportscenterltd via Postpone; Instagram @worldofmoslem_ via Buffer. Kuota Postpone Free 5 post/bulan total lintas akun dan Desember sudah penuh (4 published + 1 scheduled 23 Des 05:30 WITA), jadi slot Postpone berikutnya perlu diverifikasi dulu. Simple Tax Law dan TikTok @andes.ads tidak ada di Postpone.</span></li>
+            <li><span><b>Belum terhubung:</b> Threads dan Facebook (konektor langsung Meta tersedia, tombol Hubungkan ada di panel 08 Konektor &amp; Auto Posting), dan X (tidak ada konektor langsung; hubungkan di postpone.app berbagi kuota 5/bulan, atau tambah channel Buffer — dukungan X di Buffer Free belum terverifikasi).</span></li>
+            <li><span><b>Balas komentar belum otomatis di mana pun:</b> YouTube butuh akses owner Studio/API, TikTok manual, Instagram baru bisa setelah konektor langsung terhubung. Panel 08 punya aturan dan generator drafnya.</span></li>
           </ol>
         </details>
       </div>
 
+      <div class="panel" id="conn-panel">
+        <div class="panel-head"><span class="no">08</span><h2>Konektor &amp; Auto Posting</h2><span class="sub">status audit 22 Des 2026 · 22:56 WITA</span></div>
+        <p class="small mut" style="margin-top:0">Status di bawah dari audit live 22 Desember 2026 pukul 22:56 WITA dan bisa berubah — verifikasi slotnya di Postpone/Buffer sebelum mengandalkan jadwal. Tombol Hubungkan membuka halaman resmi platform/layanan; KlipLabs tidak pernah meminta password akunmu di aplikasi ini. WoopSocial tidak dipakai: nol akun terhubung dan trial berkartunya kamu tolak.</p>
+        <div id="conn-cards"></div>
+
+        <div class="vo-src mt">
+          <h3>Kirim hasil export / antrian / batch</h3>
+          <p class="small mut">Pilih sumbernya dan platform yang <b>benar-benar terhubung</b>, periksa caption persis per platform, lalu satu konfirmasi. Jalur kirim dari HP ini ada tiga: salin paket posting untuk Muse jadwalkan via Postpone/Buffer, server relay milikmu (URL di panel 07), atau Web Share ke aplikasi di HP. <b>Tidak ada yang diklaim terposting sebelum terverifikasi</b> — status tiap platform ditulis apa adanya sesudah kirim. Ingat: kuota Postpone Free Desember sudah penuh.</p>
+          <div class="grid2 mt">
+            <div><label class="f" for="conn-source">Sumber klip</label>
+              <select id="conn-source"></select></div>
+            <div><label class="f" for="conn-route">Jalur kirim</label>
+              <select id="conn-route">
+                <option value="copy">Salin paket untuk Muse jadwalkan (Postpone/Buffer)</option>
+                <option value="relay">Server relay saya (URL panel 07)</option>
+                <option value="share">Web Share ke aplikasi di HP</option>
+              </select></div>
+          </div>
+          <div class="row" style="margin-top:8px">
+            <button class="btn sm ghost" id="btn-conn-refresh">Muat ulang daftar sumber</button>
+            <span class="tiny dim">Hasil export tunggal, klip batch yang selesai, dan rencana di antrian posting muncul di daftar sumber.</span>
+          </div>
+          <label class="f mt">Platform tujuan <span class="dim">(hanya yang terhubung yang bisa dipilih)</span></label>
+          <div id="conn-platforms"></div>
+          <div id="conn-captions" style="margin-top:12px"></div>
+          <label class="f mt">Kapan tayang</label>
+          <div class="seg" id="conn-when">
+            <button type="button" data-cw="now">Posting sekarang</button>
+            <button type="button" data-cw="queue" class="on">Antrian slot berikutnya</button>
+            <button type="button" data-cw="schedule">Jadwalkan</button>
+          </div>
+          <div id="conn-schedule-box" style="display:none;margin-top:12px">
+            <label class="f" for="conn-datetime">Tanggal dan jam (WITA)</label>
+            <input type="datetime-local" id="conn-datetime">
+          </div>
+          <div class="row mt">
+            <button class="btn primary" id="btn-conn-review" style="min-height:52px;flex:1">Tinjau &amp; konfirmasi kirim</button>
+          </div>
+          <div id="conn-confirm" style="display:none;margin-top:14px"></div>
+          <div id="conn-status" style="margin-top:14px" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="vo-src mt" id="reply-panel">
+          <h3>Auto balas komentar — aturan &amp; draf</h3>
+          <div class="note" style="margin:0 0 12px"><b>Balas otomatis belum aktif di platform mana pun hari ini.</b> YouTube tidak bisa dibalas via Postpone (butuh akses owner Studio/API, owner belum terverifikasi), TikTok tidak bisa via Postpone, Instagram tidak bisa via Buffer. Balasan otomatis baru mungkin setelah konektor langsung Meta terhubung untuk Instagram, Threads, atau Facebook; TikTok dan X tetap manual. Yang jalan sekarang: generator draf sesuai aturan channel di bawah, siap kamu periksa dan salin — tanpa spam dan tanpa bot massal.</div>
+          <label class="f" for="reply-channel">Channel</label>
+          <select id="reply-channel">
+            <option value="review">Review Semua (YouTube) — Bahasa Indonesia</option>
+            <option value="tax">Simple Tax Law (YouTube) — English</option>
+            <option value="world">@worldofmoslem_ (Instagram) — sesuai bahasa channel</option>
+          </select>
+          <p class="small mut" id="reply-rule" style="margin-top:9px"></p>
+          <label class="f mt" for="reply-comment">Komentar penonton</label>
+          <textarea id="reply-comment" rows="3" placeholder="Tempel komentar penonton di sini…"></textarea>
+          <div class="grid2 mt">
+            <div><label class="f" for="reply-topic">Topik video <span class="dim">(opsional)</span></label>
+              <input type="text" id="reply-topic" placeholder="mis. rak piring dua tingkat"></div>
+            <div>
+              <label class="check" style="margin-top:22px"><input type="checkbox" id="reply-own">
+                <span><b>Ini komentar saya sendiri</b><span>Komentar sendiri tidak pernah dibalas.</span></span></label>
+            </div>
+          </div>
+          <div class="row mt">
+            <button class="btn primary" id="btn-reply-draft" style="min-height:50px">Buat draf balasan</button>
+            <button class="btn" id="btn-reply-copy" style="min-height:50px" disabled>Salin draf</button>
+            <button class="btn" id="btn-reply-queue" style="min-height:50px" disabled>Masukkan ke antrian manual</button>
+          </div>
+          <label class="f mt" for="reply-out">Draf balasan <span class="dim">(template aturan channel — periksa dan isi bagian dalam kurung sebelum kirim)</span></label>
+          <textarea id="reply-out" rows="4" placeholder="Drafnya muncul di sini, masih bisa kamu edit sebelum disalin."></textarea>
+          <div id="reply-status" style="margin-top:10px" role="status" aria-live="polite"></div>
+          <div id="reply-queue" style="margin-top:12px"></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -2299,6 +2435,9 @@ function klClearVideoTexts(){
   if(typeof clearVo==="function")clearVo();
   if(typeof buildUploadPlatforms==="function")buildUploadPlatforms(false);
   if(typeof applyVoFx==="function")applyVoFx();
+  /* rencana batch dan analisis hening milik video sebelumnya ikut pergi,
+     supaya tidak ada klip atau jeda dari video lain yang menempel */
+  if(window.klBatchSilReset)klBatchSilReset();
   klRenderCaption();klRenderCues();klRenderRestore();
   if(typeof genPost==="function")genPost();
 }
@@ -2532,6 +2671,7 @@ function syncTrim(fromRange){
   $("clip-len").textContent="Klip "+fmt(a)+"–"+fmt(b)+" · "+Math.round(len)+" dtk";
   $("dur-chips").querySelectorAll(".chip").forEach(function(ch){ch.classList.toggle("on",Math.abs(+ch.dataset.dur-len)<.6)});
   klOnTrim();
+  if(window.klSilOnTrim)klSilOnTrim();
 }
 ["start","end"].forEach(function(id){$(id).addEventListener("input",function(){syncTrim(false);genPost()})});
 ["start-r","end-r"].forEach(function(id){$(id).addEventListener("input",function(){syncTrim(true);
@@ -2589,6 +2729,7 @@ function tick(ts){
     else if(S.demoTime>=S.duration){S.demoTime=S.duration;pause()}}
   if(S.playing&&S.source==="file"&&S.clipOnly&&video.currentTime>=clipEnd()){pause();S.clipOnly=false}
   if(S.source==="file"&&video.ended&&S.playing){S.playing=false;setPlayIcon()}
+  if(window.klSilPreviewSkip)klSilPreviewSkip();
   drawFrame(pctx,540,960,curTime(),{safe:true});
   klSyncCueHighlight(curTime());
   syncTransport();
@@ -2648,6 +2789,9 @@ function loadStudioVideo(src,name,size,badge,note,rightsOk,meta){
   S.textStash=klSnapshotTexts();
   S.source="file";S.fileName=name;S.loading=true;S.fileReady=false;S.loadError=false;S.clipOnly=false;
   S.sourceBlob=meta.blob||null;S.sourceBlobName=meta.blobName||name;
+  /* hanya file dari file chooser galeri yang dikenal bridge native APK;
+     video dari link tidak boleh diekstrak native karena file-nya beda */
+  S.fileFromChooser=!!meta.fromChooser;
   /* teks contoh demo dan teks video sebelumnya pergi SEKARANG, sebelum
      frame pertama video ini sempat digambar dengan caption orang lain.
      Tulisan manualmu disimpan untuk tombol pulihkan, contoh tidak. */
@@ -2795,12 +2939,12 @@ $("file-input").addEventListener("change",function(){
   this.value=""; /* supaya file yang sama bisa dipilih lagi setelah gagal */
   if(!f)return;
   loadStudioVideo(URL.createObjectURL(f),f.name,f.size,"Video dari HP",
-    "File ini tetap di HP kamu — tidak ada upload, tidak ada kredit terpakai.",false,{type:f.type||"",blob:f,blobName:f.name});
+    "File ini tetap di HP kamu — tidak ada upload, tidak ada kredit terpakai.",false,{type:f.type||"",blob:f,blobName:f.name,fromChooser:true});
 });
 function useDemo(){
   loadSeq++;clearTimeout(loadSlowT);
   pause();S.textStash=klSnapshotTexts();S.source="demo";S.fileName="";S.demoTime=0;S.loading=false;S.fileReady=false;S.loadError=false;
-  S.sourceBlob=null;S.sourceBlobName="";
+  S.sourceBlob=null;S.sourceBlobName="";S.fileFromChooser=false;
   klClearVideoTexts();
   var old=S.objectUrl;S.objectUrl=null;
   video.removeAttribute("src");video.load();
@@ -2879,8 +3023,12 @@ function initAudio(){
   AU.voComp.connect(AU.voVerb);AU.voVerb.connect(AU.voWet);AU.voWet.connect(AU.voGain);
   AU.voAnalyser=ctx.createAnalyser();AU.voAnalyser.fftSize=512;AU.voGain.connect(AU.voAnalyser);
   if(window.applyVoFxRef)applyVoFxRef();
-  AU.master.connect(AU.comp);AU.comp.connect(AU.dest);AU.comp.connect(AU.analyser);
-  AU.comp.connect(AU.monitor);AU.monitor.connect(ctx.destination);
+  /* limiter ceiling sesudah kompresor: gain loudness boleh menaikkan level,
+     tapi puncak tidak boleh lewat sekitar −1 dBFS jadi tidak clipping */
+  AU.limiter=ctx.createDynamicsCompressor();
+  AU.master.connect(AU.comp);AU.comp.connect(AU.limiter);
+  AU.limiter.connect(AU.dest);AU.limiter.connect(AU.analyser);
+  AU.limiter.connect(AU.monitor);AU.monitor.connect(ctx.destination);
   /* createMediaElementSource hanya boleh sekali per elemen, dan sesudah
      ini suara video hanya keluar lewat graph di atas. */
   AU.src=ctx.createMediaElementSource(video);AU.src.connect(AU.videoGain);
@@ -2895,11 +3043,18 @@ function klApplyGains(){
   var on=$("normalize").checked;
   AU.comp.threshold.value=on?-18:0;AU.comp.ratio.value=on?4:1;AU.comp.knee.value=on?18:0;
   AU.comp.attack.value=.004;AU.comp.release.value=.24;
+  if(AU.limiter){
+    AU.limiter.threshold.value=on?-1.5:0;AU.limiter.ratio.value=on?20:1;
+    AU.limiter.knee.value=0;AU.limiter.attack.value=.001;AU.limiter.release.value=.1;
+  }
   var duck=(AU.voActive&&$("vo-duck").checked)?.35:1;
   var t=AU.ctx.currentTime;
   AU.videoGain.gain.setTargetAtTime(($("vol-video").value/100)*duck,t,.08);
   AU.voGain.gain.setTargetAtTime($("vol-vo").value/100,t,.05);
-  AU.master.gain.setTargetAtTime($("vol").value/100,t,.05);
+  /* slider master manual tetap berkuasa; gain loudness otomatis dari
+     analisis audio (bila ada) mengalikannya, limiter menjaga ceiling */
+  AU.master.gain.setTargetAtTime(($("vol").value/100)*
+    (on&&window.klLoudFactor?klLoudFactor():1),t,.05);
   AU.monitor.gain.setTargetAtTime(S.muted?0:1,t,.03);
 }
 window.klApplyGains=klApplyGains;
@@ -3317,6 +3472,137 @@ $("btn-result-play").onclick=function(){
   v.play().catch(function(e){toast("Pemutar ditahan browser ("+e.name+") — ketuk tombol putar pada videonya")});
 };
 $("btn-export-again").onclick=function(){$("btn-export").click()};
+/* ---- mesin export bersama: export tunggal DAN batch Quick Process ----
+   Satu inti render supaya layout, caption karaoke, brand, campuran voice
+   over, potong hening, dan gerbang audio tidak mungkin berbeda antara
+   export satu klip dan export batch. Pemanggil menyiapkan trim + hook di
+   kolom Studio dulu (persis yang terlihat user), inti ini merendernya.
+   opts: {a,b,skipSegs:[{start,end}],nameTag,onProgress,onBegin,isCancelled}
+   Hasil: {blob,name,url,seconds,effSeconds,width,height,ext,audioTrack,
+   peak,voPeak,rms,fileDur,silent,voMissing,voExpected,voLabel,cancelled} */
+async function klExportClip(opts){
+  opts=opts||{};
+  var a=opts.a!=null?opts.a:clipStart(),b=opts.b!=null?opts.b:clipEnd();
+  var segs=(opts.skipSegs||[]).map(function(s){
+      return {start:Math.max(a,s.start),end:Math.min(b,s.end),done:false}})
+    .filter(function(s){return s.end>s.start+.05})
+    .sort(function(x,y){return x.start-y.start});
+  var skipTotal=segs.reduce(function(n,s){return n+(s.end-s.start)},0);
+  var eff=Math.max(.1,(b-a)-skipTotal);
+  var W=+$("res").value,H=Math.round(W*16/9);
+  var canvas=document.createElement("canvas");canvas.width=W;canvas.height=H;
+  var c=canvas.getContext("2d");
+  var stream=canvas.captureStream(30);
+  var at=audioTrack();if(at)stream.addTrack(at);
+  var mime=pickMime();
+  var rec;
+  try{rec=new MediaRecorder(stream,{mimeType:mime||undefined,videoBitsPerSecond:W>=1080?12000000:7000000,audioBitsPerSecond:160000})}
+  catch(e){rec=new MediaRecorder(stream)}
+  var chunks=[];rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
+  var ext=(mime.indexOf("mp4")>=0)?"mp4":"webm";
+  var lv={mix:0,vo:0},voExpected=!!AU.voName,voLabel=AU.voName?voPreset().label:"";
+  S.exporting=true;S.clipOnly=false;pause();syncBigPlay();
+  try{
+    if(S.source==="file"&&Math.abs((video.currentTime||0)-a)>.05){
+      await new Promise(function(resolve){
+        var done=false;
+        function h(){video.removeEventListener("seeked",h);if(!done){done=true;resolve()}}
+        video.addEventListener("seeked",h);
+        seekTo(a);
+        setTimeout(function(){if(!done){done=true;video.removeEventListener("seeked",h);resolve()}},1200);
+      });
+    }else if(S.source!=="file")S.demoTime=a;
+    if(opts.isCancelled&&opts.isCancelled())return {cancelled:true};
+    return await new Promise(function(resolve,reject){
+      var settled=false,t0=performance.now(),demoOffset=0;
+      function playedAt(t){
+        var skipped=0;
+        for(var i=0;i<segs.length;i++){
+          if(t>=segs[i].end)skipped+=segs[i].end-segs[i].start;
+          else if(t>segs[i].start)skipped+=t-segs[i].start;
+        }
+        return clamp((t-a)-skipped,0,eff);
+      }
+      function cleanup(){stopVoFile();pause();S.exporting=false;syncBigPlay()}
+      function fail(msg){
+        if(settled)return;settled=true;cleanup();
+        try{if(rec.state!=="inactive")rec.stop()}catch(e){}
+        reject(new Error(msg));
+      }
+      rec.onerror=function(e){fail("MediaRecorder berhenti di tengah render ("+
+        ((e&&e.error&&e.error.name)||"error tidak dikenal")+")")};
+      function finish(cancelled){
+        if(settled)return;settled=true;
+        stopVoFile();pause();
+        rec.onstop=async function(){
+          S.exporting=false;syncBigPlay();
+          if(cancelled){resolve({cancelled:true});return}
+          var blob=new Blob(chunks,{type:mime||"video/webm"});
+          if(!blob.size){reject(new Error("hasil render kosong (0 byte)"));return}
+          var name="kliplabs-"+S.channel.id+(opts.nameTag?"-"+opts.nameTag:"")+"-"+
+            Math.round(eff)+"dtk-"+W+"x"+H+"."+ext;
+          var url=URL.createObjectURL(blob);
+          /* gerbang audio: dekode file hasil bila browser sanggup, dan pakai
+             level selama render sebagai bukti kedua. Sunyi tidak dibilang sukses. */
+          var fileLv=null,fileDur=0;
+          try{var fb=await AU.ctx.decodeAudioData(await blob.arrayBuffer());fileLv=bufferPeak(fb);fileDur=fb.duration}catch(e){}
+          var peak=fileLv?fileLv.peak:lv.mix;
+          resolve({blob:blob,name:name,url:url,seconds:+eff.toFixed(1),effSeconds:eff,
+            trimSeconds:+(b-a).toFixed(1),skippedSeconds:+skipTotal.toFixed(1),
+            width:W,height:H,ext:ext,audioTrack:!!at,peak:peak,voPeak:lv.vo,
+            rms:fileLv?fileLv.rms:null,fileDur:fileDur,
+            silent:!at||peak<.01,voMissing:voExpected&&lv.vo<.005,
+            voExpected:voExpected,voLabel:voLabel,voName:AU.voName||""});
+        };
+        try{rec.stop()}catch(e){S.exporting=false;syncBigPlay();
+          reject(new Error("render tidak bisa dihentikan dengan bersih ("+e.message+")"))}
+      }
+      drawFrame(c,W,H,a,{});
+      try{rec.start(250)}catch(e){fail("MediaRecorder menolak mulai ("+e.message+")");return}
+      t0=performance.now();
+      if(S.source==="file"){video.muted=false;video.volume=1;
+        video.play().catch(function(){})}
+      else startDemoAudio();
+      var voOn=startVoFile();
+      S.playing=true;setPlayIcon();
+      if(opts.onBegin)opts.onBegin(voOn);
+      (function loop(){
+        if(settled)return;
+        if(opts.isCancelled&&opts.isCancelled()){finish(true);return}
+        var t;
+        if(S.source==="file")t=video.currentTime||a;
+        else{t=a+(performance.now()-t0)/1000+demoOffset;S.demoTime=Math.min(t,S.duration)}
+        /* potong hening: lompat ke akhir jeda, caption tetap membaca
+           waktu asli video jadi sinkronnya tidak bergeser */
+        for(var i=0;i<segs.length;i++){
+          var sg=segs[i];
+          if(!sg.done&&t>=sg.start-.02&&t<sg.end-.04){
+            sg.done=true;
+            if(S.source==="file"){try{video.currentTime=Math.min(b,sg.end+.02)}catch(e){}t=sg.end+.02}
+            else{demoOffset+=sg.end-t;t=sg.end;S.demoTime=Math.min(t,S.duration)}
+            break;
+          }
+          if(t>=sg.end)sg.done=true;
+        }
+        drawFrame(c,W,H,Math.min(t,b),{});
+        lv.mix=Math.max(lv.mix,analyserPeak(AU.analyser));
+        lv.vo=Math.max(lv.vo,analyserPeak(AU.voAnalyser));
+        var played=playedAt(Math.min(t,b));
+        if(opts.onProgress)opts.onProgress(clamp(played/eff,0,1),played,eff);
+        if(t>=b-.02||(S.source==="file"&&video.ended)){finish(false);return}
+        if(performance.now()-t0>(eff+30)*1000){
+          fail("render macet: posisi video tidak maju melewati "+fmt(t)+
+            " selama lebih dari 30 detik di luar durasi klip");return}
+        requestAnimationFrame(loop);
+      })();
+    });
+  }catch(e){
+    S.exporting=false;syncBigPlay();
+    throw e;
+  }
+}
+window.klExportClip=klExportClip;
+
 $("btn-export").onclick=async function(){
   if(S.exporting)return;
   if(S.loading){toast("Videonya masih dimuat — tunggu preview-nya siap dulu");return}
@@ -3336,95 +3622,66 @@ $("btn-export").onclick=async function(){
     toast("Voice over mulai setelah klip selesai — kecilkan detik mulainya dulu");
     $("vo-offset").focus();return}
   var W=+$("res").value,H=Math.round(W*16/9);
-  var canvas=document.createElement("canvas");canvas.width=W;canvas.height=H;
-  var c=canvas.getContext("2d");
-  var stream=canvas.captureStream(30);
-  var at=audioTrack();if(at)stream.addTrack(at);
-  var mime=pickMime();
-  var rec;
-  try{rec=new MediaRecorder(stream,{mimeType:mime||undefined,videoBitsPerSecond:W>=1080?12000000:7000000,audioBitsPerSecond:160000})}
-  catch(e){rec=new MediaRecorder(stream)}
-  var chunks=[];rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
-  S.exporting=true;S.clipOnly=false;pause();
+  var skipSegs=window.klSilSkipSegs?klSilSkipSegs(a,b):[];
+  var skipTotal=skipSegs.reduce(function(n,s){return n+(s.end-s.start)},0);
+  var eff=(b-a)-skipTotal;
   $("btn-export").disabled=true;$("export-progress").classList.add("on");
   var bar=$("export-progress").firstElementChild;bar.style.width="0%";
-  var ext=(mime.indexOf("mp4")>=0)?"mp4":"webm";
-  $("export-status").textContent="Merender "+W+"×"+H+" ("+ext.toUpperCase()+") secara real-time. Biarkan layar menyala dan jangan pindah aplikasi.";
-  var started=false,t0=0,lv={mix:0,vo:0,samples:0},voExpected=!!AU.voName,voLabel=AU.voName?voPreset().label:"";
-  function begin(){
-    if(started)return;started=true;
-    drawFrame(c,W,H,a,{});
-    rec.start(250);t0=performance.now();
-    if(S.source==="file"){video.muted=false;video.volume=1;video.play().catch(function(){})}
-    else startDemoAudio();
-    var voOn=startVoFile();
-    S.playing=true;setPlayIcon();
-    if(voOn)$("export-status").textContent="Merender dengan voice over "+AU.voName+" dicampur di atas suara video.";
-    (function loop(){
-      var t;
-      if(S.source==="file")t=video.currentTime;
-      else{t=a+(performance.now()-t0)/1000;S.demoTime=Math.min(t,S.duration)}
-      drawFrame(c,W,H,Math.min(t,b),{});
-      lv.mix=Math.max(lv.mix,analyserPeak(AU.analyser));
-      lv.vo=Math.max(lv.vo,analyserPeak(AU.voAnalyser));lv.samples++;
-      var p=clamp((t-a)/(b-a),0,1);bar.style.width=(p*100).toFixed(1)+"%";
-      $("export-status").textContent="Merender "+Math.round(p*100)+"% — "+fmt(t-a)+" dari "+fmt(b-a)+" · "+W+"×"+H+" "+ext.toUpperCase();
-      if(t>=b-.02||(S.source==="file"&&video.ended)){finish();return}
-      requestAnimationFrame(loop);
-    })();
+  var extGuess=(pickMime().indexOf("mp4")>=0)?"mp4":"webm";
+  $("export-status").textContent="Merender "+W+"×"+H+" ("+extGuess.toUpperCase()+") secara real-time"+
+    (skipTotal>.1?"; "+skipSegs.length+" jeda hening dilompati, hasil sekitar "+eff.toFixed(1).replace(".",",")+" detik dari trim "+(b-a).toFixed(1).replace(".",",")+" detik":"")+
+    ". Biarkan layar menyala dan jangan pindah aplikasi.";
+  var r;
+  try{
+    r=await klExportClip({a:a,b:b,skipSegs:skipSegs,
+      onBegin:function(voOn){
+        if(voOn)$("export-status").textContent="Merender dengan voice over "+AU.voName+" dicampur di atas suara video.";
+      },
+      onProgress:function(p,played,effDur){
+        bar.style.width=(p*100).toFixed(1)+"%";
+        $("export-status").textContent="Merender "+Math.round(p*100)+"% — "+fmt(played)+" dari "+fmt(effDur)+" · "+W+"×"+H+" "+extGuess.toUpperCase()+
+          (skipTotal>.1?" · hening dilompati":"");
+      }});
+  }catch(e){
+    $("btn-export").disabled=false;$("export-progress").classList.remove("on");
+    $("export-status").textContent="Export belum berhasil: "+e.message+". Clip, caption, dan antrianmu tidak hilang — coba lagi, atau turunkan resolusi export ke 720×1280.";
+    return;
   }
-  function finish(){
-    stopVoFile();pause();
-    rec.onstop=async function(){
-      S.exporting=false;$("btn-export").disabled=false;$("export-progress").classList.remove("on");
-      var blob=new Blob(chunks,{type:mime||"video/webm"});
-      var name="kliplabs-"+S.channel.id+"-"+Math.round(b-a)+"dtk-"+W+"x"+H+"."+ext;
-      var url=URL.createObjectURL(blob);
-      $("result-video").src=url;
-      var dl=$("result-download");dl.href=url;dl.download=name;
-      $("result-name").textContent=name;
-      $("result-meta").textContent=W+"×"+H+" · "+(b-a).toFixed(1)+" detik · "+(blob.size/1048576).toFixed(2).replace(".",",")+
-        " MB · "+ext.toUpperCase()+(at?(" · 1 track audio ("+(AU.voName?"suara video + voice over "+AU.voName:"suara video asli")+")"):" · TANPA audio — browser menolak WebAudio, coba Chrome Android")+
-        (ext==="webm"?" — perangkat ini belum mendukung MP4 di browser; WebM tetap diterima TikTok dan YouTube, tapi Chrome Android terbaru biasanya memberi MP4.":".");
-      $("export-result").classList.add("on");
-      /* gerbang audio: dekode file hasil bila browser sanggup, dan pakai
-         level selama render sebagai bukti kedua. Sunyi tidak dibilang sukses. */
-      var fileLv=null,fileDur=0;
-      try{var fb=await AU.ctx.decodeAudioData(await blob.arrayBuffer());fileLv=bufferPeak(fb);fileDur=fb.duration}catch(e){}
-      var peak=fileLv?fileLv.peak:lv.mix;
-      var silent=!at||peak<.01;
-      var voMissing=voExpected&&lv.vo<.005;
-      var badge=$("result-audio-badge");badge.style.display="block";
-      badge.className="audio-badge "+((silent||voMissing)?"bad":"ok");
-      badge.innerHTML=silent
-        ? "<b>⚠ Hasil ini terdeteksi sunyi, jadi KlipLabs tidak menyebutnya selesai.</b> Puncak audio "+db(peak)+
-          (at?". Naikkan Volume Video dan Volume Voice Over, pastikan videonya memang bersuara, lalu Export Ulang.":". Browser menolak track audio; buka di Chrome Android terbaru, lalu Export Ulang.")
-        : voMissing
-        ? "<b>⚠ Suara video masuk, tapi voice over tidak terdeteksi selama render.</b> Puncak campuran "+db(peak)+", jalur VO "+db(lv.vo)+
-          ". Periksa detik mulai VO dan Volume Voice Over, putar klip + VO untuk membuktikannya, lalu Export Ulang."
-        : "<b>✓ Audio terverifikasi di file hasil:</b> 1 track audio · puncak "+db(peak)+
-          (fileLv?" · rata-rata "+db(fileLv.rms)+(Math.abs(fileDur-(b-a))<1.2?" · durasi audio "+fileDur.toFixed(1).replace(".",",")+" detik":""):" (level selama render; browser ini tidak bisa mendekode ulang file videonya)")+
-          (voExpected?" · voice over terdeteksi "+db(lv.vo)+" ("+esc(voLabel)+")":" · suara video asli")+
-          ". Ketuk Putar hasil bersuara untuk mendengarnya sendiri.";
-      $("btn-export-again").style.display=(silent||voMissing)?"":"none";
-      $("export-status").textContent=(silent||voMissing)
-        ? "Render berhenti di gerbang audio — perbaiki suaranya lalu Export Ulang. Clip, caption, dan antrianmu tidak hilang."
-        : "Selesai dan audionya terbukti tidak sunyi. Video dirender seluruhnya di perangkat ini — tidak ada yang terupload.";
-      window.lastExport={blob:blob,name:name,url:url,seconds:+(b-a).toFixed(1),width:W,height:H,ext:ext,
-        audio:!!at&&!silent,vo:AU.voName||"",peakDb:db(peak),voPeakDb:db(lv.vo),audioOk:!silent&&!voMissing};
-      if(silent||voMissing){$("export-result").scrollIntoView({behavior:"smooth",block:"start"});return}
-      toast("Export selesai dan bersuara: "+name);
-      if(window.onExportDone)onExportDone();
-      $("export-result").scrollIntoView({behavior:"smooth",block:"start"});
-    };
-    try{rec.stop()}catch(e){S.exporting=false;$("btn-export").disabled=false}
-  }
-  if(S.source==="file"){
-    var done=false;
-    video.addEventListener("seeked",function h(){video.removeEventListener("seeked",h);if(!done){done=true;begin()}});
-    seekTo(a);
-    setTimeout(function(){if(!done){done=true;begin()}},900);
-  }else{S.demoTime=a;begin()}
+  $("btn-export").disabled=false;$("export-progress").classList.remove("on");
+  if(r.cancelled)return;
+  $("result-video").src=r.url;
+  var dl=$("result-download");dl.href=r.url;dl.download=r.name;
+  $("result-name").textContent=r.name;
+  $("result-meta").textContent=r.width+"×"+r.height+" · "+r.seconds.toFixed(1).replace(".",",")+" detik"+
+    (r.skippedSeconds>.1?" (trim "+r.trimSeconds.toFixed(1).replace(".",",")+" detik, "+r.skippedSeconds.toFixed(1).replace(".",",")+" detik hening dilompati)":"")+
+    " · "+(r.blob.size/1048576).toFixed(2).replace(".",",")+
+    " MB · "+r.ext.toUpperCase()+(r.audioTrack?(" · 1 track audio ("+(r.voName?"suara video + voice over "+r.voName:"suara video asli")+")"):" · TANPA audio — browser menolak WebAudio, coba Chrome Android")+
+    (r.ext==="webm"?" — perangkat ini belum mendukung MP4 di browser; WebM tetap diterima TikTok dan YouTube, tapi Chrome Android terbaru biasanya memberi MP4.":".");
+  $("export-result").classList.add("on");
+  var badge=$("result-audio-badge");badge.style.display="block";
+  badge.className="audio-badge "+((r.silent||r.voMissing)?"bad":"ok");
+  badge.innerHTML=r.silent
+    ? "<b>⚠ Hasil ini terdeteksi sunyi, jadi KlipLabs tidak menyebutnya selesai.</b> Puncak audio "+db(r.peak)+
+      (r.audioTrack?". Naikkan Volume Video dan Volume Voice Over, pastikan videonya memang bersuara, lalu Export Ulang.":". Browser menolak track audio; buka di Chrome Android terbaru, lalu Export Ulang.")
+    : r.voMissing
+    ? "<b>⚠ Suara video masuk, tapi voice over tidak terdeteksi selama render.</b> Puncak campuran "+db(r.peak)+", jalur VO "+db(r.voPeak)+
+      ". Periksa detik mulai VO dan Volume Voice Over, putar klip + VO untuk membuktikannya, lalu Export Ulang."
+    : "<b>✓ Audio terverifikasi di file hasil:</b> 1 track audio · puncak "+db(r.peak)+
+      (r.rms!=null?" · rata-rata "+db(r.rms)+(Math.abs(r.fileDur-r.seconds)<1.2?" · durasi audio "+r.fileDur.toFixed(1).replace(".",",")+" detik":""):" (level selama render; browser ini tidak bisa mendekode ulang file videonya)")+
+      (r.voExpected?" · voice over terdeteksi "+db(r.voPeak)+" ("+esc(r.voLabel)+")":" · suara video asli")+
+      ". Ketuk Putar hasil bersuara untuk mendengarnya sendiri.";
+  $("btn-export-again").style.display=(r.silent||r.voMissing)?"":"none";
+  $("export-status").textContent=(r.silent||r.voMissing)
+    ? "Render berhenti di gerbang audio — perbaiki suaranya lalu Export Ulang. Clip, caption, dan antrianmu tidak hilang."
+    : "Selesai dan audionya terbukti tidak sunyi. Video dirender seluruhnya di perangkat ini — tidak ada yang terupload.";
+  window.lastExport={blob:r.blob,name:r.name,url:r.url,seconds:r.seconds,width:r.width,height:r.height,ext:r.ext,
+    audio:r.audioTrack&&!r.silent,vo:r.voName,peakDb:db(r.peak),voPeakDb:db(r.voPeak),audioOk:!r.silent&&!r.voMissing};
+  window.lastExportPlan=currentPlan();
+  if(window.klConnRefresh)klConnRefresh();
+  if(r.silent||r.voMissing){$("export-result").scrollIntoView({behavior:"smooth",block:"start"});return}
+  toast("Export selesai dan bersuara: "+r.name);
+  if(window.onExportDone)onExportDone();
+  $("export-result").scrollIntoView({behavior:"smooth",block:"start"});
 };
 
 /* cover generator */
@@ -4402,18 +4659,18 @@ $("btn-link-fetch").onclick=async function(){
 /* ================= auto upload =================
    Panel disiapkan otomatis setelah export, tapi publikasi selalu
    melewati satu konfirmasi dengan caption persis. Status akun dari
-   pemeriksaan live Postpone 20 Des 2026. */
+   audit live 22 Des 2026 22:56 WITA; rincian per platform ada di panel 08 Konektor. */
 var UPLOAD_PF=[
- {id:"threads",nm:"Threads",limit:500,connected:false,acct:"Belum terhubung di Postpone",
-  note:"Hubungkan dulu di postpone.app → Settings → Social Accounts. Sampai itu, jalur yang jalan adalah Bagikan ke Aplikasi dari HP ini."},
+ {id:"threads",nm:"Threads",limit:500,connected:false,acct:"Belum terhubung",
+  note:"Konektor langsung Threads tersedia (posting + balas komentar) — tombol Hubungkan ada di panel 08. Sampai terhubung, jalur yang jalan adalah Bagikan ke Aplikasi dari HP ini."},
  {id:"x",nm:"X",limit:280,connected:false,acct:"@lingarajveera belum terhubung",
-  note:"Caption dipotong aman di 280 karakter. X belum ada di Postpone, jadi auto upload terjadwal belum bisa diklaim — share sheet HP tetap jalan."},
+  note:"Caption dipotong aman di 280 karakter. X belum terhubung di mana pun dan tidak ada konektor langsung: hubungkan di postpone.app (berbagi kuota 5 post/bulan) atau tambah channel Buffer (dukungan X di Free belum terverifikasi). Share sheet HP tetap jalan."},
  {id:"tiktok",nm:"TikTok",limit:2200,connected:true,acct:"@sportscenterltd terhubung di Postpone",
-  note:"@andes.ads belum terhubung di Postpone. Konten lokasi/voucher TikTok GO @sportscenterltd tetap harus posting lewat aplikasi TikTok supaya tag lokasi dan vouchernya menempel — upload Postpone tidak menjamin tag itu, jadi untuk GO pilih Bagikan ke Aplikasi."},
- {id:"facebook",nm:"Facebook Reels",limit:2200,connected:false,acct:"Page belum terhubung di Postpone",
-  note:"Facebook belum terhubung di Postpone per 20 Des 2026, jadi caption-nya disiapkan di sini dan pengiriman yang jalan hari ini adalah Bagikan ke Aplikasi atau paket posting untuk Muse. Hubungkan Page-nya di postpone.app → Settings → Social Accounts untuk jadwal otomatis."},
+  note:"Kuota Postpone Free 5 post/bulan total lintas akun dan Desember sudah penuh. @andes.ads tidak ada di Postpone. Konten lokasi/voucher TikTok GO @sportscenterltd tetap harus posting lewat aplikasi TikTok supaya tag lokasi dan vouchernya menempel — upload Postpone tidak menjamin tag itu, jadi untuk GO pilih Bagikan ke Aplikasi."},
+ {id:"facebook",nm:"Facebook Reels",limit:2200,connected:false,acct:"Belum terhubung · Page belum terverifikasi",
+  note:"Konektor langsung Facebook tersedia (posting Page + balas komentar sebagai Page) — tombol Hubungkan ada di panel 08. Sampai terhubung, pengiriman yang jalan hari ini adalah Bagikan ke Aplikasi atau paket posting untuk Muse."},
  {id:"shorts",nm:"YouTube Shorts",limit:100,connected:true,acct:"@reviewsemua99 terhubung di Postpone",
-  note:"Bonus karena akunnya sudah terhubung. Kolom ini judul Shorts-nya (maksimal 100 karakter); deskripsi lengkap ikut di paket posting."}
+  note:"Kuota Postpone Free 5 post/bulan total lintas akun dan Desember sudah penuh (4 published + 1 scheduled 23 Des 05:30 WITA). Simple Tax Law tidak ada di Postpone. Kolom ini judul Shorts-nya (maksimal 100 karakter); deskripsi lengkap ikut di paket posting."}
 ];
 var UP={on:{threads:true,x:true,tiktok:true,facebook:false,shorts:false},when:"queue"};
 function trimCaption(text,limit){
@@ -4436,7 +4693,7 @@ function captionFor(id){
     var base=hook+(cap&&cap!==hook?"\n\n"+cap:"");
     return trimCaption(base,280-(t?t.length+2:0))+(t?"\n\n"+t:"");}
   if(id==="threads")return trimCaption(j([hook,cap,cta,tags.split(/\s+/).slice(0,4).join(" ")]),500);
-  if(id==="shorts")return trimCaption(title||hook,100);
+  if(id==="shorts")return trimCaption(title||hook||cap.split(/(?<=[.!?])\s+/)[0]||cap,100);
   return trimCaption(j([hook,cap,cta,tags]),2200);
 }
 function buildUploadPlatforms(keep){
@@ -4512,7 +4769,7 @@ $("btn-upload-copy").onclick=function(){
   var txt="PAKET POSTING KLIPLABS — tolong jadwalkan via Postpone setelah caption persis ini saya setujui.\n\n"+
     "File: "+(e?e.name+" ("+e.width+"×"+e.height+", "+e.seconds+" detik)":"belum diekspor, file menyusul dari galeri HP")+
     "\nBahasa VO/caption: "+(window.klVoRecipe?klVoRecipe().language_name+" · "+klVoRecipe().character+" · "+klVoRecipe().style:"Indonesia")+"\nChannel: "+S.channel.nm+" ("+S.channel.brand+")\nWaktu: "+uploadWhenText()+
-    "\nStatus akun 20 Des 2026: TikTok @sportscenterltd dan YouTube @reviewsemua99 terhubung di Postpone; Threads, X @lingarajveera, dan @andes.ads belum — yang belum terhubung jangan dijadwalkan, beri tahu saya.\n"+
+    "\nStatus akun audit 22 Des 2026 22:56 WITA: YouTube @reviewsemua99 + TikTok @sportscenterltd terhubung via Postpone (kuota Free 5/bulan lintas akun, Desember penuh), Instagram @worldofmoslem_ via Buffer; Threads/Facebook/X belum terhubung, Simple Tax Law dan @andes.ads tidak ada di Postpone — yang belum terhubung jangan dijadwalkan, beri tahu saya.\n"+
     selectedPlatforms().map(function(p){
       return "\n\n===== "+p.nm.toUpperCase()+" ("+(p.connected?"terhubung":"BELUM terhubung")+") =====\n"+$("up-cap-"+p.id).value.trim()}).join("")+
     "\n\nCatatan: konten TikTok GO lokasi/voucher tetap saya posting lewat aplikasi TikTok supaya tag-nya menempel. Jaga jarak aman antarposting per akun.";
@@ -4643,6 +4900,10 @@ var CATS=["All","Cut & Edit Clips","AI Creation","KlipLabs AI","Research, Distri
 /* [nama, kategori, badge, status, tab, scroll, penjelasan] */
 var TOOLS=[
  ["AI Analysis","Cut & Edit Clips","","Jalan di HP","momen","","Skor momen transparan dari transkrip, lengkap dengan alasan per poin."],
+ ["Batch Quick Process","Cut & Edit Clips","BARU","Jalan di HP","studio","batch-panel","Satu video jadi rencana 3–5 klip terbaik tidak tumpang tindih dari transkripnya, export berurutan sekali jalan, hasil per klip masuk antrian posting."],
+ ["Potong Hening + Loudness","Cut & Edit Clips","BARU","Jalan di HP","studio","silence-panel","Deteksi jeda hening di trim, preview/export melompatinya, gain loudness aproksimasi mendekati −14 LUFS dengan limiter ceiling."],
+ ["Konektor & Auto Posting","Research, Distribution & Library","BARU","Status audit 22 Des","studio","conn-panel","Status YouTube/TikTok via Postpone, Instagram via Buffer, Threads/Facebook/X belum terhubung — kirim hasil export/antrian/batch dengan satu konfirmasi, tanpa klaim terposting sebelum terverifikasi."],
+ ["Draf Balas Komentar","Research, Distribution & Library","BARU","Manual dulu","studio","reply-panel","Generator draf sesuai aturan Review Semua, Simple Tax Law, dan @worldofmoslem_. Balas otomatis belum aktif di platform mana pun hari ini."],
  ["Sports Highlight","Cut & Edit Clips","BARU","Butuh server/AI","","","Deteksi gol dan momen pertandingan butuh WhisperX plus analisis visual di server. Yang jalan hari ini: preset Gaming/Podcast, skor momen dari transkrip, dan split cam manual untuk rekaman milikmu sendiri."],
  ["Manual Setup","Cut & Edit Clips","","Jalan di HP","studio","","Titik mulai-selesai, fokus wajah, zoom, dan area aman platform."],
  ["Split Cam","Cut & Edit Clips","","Jalan di HP","studio","","Split Podcast dua wajah dan Split Gaming facecam + gameplay."],
@@ -4724,7 +4985,7 @@ var WF={tpl:"branch",view:"flow",channel:"@reviewsemua99",kinds:["Video"],min:5,
  uploads:[
   {platform:"TikTok",acct:"@sportscenterltd",slots:"19.00",quota:2,connected:true},
   {platform:"YouTube Shorts",acct:"@reviewsemua99",slots:"18.00",quota:1,connected:true}],
- disconnected:[{platform:"Threads",acct:"belum terhubung"},{platform:"X",acct:"@lingarajveera belum terhubung"}],
+ disconnected:[{platform:"Threads",acct:"belum terhubung — konektor langsung Meta tersedia di panel 08 Studio"},{platform:"Facebook",acct:"belum terhubung — Page belum terverifikasi, konektor langsung Meta tersedia"},{platform:"X",acct:"belum terhubung di mana pun — Postpone berbagi kuota 5/bulan atau channel Buffer (dukungan X Free belum terverifikasi)"}],
  reviewDays:7};
 function renderPilot(){
   var active=PILOT.channels.filter(function(c){return c.on}).length;
@@ -4806,7 +5067,7 @@ function renderWorkflow(){
     '<p class="kicker" style="text-align:center;margin:24px 0 12px;color:var(--dim)">NOT CONNECTED ('+WF.disconnected.length+')</p>'+
     WF.disconnected.map(function(d,i){
       return '<div class="block" style="opacity:.72;margin-bottom:11px"><span class="kind">AUTO UPLOAD · NOT CONNECTED</span><h3>'+esc(d.platform)+'</h3>'+
-      '<p class="small mut" style="margin-top:6px">'+esc(d.acct)+' di Postpone per 20 Des 2026. Hubungkan di postpone.app → Settings → Social Accounts, baru blok ini bisa aktif.</p>'+
+      '<p class="small mut" style="margin-top:6px">'+esc(d.acct)+' (audit 22 Des 2026 22:56 WITA). Hubungkan lewat jalur resminya di panel 08 Konektor &amp; Auto Posting, baru blok ini bisa aktif. Kuota Postpone Free Desember sudah penuh.</p>'+
       '<button class="btn sm" data-wf-connect="'+i+'">Saya sudah menghubungkannya</button></div>'}).join("");
   /* bind */
   $("wf-channel").onchange=function(){WF.channel=this.value};
@@ -4900,9 +5161,17 @@ $("btn-wf-activate").onclick=function(){
 };
 
 /* akun */
-$("akun-platforms").innerHTML=UPLOAD_PF.map(function(p){
-  return '<div class="row" style="justify-content:space-between;padding:9px 0;border-top:1px solid var(--line)"><b>'+p.nm+'</b><span class="acct '+(p.connected?"on":"off2")+'">'+esc(p.acct)+"</span></div>"}).join("")+
-  '<div class="row" style="justify-content:space-between;padding:9px 0;border-top:1px solid var(--line)"><b>TikTok @andes.ads</b><span class="acct off2">Belum terhubung di Postpone</span></div>';
+$("akun-platforms").innerHTML=[
+  ["YouTube @reviewsemua99","Terhubung via Postpone",true],
+  ["TikTok @sportscenterltd","Terhubung via Postpone",true],
+  ["Instagram @worldofmoslem_","Terhubung via Buffer (business)",true],
+  ["Threads","Belum terhubung · konektor langsung Meta tersedia",false],
+  ["Facebook","Belum terhubung · Page belum terverifikasi",false],
+  ["X","Belum terhubung di mana pun",false],
+  ["Simple Tax Law (YouTube)","Tidak ada di Postpone",false],
+  ["TikTok @andes.ads","Tidak ada di Postpone",false]
+ ].map(function(r){
+  return '<div class="row" style="justify-content:space-between;padding:9px 0;border-top:1px solid var(--line)"><b>'+esc(r[0])+'</b><span class="acct '+(r[2]?"on":"off2")+'">'+esc(r[1])+"</span></div>"}).join("");
 var _oldOnExport=window.onExportDone;
 window.onExportDone=function(){renderHome();return _oldOnExport?_oldOnExport():false};
 renderHome();renderFeatures();renderPilot();renderWorkflow();
@@ -5328,48 +5597,490 @@ async function acSourceBlob(){
   if(!r.ok)throw new Error("server video menjawab "+r.status+" saat file-nya diminta");
   return await r.blob();
 }
-async function acAudio16k(){
-  AC.phase="audio";
-  var blob=await acSourceBlob();
-  if(AC.audioBlob===blob&&AC.audioPcm)return AC.audioPcm;
-  acStage("Mengambil audio dari "+(S.fileName||"video ini")+" ("+fmtSize(blob.size)+")…",4);
-  await acYield();
-  var Ctx=window.OfflineAudioContext||window.webkitOfflineAudioContext;
-  if(!Ctx)throw new Error("perangkat ini tidak punya Web Audio, jadi audionya tidak bisa diekstrak");
-  var raw=await blob.arrayBuffer();
-  var decoded;
-  try{decoded=await new Ctx(1,16000,16000).decodeAudioData(raw)}
-  catch(e){
-    throw new Error("track audio video ini tidak bisa didekode pemutar di dalam aplikasi ("+
-      (e&&e.message?e.message:"decode gagal")+
-      "). Ini pola codec audio yang tidak didukung, misalnya AC3 atau audio 10-bit; konversi ke MP4 H.264 + AAC menyelesaikan keduanya, atau pakai server Whisper milikmu yang menerima file videonya apa adanya");
+/* ---- rantai ekstraksi audio: native -> decodeAudioData -> WebCodecs -> realtime ----
+   Bug 22 Des 2026 22:53 WITA: di HP user, decodeAudioData WebView menolak
+   file galerinya ("Unable to decode audio data") padahal videonya diputar
+   preview dengan suara. Satu jalur decode tidak cukup. Urutannya sekarang:
+   (0) bridge native APK (paling andal di WebView): aplikasi mengekstrak
+       WAV 16 kHz mono dari file yang dipilih lewat file chooser;
+   (1) decodeAudioData seperti sebelumnya (tercepat bila diterima);
+   (2) demux MP4 sendiri + WebCodecs AudioDecoder untuk track AAC/MP3 —
+       konfigurasi codec dibaca dari file, jadi konfigurasi yang ditolak
+       decodeAudioData masih bisa didekode frame demi frame;
+   (3) tangkap audio realtime dari elemen video yang memang bisa diputar
+       preview, kecepatan normal supaya sampelnya benar untuk Whisper,
+       dengan estimasi waktu dan tombol batal.
+   Tiap jalur yang gagal dicatat sebabnya; pesan akhir hanya muncul bila
+   semuanya gagal, lengkap dengan sebab per jalur dan jalan keluar nyata. */
+async function acResample16k(mono,rate){
+  if(rate===16000)return mono;
+  var n=Math.max(1,Math.round(mono.length*16000/rate)),out=new Float32Array(n),step=rate/16000;
+  for(var i=0;i<n;i++){
+    var x=i*step,a=Math.floor(x),b=Math.min(mono.length-1,a+1);
+    out[i]=mono[a]+(mono[b]-mono[a])*(x-a);
+    if(i&&i%2000000===0)await acYield();
   }
-  raw=null;
-  if(!decoded.length)throw new Error("video ini tidak punya track audio, jadi tidak ada suara yang bisa didengarkan");
-  acStage("Audio terbaca "+klFmtT(decoded.duration)+" · menyiapkan 16 kHz mono…",9);
-  await acYield();
-  var ch=[],c;
-  for(c=0;c<decoded.numberOfChannels;c++)ch.push(decoded.getChannelData(c));
-  var mono=new Float32Array(decoded.length),i,j;
-  for(i=0;i<decoded.length;i++){
-    var s=0;for(j=0;j<ch.length;j++)s+=ch[j][i];
-    mono[i]=s/ch.length;
-    if(i&&i%2000000===0)await acYield(); /* video panjang tidak membekukan UI */
+  return out;
+}
+function acMonoMix(channels,length){
+  var mono=new Float32Array(length);
+  for(var i=0;i<length;i++){
+    var s=0;for(var j=0;j<channels.length;j++)s+=channels[j][i]||0;
+    mono[i]=s/channels.length;
   }
-  var pcm=mono;
-  if(decoded.sampleRate!==16000){
-    var n=Math.round(mono.length*16000/decoded.sampleRate);
-    pcm=new Float32Array(n);
-    var step=decoded.sampleRate/16000;
-    for(i=0;i<n;i++){
-      var x=i*step,a=Math.floor(x),b=Math.min(mono.length-1,a+1);
-      pcm[i]=mono[a]+(mono[b]-mono[a])*(x-a);
-      if(i&&i%2000000===0)await acYield();
+  return mono;
+}
+/* parser WAV sendiri (PCM 8/16/24/32-bit dan float32, termasuk
+   WAVE_FORMAT_EXTENSIBLE): hasil ekstraksi native tidak boleh bergantung
+   pada decodeAudioData yang justru sedang bermasalah */
+function acParseWav(buf){
+  var v=new DataView(buf);
+  function tag(o){return String.fromCharCode(v.getUint8(o),v.getUint8(o+1),v.getUint8(o+2),v.getUint8(o+3))}
+  if(buf.byteLength<44||tag(0)!=="RIFF"||tag(8)!=="WAVE")
+    throw new Error("file hasil ekstraksi bukan WAV yang terbaca");
+  var fmt=null,dataAt=-1,dataLen=0,o=12;
+  while(o+8<=buf.byteLength){
+    var type=tag(o),size=v.getUint32(o+4,true),at=o+8;
+    if(type==="fmt "){
+      fmt={format:v.getUint16(at,true),channels:v.getUint16(at+2,true),
+        rate:v.getUint32(at+4,true),bits:v.getUint16(at+14,true)};
+      if(fmt.format===65534&&size>=40)fmt.format=v.getUint16(at+24,true); /* subformat GUID */
+    }else if(type==="data"){dataAt=at;dataLen=Math.min(size,buf.byteLength-at)}
+    if(size<0)break;
+    o=at+size+(size%2);
+  }
+  if(!fmt||dataAt<0)throw new Error("WAV hasil ekstraksi tidak punya bagian fmt/data");
+  if(!fmt.channels||!fmt.rate)throw new Error("WAV hasil ekstraksi: kanal/sample rate kosong");
+  var bytesPer=Math.max(1,Math.round(fmt.bits/8)),frame=bytesPer*fmt.channels,
+      frames=Math.floor(dataLen/frame),mono=new Float32Array(frames);
+  for(var i=0;i<frames;i++){
+    var s=0;
+    for(var ch=0;ch<fmt.channels;ch++){
+      var p=dataAt+i*frame+ch*bytesPer,val=0;
+      if(fmt.format===3&&fmt.bits===32)val=v.getFloat32(p,true);
+      else if(fmt.bits===16)val=v.getInt16(p,true)/32768;
+      else if(fmt.bits===8)val=(v.getUint8(p)-128)/128;
+      else if(fmt.bits===24){var x=v.getUint8(p)|(v.getUint8(p+1)<<8)|(v.getUint8(p+2)<<16);
+        if(x&8388608)x-=16777216;val=x/8388608}
+      else if(fmt.bits===32)val=v.getInt32(p,true)/2147483648;
+      else throw new Error("WAV "+fmt.bits+"-bit format "+fmt.format+" belum didukung parser KlipLabs");
+      s+=val;
     }
+    mono[i]=s/fmt.channels;
+  }
+  if(!frames)throw new Error("WAV hasil ekstraksi kosong");
+  return {mono:mono,rate:fmt.rate,duration:frames/fmt.rate};
+}
+/* (0) bridge native APK: extractAudioForCaption memakai video terakhir
+   dari file chooser, hasilnya WAV lewat KlipLabsOnAudioExtract */
+function acExtractNative(stage){
+  return new Promise(function(resolve,reject){
+    var bridge=window.KlipLabsNative;
+    if(!bridge||typeof bridge.extractAudioForCaption!=="function"){
+      reject(new Error("bridge native tidak ada"));return}
+    var settled=false,lastEvent=Date.now(),started=Date.now();
+    var prevHandler=window.KlipLabsOnAudioExtract;
+    function done(fn,val){
+      if(settled)return;settled=true;clearInterval(timer);
+      window.KlipLabsOnAudioExtract=prevHandler;fn(val);
+    }
+    var timer=setInterval(function(){
+      if(AC.cancel){done(reject,{cancelled:true});return}
+      if(Date.now()-lastEvent>60000)
+        done(reject,new Error("aplikasi tidak memberi kabar ekstraksi selama 60 detik"));
+      else if(Date.now()-started>300000)
+        done(reject,new Error("ekstraksi native melewati 5 menit"));
+    },500);
+    window.KlipLabsOnAudioExtract=function(st){
+      if(settled)return;
+      if(typeof st==="string"){try{st=JSON.parse(st)}catch(e){st={state:"error",message:st}}}
+      st=st||{};lastEvent=Date.now();
+      var state=String(st.state||"").toLowerCase();
+      if(state==="working"){
+        var p=typeof st.progress==="number"?clamp(st.progress,0,100):null;
+        stage("Mengambil audio via aplikasi (native)"+(p!=null?" — "+Math.round(p)+"%":"")+
+          (st.message?": "+st.message:"")+"…",p!=null?2+8*p/100:4);
+        return;
+      }
+      if(state==="error"){
+        done(reject,new Error(st.message||"aplikasi gagal mengekstrak audio"));return}
+      if(state!=="done"){
+        if(st.message)stage("Mengambil audio via aplikasi: "+st.message,4);
+        return;
+      }
+      (async function(){
+        try{
+          stage("Audio dari aplikasi diterima, membaca WAV-nya…",10);
+          var url=st.url||"https://kliplabs.local/caption-audio.wav";
+          var r=await fetch(url,{cache:"no-store"});
+          if(!r.ok)throw new Error("file WAV dari aplikasi menjawab "+r.status);
+          var wav=acParseWav(await r.arrayBuffer());
+          var dur=typeof st.durationSec==="number"&&st.durationSec>0?st.durationSec:wav.duration;
+          if(S.duration&&Math.abs(dur-S.duration)>Math.max(3,S.duration*.12))
+            throw new Error("durasi audio dari aplikasi ("+klFmtT(dur)+") tidak cocok dengan video yang terbuka ("+
+              klFmtT(S.duration)+"), jadi hasilnya tidak dipakai supaya caption tidak menempel ke video lain");
+          done(resolve,await acResample16k(wav.mono,wav.rate));
+        }catch(e){done(reject,e)}
+      })();
+    };
+    stage("Mengambil audio via aplikasi (native)…",3);
+    try{bridge.extractAudioForCaption()}
+    catch(e){done(reject,new Error("bridge native menolak dipanggil ("+(e&&e.message||e)+")"))}
+  });
+}
+/* (1) decodeAudioData: tercepat bila WebView menerimanya */
+async function acExtractDecode(blob,stage){
+  var Ctx=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+  if(!Ctx)throw new Error("perangkat ini tidak punya Web Audio");
+  stage("Mengambil audio dari "+(S.fileName||"video ini")+" ("+fmtSize(blob.size)+")…",4);
+  await acYield();
+  var decoded;
+  try{decoded=await new Ctx(1,16000,16000).decodeAudioData(await blob.arrayBuffer())}
+  catch(e){throw new Error("decodeAudioData menolak file ini ("+((e&&e.message)||"Unable to decode audio data")+")")}
+  if(!decoded.length)throw new Error("video ini tidak punya track audio yang terbaca decodeAudioData");
+  stage("Audio terbaca "+klFmtT(decoded.duration)+" · menyiapkan 16 kHz mono…",9);
+  await acYield();
+  var ch=[];
+  for(var c=0;c<decoded.numberOfChannels;c++)ch.push(decoded.getChannelData(c));
+  return acResample16k(acMonoMix(ch,decoded.length),decoded.sampleRate);
+}
+/* (2) demux MP4 sendiri + WebCodecs AudioDecoder */
+function acMp4AudioTrack(buf){
+  var v=new DataView(buf),len=buf.byteLength;
+  function tag(o){return String.fromCharCode(v.getUint8(o),v.getUint8(o+1),v.getUint8(o+2),v.getUint8(o+3))}
+  function boxes(from,to,cb){
+    var o=from;
+    while(o+8<=to&&o+8<=len){
+      var size=v.getUint32(o),type=tag(o+4),head=8;
+      if(size===1){size=v.getUint32(o+8)*4294967296+v.getUint32(o+12);head=16}
+      else if(size===0)size=to-o;
+      if(size<head||o+size>len+8)break;
+      cb(type,o,Math.min(size,len-o),head);
+      o+=size;
+    }
+  }
+  function find(from,to,want){
+    var hit=null;
+    boxes(from,to,function(type,o,size,head){if(type===want&&!hit)hit={o:o,size:size,head:head}});
+    return hit;
+  }
+  var moov=find(0,len,"moov");
+  if(!moov)throw new Error("bukan MP4/MOV dengan moov yang terbaca (mungkin MKV/WebM atau file terfragmentasi tanpa indeks)");
+  var track=null;
+  boxes(moov.o+moov.head,moov.o+moov.size,function(type,to2,tsize,thead){
+    if(type!=="trak"||track)return;
+    var mdia=find(to2+thead,to2+tsize,"mdia");if(!mdia)return;
+    var hdlr=find(mdia.o+mdia.head,mdia.o+mdia.size,"hdlr");
+    if(!hdlr||tag(hdlr.o+hdlr.head+8)!=="soun")return;
+    var mdhd=find(mdia.o+mdia.head,mdia.o+mdia.size,"mdhd");
+    var timescale=1000,duration=0;
+    if(mdhd){
+      var ver=v.getUint8(mdhd.o+mdhd.head);
+      if(ver===1){timescale=v.getUint32(mdhd.o+mdhd.head+20);
+        duration=v.getUint32(mdhd.o+mdhd.head+24)*4294967296+v.getUint32(mdhd.o+mdhd.head+28)}
+      else{timescale=v.getUint32(mdhd.o+mdhd.head+12);duration=v.getUint32(mdhd.o+mdhd.head+16)}
+    }
+    var minf=find(mdia.o+mdia.head,mdia.o+mdia.size,"minf");if(!minf)return;
+    var stbl=find(minf.o+minf.head,minf.o+minf.size,"stbl");if(!stbl)return;
+    track={timescale:timescale||1000,duration:duration,stbl:stbl};
+  });
+  if(!track)throw new Error("tidak ada track audio (soun) di dalam MP4 ini");
+  var stbl=track.stbl,from=stbl.o+stbl.head,to=stbl.o+stbl.size;
+  var stsd=find(from,to,"stsd");
+  if(!stsd)throw new Error("track audio tanpa stsd");
+  var eAt=stsd.o+stsd.head+8; /* version/flags + entry_count */
+  if(eAt+8>len)throw new Error("stsd track audio terpotong");
+  var entrySize=v.getUint32(eAt),entryType=tag(eAt+4),entryEnd=Math.min(len,eAt+entrySize);
+  var channels=v.getUint16(eAt+24),sampleRate=v.getUint32(eAt+32)/65536;
+  var qtVersion=v.getUint16(eAt+16);
+  var childAt=eAt+36+(qtVersion===1?16:0);
+  var codec=null,description=null,objectType=null;
+  boxes(childAt,entryEnd,function(type,o,size,head){
+    if(type==="esds"){
+      var p=o+head+4,end=o+size; /* lewati version/flags */
+      function desc(){
+        if(p>=end)return null;
+        var t=v.getUint8(p++),l=0,b;
+        do{b=v.getUint8(p++);l=(l<<7)|(b&127)}while(b&128&&p<end);
+        var d={tag:t,at:p,len:l};p+=l;return d;
+      }
+      var d1=desc();
+      if(d1&&d1.tag===3){
+        p=d1.at+3; /* ES_ID 2 + flags 1 (streamDependence/URL/OCR diasumsikan mati) */
+        var d2=desc();
+        if(d2&&d2.tag===4){
+          objectType=v.getUint8(d2.at);
+          p=d2.at+13;
+          var d3=desc();
+          if(d3&&d3.tag===5&&d3.len>0)
+            description=new Uint8Array(buf.slice(d3.at,d3.at+d3.len));
+        }
+      }
+    }else if(type==="dOps"){
+      description=new Uint8Array(buf.slice(o+head,o+size));
+    }
+  });
+  if(entryType==="mp4a"){
+    if(objectType===64){ /* AAC */
+      var aot=description&&description.length?description[0]>>3:2;
+      codec="mp4a.40."+(aot||2);
+    }else if(objectType===107||objectType===105)codec="mp3";
+    else if(objectType===165)codec="ac-3";
+    else if(objectType===166)codec="ec-3";
+    else codec="mp4a.40.2";
+  }else if(entryType==="Opus"||entryType==="opus")codec="opus";
+  else if(entryType===".mp3"||entryType==="mp3 ")codec="mp3";
+  else if(entryType==="ac-3")codec="ac-3";
+  else if(entryType==="ec-3")codec="ec-3";
+  else throw new Error("codec audio MP4 '"+entryType+"' belum bisa didekode jalur WebCodecs KlipLabs");
+  if(!channels)channels=2;
+  if(!sampleRate)sampleRate=48000;
+  /* daftar sample: stsz + stsc + stco/co64 + stts (+ctts bila ada) */
+  var stsz=find(from,to,"stsz"),stsc=find(from,to,"stsc"),
+      stco=find(from,to,"stco")||find(from,to,"co64"),
+      stts=find(from,to,"stts"),ctts=find(from,to,"ctts");
+  if(!stsz||!stsc||!stco||!stts)
+    throw new Error("indeks sample audio MP4 tidak lengkap (mungkin MP4 terfragmentasi/moofs) — jalur ini tidak bisa membacanya");
+  var fixedSize=v.getUint32(stsz.o+stsz.head+4),count=v.getUint32(stsz.o+stsz.head+8);
+  if(!count||count>3000000)throw new Error("jumlah sample audio tidak masuk akal ("+count+")");
+  var sizes=new Uint32Array(count),i;
+  for(i=0;i<count;i++)sizes[i]=fixedSize||v.getUint32(stsz.o+stsz.head+12+i*4);
+  var durs=new Uint32Array(count),di=0;
+  var sttsN=v.getUint32(stts.o+stts.head+4);
+  for(i=0;i<sttsN&&di<count;i++){
+    var run=v.getUint32(stts.o+stts.head+8+i*8),delta=v.getUint32(stts.o+stts.head+12+i*8);
+    for(var j=0;j<run&&di<count;j++)durs[di++]=delta;
+  }
+  var cto=new Int32Array(count);
+  if(ctts){
+    var cver=v.getUint8(ctts.o+ctts.head),cttsN=v.getUint32(ctts.o+ctts.head+4),ci=0;
+    for(i=0;i<cttsN&&ci<count;i++){
+      var crun=v.getUint32(ctts.o+ctts.head+8+i*8),
+          coff=cver===1?v.getInt32(ctts.o+ctts.head+12+i*8):v.getUint32(ctts.o+ctts.head+12+i*8);
+      for(var k=0;k<crun&&ci<count;k++)cto[ci++]=coff;
+    }
+  }
+  var chunkCount=v.getUint32(stco.o+stco.head+4),is64=tag(stco.o+4)==="co64";
+  var chunkOff=[];
+  for(i=0;i<chunkCount;i++)
+    chunkOff.push(is64?v.getUint32(stco.o+stco.head+8+i*8)*4294967296+v.getUint32(stco.o+stco.head+12+i*8)
+                       :v.getUint32(stco.o+stco.head+8+i*4));
+  var stscN=v.getUint32(stsc.o+stsc.head+4),stscRows=[];
+  for(i=0;i<stscN;i++)stscRows.push([v.getUint32(stsc.o+stsc.head+8+i*12),
+                                      v.getUint32(stsc.o+stsc.head+12+i*12)]);
+  var samples=[],si=0,cts=0;
+  for(var cIdx=0;cIdx<chunkCount&&si<count;cIdx++){
+    var per=stscRows.length?stscRows[0][1]:0;
+    for(i=0;i<stscRows.length;i++)if(cIdx+1>=stscRows[i][0])per=stscRows[i][1];
+    var off=chunkOff[cIdx];
+    for(var s2=0;s2<per&&si<count;s2++){
+      if(off+sizes[si]<=len)
+        samples.push({offset:off,size:sizes[si],
+          cts:(cts+cto[si])/track.timescale,dur:(durs[si]||1024)/track.timescale});
+      off+=sizes[si];cts+=durs[si]||1024;si++;
+    }
+  }
+  if(!samples.length)throw new Error("sample audio MP4 tidak ada yang menunjuk ke dalam file");
+  return {codec:codec,sampleRate:Math.round(sampleRate),channels:channels,
+    description:description,samples:samples,
+    duration:track.duration?track.duration/track.timescale:samples[samples.length-1].cts+samples[samples.length-1].dur};
+}
+async function acExtractWebCodecs(blob,stage){
+  if(!window.AudioDecoder||!window.EncodedAudioChunk)
+    throw new Error("WebCodecs AudioDecoder tidak tersedia di browser/WebView ini");
+  stage("Membaca struktur MP4 dan konfigurasi codec audionya…",5);
+  await acYield();
+  var buf=await blob.arrayBuffer();
+  var tr=acMp4AudioTrack(buf);
+  var config={codec:tr.codec,sampleRate:tr.sampleRate,numberOfChannels:tr.channels};
+  if(tr.description&&tr.description.length)config.description=tr.description;
+  if(AudioDecoder.isConfigSupported){
+    var sup=await AudioDecoder.isConfigSupported(config);
+    if(!sup||!sup.supported)
+      throw new Error("AudioDecoder menolak konfigurasi "+tr.codec+" "+tr.sampleRate+" Hz "+tr.channels+" kanal");
+  }
+  stage("Mendekode audio "+tr.codec+" "+tr.sampleRate+" Hz frame demi frame (WebCodecs)…",6);
+  var parts=[],decodeErr=null;
+  var decoder=new AudioDecoder({
+    output:function(data){
+      try{
+        var frames=data.numberOfFrames,chs=data.numberOfChannels,fmt=data.format||"f32";
+        var planar=/-planar$/.test(fmt),base=fmt.replace("-planar","");
+        var bytes=base==="u8"?1:base==="s16"?2:4;
+        var mono=new Float32Array(frames);
+        for(var ch=0;ch<chs;ch++){
+          var raw=new ArrayBuffer(frames*bytes*(planar?1:chs));
+          data.copyTo(raw,{planeIndex:planar?ch:0});
+          var dv=new DataView(raw);
+          for(var i=0;i<frames;i++){
+            var p=(planar?i:i*chs+ch)*bytes,val=0;
+            if(base==="f32")val=dv.getFloat32(p,true);
+            else if(base==="s16")val=dv.getInt16(p,true)/32768;
+            else if(base==="s32")val=dv.getInt32(p,true)/2147483648;
+            else if(base==="u8")val=(dv.getUint8(p)-128)/128;
+            mono[i]+=val/chs;
+          }
+          if(!planar)break;
+        }
+        parts.push({ts:(data.timestamp||0)/1e6,mono:mono,rate:data.sampleRate||tr.sampleRate});
+      }catch(e){decodeErr=e}
+      data.close();
+    },
+    error:function(e){decodeErr=e}
+  });
+  decoder.configure(config);
+  for(var i=0;i<tr.samples.length;i++){
+    if(AC.cancel){try{decoder.close()}catch(e){}throw {cancelled:true}}
+    if(decodeErr)break;
+    var s=tr.samples[i];
+    decoder.decode(new EncodedAudioChunk({type:"key",
+      timestamp:Math.round(s.cts*1e6),duration:Math.round(s.dur*1e6),
+      data:new Uint8Array(buf,s.offset,s.size)}));
+    if(i%200===199){
+      stage("Mendekode audio "+tr.codec+" (WebCodecs): "+Math.round(100*(i+1)/tr.samples.length)+"%…",
+        6+4*(i+1)/tr.samples.length);
+      while(decoder.decodeQueueSize>60&&!decodeErr)await acYield();
+      await acYield();
+    }
+  }
+  if(!decodeErr){try{await decoder.flush()}catch(e){decodeErr=e}}
+  try{decoder.close()}catch(e){}
+  if(decodeErr)throw new Error("AudioDecoder gagal di tengah ("+((decodeErr&&decodeErr.message)||decodeErr)+")");
+  if(!parts.length)throw new Error("AudioDecoder tidak mengeluarkan sampel apa pun");
+  parts.sort(function(x,y){return x.ts-y.ts});
+  var rate=parts[0].rate,total=0;
+  parts.forEach(function(p){total+=p.mono.length});
+  var pad=Math.max(0,Math.round(parts[0].ts*rate));
+  var mono=new Float32Array(pad+total),at=pad;
+  parts.forEach(function(p){mono.set(p.mono,at);at+=p.mono.length});
+  return acResample16k(mono,rate);
+}
+/* (3) tangkap realtime dari elemen video: preview bisa memutarnya, jadi
+   suaranya pasti ada. Kecepatan normal — mempercepat mengubah sampel dan
+   menggeser timestamp Whisper, jadi estimasinya jujur sepanjang video. */
+async function acExtractCapture(stage){
+  if(S.source!=="file"||!S.fileReady)
+    throw new Error("video belum siap diputar untuk ditangkap audionya");
+  if(typeof initAudio!=="function")throw new Error("graph audio Studio belum siap");
+  var ctx=initAudio();
+  try{await ctx.resume()}catch(e){}
+  if(ctx.state!=="running")
+    throw new Error("WebAudio ditahan browser ("+ctx.state+"), jadi tangkapan realtime akan sunyi");
+  var dur=S.duration||video.duration||0;
+  if(!dur||!isFinite(dur))throw new Error("durasi video tidak diketahui");
+  var chunks=[],captured=0;
+  var proc=ctx.createScriptProcessor(4096,2,1);
+  var sink=ctx.createGain();sink.gain.value=0;
+  proc.onaudioprocess=function(e){
+    var inL=e.inputBuffer.getChannelData(0);
+    var inR=e.inputBuffer.numberOfChannels>1?e.inputBuffer.getChannelData(1):inL;
+    var m=new Float32Array(inL.length);
+    for(var i=0;i<inL.length;i++)m[i]=(inL[i]+inR[i])/2;
+    chunks.push(m);captured+=m.length;
+  };
+  var prevTime=video.currentTime||0,prevMuted=S.muted,prevRate=video.playbackRate||1;
+  if(typeof stopVoFile==="function")stopVoFile();
+  pause();
+  S.muted=true;klApplyGains(); /* monitor mati selama tangkap, file tetap bersuara */
+  AU.videoGain.connect(proc);proc.connect(sink);sink.connect(ctx.destination);
+  try{
+    await new Promise(function(resolve){
+      var done=false;
+      function h(){video.removeEventListener("seeked",h);if(!done){done=true;resolve()}}
+      video.addEventListener("seeked",h);
+      try{video.currentTime=0}catch(e){}
+      setTimeout(function(){if(!done){done=true;video.removeEventListener("seeked",h);resolve()}},1500);
+    });
+    video.muted=false;video.volume=1;video.playbackRate=1;
+    stage("Menangkap audio realtime dari pemutar video — estimasi "+klFmtT(dur)+
+      " (sepanjang videonya, kecepatan normal supaya timestamp caption benar). Jangan tutup aplikasi; tombol batal menghentikan tangkapan ini.",3);
+    await video.play();
+    var t0=Date.now();
+    await new Promise(function(resolve,reject){
+      var timer=setInterval(function(){
+        var t=video.currentTime||0;
+        if(AC.cancel){clearInterval(timer);reject({cancelled:true});return}
+        stage("Menangkap audio realtime: "+klFmtT(t)+" dari "+klFmtT(dur)+
+          " — sisa sekitar "+klFmtT(Math.max(0,dur-t))+". Tombol batal menghentikan tangkapan ini.",
+          3+7*clamp(t/dur,0,1));
+        if(video.ended||t>=dur-.05){clearInterval(timer);resolve();return}
+        if(Date.now()-t0>(dur+25)*1000){clearInterval(timer);
+          reject(new Error("pemutar tidak sampai ke akhir video dalam "+klFmtT(dur+25)))}
+      },500);
+    });
+  }finally{
+    try{AU.videoGain.disconnect(proc)}catch(e){}
+    try{proc.disconnect();sink.disconnect()}catch(e){}
+    proc.onaudioprocess=null;
+    pause();
+    video.playbackRate=prevRate;
+    try{video.currentTime=clamp(prevTime,0,dur)}catch(e){}
+    S.muted=prevMuted;$("btn-mute").style.opacity=S.muted?.45:1;klApplyGains();
+    setPlayIcon();syncTransport();
+  }
+  var secs=captured/ctx.sampleRate;
+  if(secs<Math.min(2,dur*.5))
+    throw new Error("tangkapan realtime hanya dapat "+secs.toFixed(1).replace(".",",")+" detik audio");
+  var mono=new Float32Array(captured),at=0;
+  chunks.forEach(function(m){mono.set(m,at);at+=m.length});
+  return acResample16k(mono,ctx.sampleRate);
+}
+async function acAudio16k(opts){
+  opts=opts||{};
+  var stage=opts.stage||acStage;
+  AC.phase="audio";
+  if(AC.audioPcm&&S.sourceBlob&&AC.audioBlob===S.sourceBlob)return AC.audioPcm;
+  var failures=[];
+  async function attempt(label,fn){
+    if(AC.cancel)throw {cancelled:true};
+    try{
+      var pcm=await fn();
+      if(!pcm||!pcm.length)throw new Error("hasilnya kosong");
+      AC.audioPath=label;
+      stage("Audio terbaca via "+label+": "+klFmtT(pcm.length/16000)+" · 16 kHz mono siap didengarkan…",10);
+      return pcm;
+    }catch(e){
+      if(e&&e.cancelled)throw e;
+      failures.push({path:label,reason:(e&&e.message)||String(e)});
+      return null;
+    }
+  }
+  var pcm=null,blob=null;
+  /* native hanya untuk file chooser: bridge mengekstrak file terakhir yang
+     dipilih di galeri, bukan video dari link */
+  var native=window.KlipLabsNative&&typeof window.KlipLabsNative.extractAudioForCaption==="function";
+  if(native&&S.fileFromChooser){
+    pcm=await attempt("aplikasi (native)",function(){return acExtractNative(stage)});
+    if(pcm){AC.audioBlob=S.sourceBlob;AC.audioPcm=pcm;return pcm}
+    stage("Jalur aplikasi belum berhasil ("+failures[failures.length-1].reason+"), mencoba jalur web…",4);
+  }
+  blob=await acSourceBlob();
+  if(AC.audioBlob===blob&&AC.audioPcm)return AC.audioPcm;
+  pcm=await attempt("decodeAudioData",function(){return acExtractDecode(blob,stage)});
+  if(!pcm){
+    var sniff="";
+    try{sniff=await blob.slice(4,8).text()}catch(e){}
+    var looksMp4=sniff==="ftyp"||/mp4|m4a|mov/i.test(blob.type||"")||/\.(mp4|m4a|mov)$/i.test(S.fileName||"");
+    if(looksMp4){
+      stage("decodeAudioData menolak file ini, mencoba demux MP4 + WebCodecs…",5);
+      pcm=await attempt("demux MP4 + WebCodecs",function(){return acExtractWebCodecs(blob,stage)});
+    }else failures.push({path:"demux MP4 + WebCodecs",
+      reason:"file ini bukan MP4/MOV, jadi demuxer MP4 tidak berlaku"});
+  }
+  if(!pcm){
+    stage("Jalur decode cepat belum berhasil, jalan terakhir: menangkap audio realtime dari pemutar…",3);
+    pcm=await attempt("tangkap realtime dari pemutar",function(){return acExtractCapture(stage)});
+  }
+  if(!pcm){
+    throw new Error("semua jalur pengambilan audio gagal — "+
+      failures.map(function(f){return f.path+": "+f.reason}).join(" · ")+
+      ". Jalan keluar yang nyata: kirim file video ini ke Muse di chat untuk dibuatkan transkrip bertimestamp (lalu tempel di panel ini), "+
+      "pakai server Whisper milikmu di bawah panel ini, atau konversi videonya ke MP4 H.264 + AAC lalu muat lagi");
   }
   AC.audioBlob=blob;AC.audioPcm=pcm;
   return pcm;
 }
+window.KL_AC_EXTRACT={parseWav:acParseWav,mp4AudioTrack:acMp4AudioTrack};
 function acRms(pcm,from,to){
   var s=0,n=0,i;
   for(i=from;i<to;i+=4){s+=pcm[i]*pcm[i];n++}
@@ -5842,6 +6553,910 @@ acLangNote();acRenderApi();
   window.addEventListener("load",renderVersion);
   setTimeout(renderVersion,800);
 })();
+</script>
+<script>
+/* ================= potong hening + loudness + batch Quick Process =================
+   Putaran harian 22 Des 2026 malam WITA. Analisis hening memakai PCM
+   16 kHz yang sama dengan auto caption (rantai ekstraksi native ->
+   decodeAudioData -> WebCodecs -> realtime), jadi file yang dulu gagal
+   didekode tetap bisa dianalisis. Batch memakai skor momen transparan
+   yang sudah ada dan mesin export yang sama dengan export tunggal. */
+var KL_SIL={pcm:null,winDb:null,winPeak:null,hop:.025,segs:[],skip:false,busy:false,
+  factor:1,gainDb:0,level:null,error:"",lastSkipKey:"",lastSkipAt:0};
+window.KL_SIL=KL_SIL;
+function klSilThr(){return +$("sil-thr").value}
+function klSilMin(){return +$("sil-min").value}
+function klSilSegsIn(a,b){
+  return KL_SIL.segs.map(function(s){
+      return {start:Math.max(a,s.start),end:Math.min(b,s.end)}})
+    .filter(function(s){return s.end>s.start+.05});
+}
+window.klSilSkipSegs=function(a,b){
+  if(!KL_SIL.skip||!KL_SIL.segs.length)return [];
+  var segs=klSilSegsIn(a,b);
+  var eff=(b-a)-segs.reduce(function(n,s){return n+(s.end-s.start)},0);
+  return eff>=1?segs:[];
+};
+window.klLoudFactor=function(){return KL_SIL.factor||1};
+function klSilNote(html,ok){
+  var box=$("sil-status");if(!box)return;
+  box.innerHTML=html?'<div class="note'+(ok?" ok-note":"")+'" style="margin:0">'+html+"</div>":"";
+}
+function klSilRender(){
+  var a=clipStart(),b=clipEnd(),len=b-a;
+  if(!KL_SIL.winDb){
+    klSilNote(KL_SIL.error
+      ? "<b>Audio belum bisa dianalisis.</b> "+esc(KL_SIL.error)+
+        " Export normal tetap jalan tanpa potong hening, dan gain loudness otomatis tidak diterapkan."
+      : "<b>Belum dianalisis.</b> Ketuk <b>Analisis audio video ini</b> untuk melihat jeda hening di dalam trim "+
+        klFmtT(a)+"–"+klFmtT(b)+" dan level loudness klipnya. Durasi hasil saat ini "+len.toFixed(1).replace(".",",")+" detik.");
+    var loud=$("sil-loud");
+    if(loud)loud.innerHTML='<p class="tiny dim" style="margin:0">Loudness: belum diukur. Normalisasi kompresor + limiter ceiling tetap aktif bila toggle-nya menyala; gain otomatis mendekati −14 LUFS (aproksimasi) baru bekerja setelah analisis.</p>';
+    return;
+  }
+  var segs=klSilSegsIn(a,b);
+  var total=segs.reduce(function(n,s){return n+(s.end-s.start)},0);
+  var eff=len-total;
+  var chips=segs.slice(0,12).map(function(s){
+    return "<span>"+klFmtT(s.start)+"–"+klFmtT(s.end)+" · "+(s.end-s.start).toFixed(1).replace(".",",")+" dtk</span>"}).join("")+
+    (segs.length>12?"<span>+"+(segs.length-12)+" jeda lagi</span>":"");
+  klSilNote(segs.length
+    ? "<b>"+segs.length+" jeda hening di dalam trim "+klFmtT(a)+"–"+klFmtT(b)+
+      ", total "+total.toFixed(1).replace(".",",")+" detik bisa dihemat.</b> "+
+      (KL_SIL.skip
+        ? "Toggle menyala: preview dan export melompatinya, durasi hasil sekitar <b>"+eff.toFixed(1).replace(".",",")+
+          " detik</b> dari trim "+len.toFixed(1).replace(".",",")+" detik. Caption tetap sinkron terhadap waktu asli."
+        : "Nyalakan <b>Lewati bagian hening</b> untuk melompatinya di preview dan export; durasi hasilnya jadi sekitar <b>"+
+          eff.toFixed(1).replace(".",",")+" detik</b>.")+
+      (chips?'<div class="sil-segs">'+chips+"</div>":"")
+    : "<b>Tidak ada jeda hening ≥ "+String(klSilMin()).replace(".",",")+" detik di bawah ambang "+
+      klSilThr()+" dB di dalam trim ini.</b> Durasi hasil tetap "+len.toFixed(1).replace(".",",")+
+      " detik. Naikkan ambangnya (mis. −30 dB) bila jeda pelan masih mau dipotong.",
+    segs.length>0);
+  var pill=$("clip-len");
+  if(pill&&KL_SIL.skip&&segs.length)
+    pill.textContent="Klip "+fmt(a)+"–"+fmt(b)+" · "+Math.round(len)+" dtk → hasil ±"+eff.toFixed(1).replace(".",",")+" dtk";
+}
+function klSilLoudness(){
+  var box=$("sil-loud");if(!box)return;
+  if(!KL_SIL.winDb){KL_SIL.factor=1;KL_SIL.level=null;return}
+  var a=clipStart(),b=clipEnd(),thr=klSilThr();
+  var sum=0,n=0,peak=0,totalWin=0;
+  for(var i=0;i<KL_SIL.winDb.length;i++){
+    var center=i*KL_SIL.hop+.025;
+    if(center<a||center>b)continue;
+    totalWin++;
+    if(KL_SIL.winPeak[i]>peak)peak=KL_SIL.winPeak[i];
+    if(KL_SIL.winDb[i]>thr){sum+=Math.pow(10,KL_SIL.winDb[i]/10);n++}
+  }
+  if(!n||!totalWin){
+    KL_SIL.factor=1;KL_SIL.level=null;
+    box.innerHTML='<p class="small mut" style="margin:0"><b>Loudness:</b> klip ini hampir seluruhnya di bawah ambang hening, jadi levelnya tidak diukur dan gain otomatis tidak diterapkan. Periksa apakah videonya memang bersuara.</p>';
+    if(AU.ctx)klApplyGains();
+    return;
+  }
+  var rmsDb=10*Math.log10(sum/n);
+  var approxLufs=rmsDb-.7; /* aproksimasi RMS, bukan K-weighting LUFS penuh */
+  var peakDb=peak>.0001?20*Math.log10(peak):-90;
+  var gain=clamp(-14-approxLufs,-12,18);
+  gain=Math.min(gain,-1-peakDb); /* ceiling: puncak sesudah gain ≤ −1 dBFS */
+  gain=clamp(gain,-24,18);
+  KL_SIL.gainDb=gain;
+  KL_SIL.level={rmsDb:rmsDb,approxLufs:approxLufs,peakDb:peakDb,gainDb:gain,
+    activePct:Math.round(100*n/totalWin)};
+  KL_SIL.factor=Math.pow(10,gain/20);
+  if(AU.ctx)klApplyGains();
+  var on=$("normalize").checked;
+  box.innerHTML='<div class="note ok-note" style="margin:0"><b>Loudness klip ini (aproksimasi): '+
+    approxLufs.toFixed(1).replace(".",",")+" LUFS</b> dari level RMS bagian bersuara ("+
+    KL_SIL.level.activePct+"% trim), puncak "+peakDb.toFixed(1).replace(".",",")+" dBFS. "+
+    "Gain otomatis <b>"+(gain>=0?"+":"")+gain.toFixed(1).replace(".",",")+" dB</b> mendekati target −14 LUFS"+
+    (on?" sedang diterapkan":" akan diterapkan bila Normalisasi suara dinyalakan")+
+    ", dibatasi ceiling puncak −1 dBFS dan limiter, jadi tidak clipping. Slider Volume master manual tetap mengalikannya. "+
+    "Ini aproksimasi RMS, bukan pengukuran LUFS terstandar penuh.</div>";
+}
+var klSilTrimT=null;
+window.klSilOnTrim=function(){
+  if(!KL_SIL.winDb)return;
+  klSilRender();
+  clearTimeout(klSilTrimT);klSilTrimT=setTimeout(klSilLoudness,220);
+};
+window.klSilPreviewSkip=function(){
+  if(!KL_SIL.skip||!S.playing||S.exporting||S.source!=="file")return;
+  var t=curTime(),a=clipStart(),b=clipEnd();
+  if(t<a||t>=b)return;
+  var segs=klSilSegsIn(a,b);
+  for(var i=0;i<segs.length;i++){
+    var sg=segs[i];
+    if(t>=sg.start&&t<sg.end-.04){
+      var key=sg.start.toFixed(2),now=Date.now();
+      if(KL_SIL.lastSkipKey===key&&now-KL_SIL.lastSkipAt<900)return;
+      KL_SIL.lastSkipKey=key;KL_SIL.lastSkipAt=now;
+      seekTo(Math.min(b,sg.end+.02));
+      return;
+    }
+  }
+};
+async function klSilAnalyze(){
+  if(KL_SIL.busy)return;
+  if(S.source!=="file"){
+    klSilNote("<b>Pilih dulu videomu dari galeri atau link.</b> Suara demo adalah nada buatan KlipLabs, jadi analisis hening dan loudness-nya tidak mewakili videomu.");
+    return;
+  }
+  if(!S.fileReady){
+    klSilNote("<b>Video ini belum siap diputar</b>, jadi audionya belum bisa dianalisis. Lihat kartu di atas preview untuk sebabnya.");
+    return;
+  }
+  if(typeof AC!=="undefined"&&AC.busy){
+    toast("Auto caption sedang berjalan — tunggu selesai dulu, analisis hening memakai audio yang sama");
+    return;
+  }
+  KL_SIL.busy=true;KL_SIL.error="";
+  var btn=$("btn-sil-analyze");btn.disabled=true;btn.textContent="Menganalisis audio…";
+  klSilNote("<b>Menganalisis audio "+esc(S.fileName||"video ini")+" di perangkat ini…</b>");
+  try{
+    if(typeof AC!=="undefined")AC.cancel=false;
+    var pcm=await acAudio16k({stage:function(t){
+      klSilNote("<b>Menganalisis audio di perangkat ini…</b> "+esc(t))}});
+    KL_SIL.pcm=pcm;
+    var hop=400,win=800; /* hop 25 ms, jendela RMS 50 ms pada 16 kHz */
+    var nWin=Math.max(1,Math.floor((pcm.length-win)/hop)+1);
+    KL_SIL.winDb=new Float32Array(nWin);
+    KL_SIL.winPeak=new Float32Array(nWin);
+    var prefix=new Float64Array(pcm.length+1);
+    for(var i=0;i<pcm.length;i++)prefix[i+1]=prefix[i]+pcm[i]*pcm[i];
+    for(var w=0;w<nWin;w++){
+      var from=w*hop,ms=(prefix[from+win]-prefix[from])/win;
+      KL_SIL.winDb[w]=ms>1e-9?Math.max(-90,10*Math.log10(ms)):-90;
+      var pk=0;
+      for(var j=from;j<from+win;j+=2){var av=Math.abs(pcm[j]);if(av>pk)pk=av}
+      KL_SIL.winPeak[w]=pk;
+      if(w&&w%4000===0)await acYield();
+    }
+    klSilRecompute();
+    toast("Analisis audio selesai via "+(AC.audioPath||"perangkat")+" — "+
+      klSilSegsIn(clipStart(),clipEnd()).length+" jeda hening di trim ini");
+  }catch(e){
+    KL_SIL.winDb=null;KL_SIL.winPeak=null;KL_SIL.segs=[];KL_SIL.factor=1;
+    KL_SIL.error=(e&&e.cancelled)?"Analisis dibatalkan.":((e&&e.message)||String(e));
+    if(AU.ctx)klApplyGains();
+    klSilRender();
+  }finally{
+    KL_SIL.busy=false;btn.disabled=false;btn.textContent="Analisis audio video ini";
+  }
+}
+function klSilRecompute(){
+  if(!KL_SIL.winDb){klSilRender();return}
+  var thr=klSilThr(),minDur=klSilMin(),segs=[],runStart=-1;
+  for(var i=0;i<=KL_SIL.winDb.length;i++){
+    var silent=i<KL_SIL.winDb.length&&KL_SIL.winDb[i]<thr;
+    if(silent&&runStart<0)runStart=i;
+    if(!silent&&runStart>=0){
+      var rawStart=runStart*KL_SIL.hop,rawEnd=(i-1)*KL_SIL.hop+.05;
+      if(rawEnd-rawStart>=minDur){
+        /* sisakan 0,12 detik napas di tiap sisi supaya kata tidak terpotong */
+        var s=rawStart+.12,e=rawEnd-.12;
+        if(e-s>=.2)segs.push({start:s,end:e});
+      }
+      runStart=-1;
+    }
+  }
+  KL_SIL.segs=segs;
+  klSilRender();klSilLoudness();
+}
+$("btn-sil-analyze").onclick=klSilAnalyze;
+$("sil-thr").addEventListener("input",function(){
+  $("v-sil-thr").textContent="−"+Math.abs(+this.value)+" dB";
+  if(KL_SIL.winDb)klSilRecompute();
+});
+$("sil-min").addEventListener("input",function(){
+  $("v-sil-min").textContent=String((+this.value).toFixed(1)).replace(".",",")+" dtk";
+  if(KL_SIL.winDb)klSilRecompute();
+});
+$("sil-skip").addEventListener("change",function(){
+  KL_SIL.skip=this.checked;
+  if(this.checked&&!KL_SIL.winDb&&S.source==="file"&&S.fileReady){
+    klSilAnalyze().then(function(){klSilRender()});
+  }else klSilRender();
+  if(this.checked&&S.source!=="file")
+    toast("Lewati hening berlaku setelah videomu dimuat dan audionya dianalisis");
+});
+$("normalize").addEventListener("change",function(){klSilLoudness()});
+
+/* ================= batch Quick Process ================= */
+var KL_BATCH={dur:30,items:[],running:false,cancel:false};
+window.KL_BATCH=KL_BATCH;
+$("batch-dur").querySelectorAll("button").forEach(function(b){
+  b.onclick=function(){
+    KL_BATCH.dur=+b.dataset.bdur;
+    $("batch-dur").querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});
+  };
+});
+function klBatchNote(html,ok){
+  var box=$("batch-status");if(!box)return;
+  box.innerHTML=html?'<div class="note'+(ok?" ok-note":"")+'" style="margin:0">'+html+"</div>":"";
+}
+function klBatchCues(){
+  function redistribute(cues){
+    var total=cues.reduce(function(n,c){return n+Math.max(1,klWords(c.text).length)},0)||1,t=0;
+    return cues.map(function(c,i){
+      var d=(S.duration||0)*Math.max(1,klWords(c.text).length)/total;
+      var o={start:t,end:i===cues.length-1?(S.duration||t+d):t+d,text:c.text};t+=d;return o});
+  }
+  if(S.captionMode==="transcript"&&S.cues.length){
+    return S.cuesTimed?{cues:klCueTimes(),timed:true}
+                      :{cues:redistribute(S.cues),timed:false};
+  }
+  var raw=$("studio-transcript").value.trim();
+  if(raw){
+    var p=klParseTranscript(raw);
+    if(p.cues.length)return p.timed
+      ? {cues:p.cues.map(function(c){return {start:c.start+S.captionOffset,end:c.end+S.captionOffset,text:c.text}}),timed:true}
+      : {cues:redistribute(p.cues),timed:false};
+  }
+  return null;
+}
+function klBatchEff(item){
+  var segs=window.klSilSkipSegs?klSilSkipSegs(item.start,item.end):[];
+  return (item.end-item.start)-segs.reduce(function(n,s){return n+(s.end-s.start)},0);
+}
+function klBatchPlan(){
+  if(KL_BATCH.running||S.exporting){toast("Export sedang berjalan — rencana batch dibuat setelahnya");return}
+  if(S.source==="file"&&!S.fileReady){
+    klBatchNote("<b>Video ini belum siap diputar.</b> Lihat kartu di atas preview untuk sebabnya, lalu buat rencana batch lagi.");
+    return;
+  }
+  var data=klBatchCues();
+  if(!data||!data.cues.length){
+    KL_BATCH.items=[];klBatchRender();
+    klBatchNote("<b>Transkrip video ini masih kosong, jadi rencana batch belum bisa dibuat — KlipLabs tidak mengarang momen.</b> "+
+      "Ketuk <b>Auto caption dari suara video</b> di panel 04 supaya captionnya dibentuk dari voice over videomu, atau tempel transkrip bertimestamp di panel yang sama, lalu kembali ke sini.");
+    return;
+  }
+  var dur=KL_BATCH.dur,lang=($("momen-channel")||{}).value||"both";
+  var candidates=[];
+  data.cues.forEach(function(cue){
+    var start=Math.max(0,cue.start),end=Math.min(S.duration||start+dur,start+dur);
+    if(end-start<Math.min(8,dur*.5))return;
+    var inside=data.cues.filter(function(c){return c.end>start&&c.start<end});
+    var text=inside.map(function(c){return c.text}).join(" ");
+    if(klWords(text).length<4)return;
+    var sc=scoreMoment(text,lang,dur);
+    candidates.push({start:+start.toFixed(2),end:+end.toFixed(2),score:sc.score,
+      reasons:sc.reasons,hook:hookFromText(inside[0].text).slice(0,90),text:text});
+  });
+  if(!candidates.length){
+    KL_BATCH.items=[];klBatchRender();
+    klBatchNote("<b>Transkripnya ada, tapi belum cukup panjang untuk satu klip "+dur+" detik.</b> "+
+      "Coba durasi batch yang lebih pendek, atau transkrip yang lebih lengkap.");
+    return;
+  }
+  candidates.sort(function(x,y){return y.score-x.score||x.start-y.start});
+  var picked=[];
+  candidates.forEach(function(c){
+    if(picked.length>=5)return;
+    var overlap=picked.some(function(p){return c.start<p.end-.01&&c.end>p.start+.01});
+    if(!overlap)picked.push(c);
+  });
+  KL_BATCH.items=picked.map(function(c,i){
+    return {id:Date.now()+"-"+i,start:c.start,end:c.end,score:c.score,reasons:c.reasons,
+      hook:c.hook,text:c.text,selected:true,status:"",result:null,plan:null,queued:false};
+  });
+  klBatchRender();
+  var totalEff=KL_BATCH.items.reduce(function(n,it){return n+klBatchEff(it)},0);
+  klBatchNote("<b>Rencana batch: "+KL_BATCH.items.length+" klip target "+dur+" detik, tidak tumpang tindih, urut skor tertinggi.</b> "+
+    (KL_BATCH.items.some(function(it){return it.end-it.start<dur-1})
+      ? "Klip yang menyentuh akhir video lebih pendek dari targetnya ("+
+        KL_BATCH.items.filter(function(it){return it.end-it.start<dur-1})
+          .map(function(it){return Math.round(it.end-it.start)+" detik di "+klFmtT(it.start)}).join(", ")+"). "
+      : "")+
+    (data.timed?"Rentangnya terhadap waktu video asli dari timestamp transkripmu."
+              :"Transkripnya tanpa timestamp, jadi rentangnya <b>perkiraan</b> dibagi sebanding kata ke sepanjang video — periksa preview tiap klip sebelum export.")+
+    " Export semuanya butuh sekitar "+klFmtT(totalEff)+" render real-time"+
+    (KL_SIL.skip&&KL_SIL.segs.length?" (sudah termasuk jeda hening yang dilompati)":"")+"."+
+    (KL_BATCH.items.length<3?" Video/transkrip ini hanya cukup untuk "+KL_BATCH.items.length+
+      " klip tidak tumpang tindih pada durasi "+dur+" detik — coba durasi lebih pendek untuk klip yang lebih banyak.":"")+
+    ($("rights").checked?"":" Pernyataan hak di panel 05 masih perlu dicentang sebelum export."),
+    true);
+}
+$("btn-batch-plan").onclick=klBatchPlan;
+function klBatchApply(item){
+  $("start").value=item.start.toFixed(1);
+  $("end").value=item.end.toFixed(1);
+  $("hook").value=item.hook;
+  $("post-title").value=item.hook;
+  $("cover-title").value=item.hook.toUpperCase().slice(0,60);
+  if(!(S.source==="demo"&&S.transcriptIsSample))
+    klMarkTexts(["hook","post-title","cover-title"]);
+  syncTrim(false);klSyncCaptionField();genPost();
+}
+function klBatchActions(){
+  var box=$("batch-actions"),btn=$("btn-batch-export");
+  if(!KL_BATCH.items.length){box.style.display="none";return}
+  box.style.display="flex";
+  var sel=KL_BATCH.items.filter(function(it){return it.selected});
+  var total=sel.reduce(function(n,it){return n+klBatchEff(it)},0);
+  btn.disabled=KL_BATCH.running||!sel.length;
+  btn.textContent=sel.length
+    ? "Export "+sel.length+" klip terpilih · ±"+klFmtT(total)+" render"
+    : "Centang minimal satu klip";
+  $("btn-batch-cancel").style.display=KL_BATCH.running?"":"none";
+}
+function klBatchSetStatus(i,html){
+  var el=document.querySelector('[data-bstatus="'+i+'"]');
+  if(el)el.innerHTML=html;
+  if(KL_BATCH.items[i])KL_BATCH.items[i].status=html;
+}
+function klBatchRender(){
+  var box=$("batch-list");
+  if(!KL_BATCH.items.length){box.innerHTML="";klBatchActions();return}
+  box.innerHTML=KL_BATCH.items.map(function(it,i){
+    var cap=it.text.length>300?it.text.slice(0,300)+"…":it.text;
+    return '<article class="batch-item'+(it.selected?"":" off")+'" data-bitem="'+i+'">'+
+      '<div class="bhead"><span class="bscore" style="--p:'+it.score+'"><b>'+it.score+'</b></span>'+
+      '<div style="flex:1;min-width:150px"><span class="btime">Klip '+(i+1)+' · '+klFmtT(it.start)+'–'+klFmtT(it.end)+
+      ' · '+Math.round(it.end-it.start)+' dtk dari video asli</span>'+
+      '<div class="tiny dim">skor momen transparan, bukan janji viral</div></div>'+
+      '<label class="batch-check"><input type="checkbox" data-bsel="'+i+'"'+(it.selected?" checked":"")+'> Export klip ini</label></div>'+
+      '<label class="f" for="bhook-'+i+'">Hook klip ini <span class="dim">(dari kalimat pertamanya, bisa diedit)</span></label>'+
+      '<input type="text" id="bhook-'+i+'" data-bhook="'+i+'" maxlength="90" value="'+esc(it.hook)+'">'+
+      '<div class="reasons" style="margin-top:11px">'+it.reasons.slice(0,5).map(function(r){
+        return '<span class="reason'+(r.p<0?" neg":"")+'">'+esc(r.t)+' <b>'+(r.p>0?"+":"")+r.p+"</b></span>"}).join("")+"</div>"+
+      '<p class="bcap">'+esc(cap)+"</p>"+
+      '<div class="row" style="margin-top:11px"><button class="btn sm primary" data-bprev="'+i+'">▶ Preview trim klip ini</button>'+
+      '<button class="btn sm ghost danger" data-bdel="'+i+'">Hapus dari rencana</button></div>'+
+      '<div class="bstatus" data-bstatus="'+i+'">'+(it.status||"")+"</div>"+
+      '<div class="bresult'+(it.result?" on":"")+'" data-bresult="'+i+'"></div>'+
+      "</article>";
+  }).join("");
+  box.querySelectorAll("[data-bsel]").forEach(function(cb){
+    cb.onchange=function(){
+      var it=KL_BATCH.items[+cb.dataset.bsel];it.selected=cb.checked;
+      var card=box.querySelector('[data-bitem="'+cb.dataset.bsel+'"]');
+      if(card)card.classList.toggle("off",!cb.checked);
+      klBatchActions();
+    };
+  });
+  box.querySelectorAll("[data-bhook]").forEach(function(inp){
+    inp.addEventListener("input",function(){
+      KL_BATCH.items[+inp.dataset.bhook].hook=inp.value.trim();
+    });
+  });
+  box.querySelectorAll("[data-bprev]").forEach(function(b){
+    b.onclick=function(){
+      var it=KL_BATCH.items[+b.dataset.bprev];
+      klBatchApply(it);
+      S.clipOnly=true;seekTo(it.start);play();
+      var el=$("preview-col");if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
+      toast("Preview klip "+klFmtT(it.start)+"–"+klFmtT(it.end)+" — hook dan captionnya dari transkrip video ini");
+    };
+  });
+  box.querySelectorAll("[data-bdel]").forEach(function(b){
+    b.onclick=function(){
+      var it=KL_BATCH.items.splice(+b.dataset.bdel,1)[0];
+      klBatchRender();
+      toast("Klip "+klFmtT(it.start)+" dihapus dari rencana batch");
+    };
+  });
+  KL_BATCH.items.forEach(function(it,i){if(it.result)klBatchFillResult(i)});
+  klBatchActions();
+}
+function klBatchFillResult(i){
+  var it=KL_BATCH.items[i],box=document.querySelector('[data-bresult="'+i+'"]');
+  if(!it||!it.result||!box)return;
+  var r=it.result;
+  box.classList.add("on");
+  box.innerHTML='<video controls playsinline preload="metadata" src="'+r.url+'"></video>'+
+    '<p class="small mut" style="margin:9px 0">'+esc(r.name)+" · "+r.seconds.toFixed(1).replace(".",",")+
+    " detik · "+(r.blob.size/1048576).toFixed(2).replace(".",",")+" MB · puncak audio "+db(r.peak)+"</p>"+
+    '<div class="row"><a class="btn primary" href="'+r.url+'" download="'+esc(r.name)+'" style="min-height:50px">Unduh klip ini</a>'+
+    '<button class="btn" data-bcopy="'+i+'" style="min-height:50px">Salin caption posting klip ini</button></div>';
+  var cp=box.querySelector("[data-bcopy]");
+  if(cp)cp.onclick=function(){
+    var plan=it.plan||{hook:it.hook,caption:it.text,title:it.hook,channel:S.channel.nm,
+      brand:$("brand").value.trim(),tags:$("hashtags").value.trim(),start:it.start,end:it.end,
+      file:r.name,layout:"",style:"",cta:klCta(),platform:S.pf,vo:null};
+    copyText(postingText(S.pf,plan),"Caption posting klip "+(i+1)+" tersalin");
+  };
+}
+async function klBatchExport(){
+  if(KL_BATCH.running||S.exporting)return;
+  var sel=KL_BATCH.items.map(function(it,i){return {it:it,i:i}})
+    .filter(function(x){return x.it.selected});
+  if(!sel.length){toast("Centang minimal satu klip di rencana batch");return}
+  if(S.loading||S.loadError){toast("Video ini belum siap diekspor — lihat kartu di atas preview");gotoPreview();return}
+  if(!$("rights").checked){
+    toast("Centang dulu pernyataan hak atas video ini di panel 05");
+    var rw=$("rights-near-wrap");
+    if(rw.style.display!=="none"){rw.scrollIntoView({behavior:"smooth",block:"center"});$("rights-near").focus({preventScroll:true})}
+    else $("rights").focus();
+    return;
+  }
+  if(!window.MediaRecorder){toast("Browser ini belum mendukung MediaRecorder. Buka di Chrome Android terbaru.");return}
+  var prev={start:$("start").value,end:$("end").value,hook:$("hook").value,
+    title:$("post-title").value,cover:$("cover-title").value};
+  KL_BATCH.running=true;KL_BATCH.cancel=false;
+  $("btn-batch-plan").disabled=true;
+  sel.forEach(function(x){klBatchSetStatus(x.i,"<b>Menunggu…</b>")});
+  klBatchActions();
+  var done=0,failed=0,cancelled=0,queuedNow=0;
+  try{
+    for(var k=0;k<sel.length;k++){
+      var it=sel[k].it,i=sel[k].i;
+      if(KL_BATCH.cancel){
+        klBatchSetStatus(i,"<b>Dibatalkan</b> sebelum klip ini dimulai.");
+        cancelled++;continue;
+      }
+      klBatchApply(it);
+      var skipSegs=window.klSilSkipSegs?klSilSkipSegs(it.start,it.end):[];
+      if(AU.voName&&(+$("vo-offset").value)>=(it.end-it.start)){
+        klBatchSetStatus(i,"<b>Gagal:</b> voice over mulai setelah klip ini selesai — kecilkan detik mulai VO di panel Voice Over, lalu export batch lagi.");
+        failed++;continue;
+      }
+      klBatchSetStatus(i,"<b>Mengexport klip "+(k+1)+" dari "+sel.length+"… 0%</b>"+
+        (skipSegs.length?" Jeda hening dilompati.":"")+" Biarkan layar menyala.");
+      try{
+        var r=await klExportClip({a:it.start,b:it.end,skipSegs:skipSegs,
+          nameTag:"batch"+(i+1),
+          isCancelled:function(){return KL_BATCH.cancel},
+          onProgress:function(p,played,eff){
+            klBatchSetStatus(i,"<b>Mengexport klip "+(k+1)+" dari "+sel.length+"… "+Math.round(p*100)+"%</b> — "+
+              fmt(played)+" dari "+fmt(eff)+". Tombol Berhenti membatalkan dengan aman.");
+          }});
+        if(r.cancelled){
+          klBatchSetStatus(i,"<b>Dibatalkan</b> di tengah render. Klip yang sudah selesai tidak berubah.");
+          cancelled++;continue;
+        }
+        it.result=r;klBatchFillResult(i);
+        if(r.silent||r.voMissing){
+          klBatchSetStatus(i,"<b>Gagal di gerbang audio:</b> "+
+            (r.silent?"hasilnya terdeteksi sunyi (puncak "+db(r.peak)+")"
+                     :"suara video masuk tapi voice over tidak terdeteksi (jalur VO "+db(r.voPeak)+")")+
+            ". Klip ini tidak masuk antrian; klip berikutnya tetap jalan.");
+          failed++;continue;
+        }
+        var plan=currentPlan();
+        plan.title=it.hook;plan.hook=it.hook;
+        if(!plan.caption)plan.caption=it.text;
+        plan.file=r.name;
+        plan.batch={score:it.score,start:it.start,end:it.end,seconds:r.seconds,
+          skippedSeconds:r.skippedSeconds};
+        it.plan=plan;
+        if(!it.queued){
+          plan.id=Date.now()+Math.random();
+          S.queue.push(plan);renderQueue();it.queued=true;queuedNow++;
+        }
+        window.lastExport={blob:r.blob,name:r.name,url:r.url,seconds:r.seconds,
+          width:r.width,height:r.height,ext:r.ext,audio:true,vo:r.voName,
+          peakDb:db(r.peak),voPeakDb:db(r.voPeak),audioOk:true};
+        window.lastExportPlan=plan;
+        klBatchSetStatus(i,"<b>✓ Selesai dan bersuara</b> — "+r.seconds.toFixed(1).replace(".",",")+" detik"+
+          (r.skippedSeconds>.1?", "+r.skippedSeconds.toFixed(1).replace(".",",")+" detik hening dilompati":"")+
+          ", puncak audio "+db(r.peak)+". Putar atau unduh di bawah; klip ini masuk antrian posting dengan captionnya sendiri.");
+        done++;
+      }catch(e){
+        klBatchSetStatus(i,"<b>Gagal:</b> "+esc(e.message||String(e))+
+          ". Klip berikutnya tetap dicoba.");
+        failed++;
+      }
+      klBatchActions();
+    }
+  }finally{
+    KL_BATCH.running=false;
+    $("btn-batch-plan").disabled=false;
+    /* trim dan hook Studio dikembalikan seperti sebelum batch */
+    $("start").value=prev.start;$("end").value=prev.end;$("hook").value=prev.hook;
+    $("post-title").value=prev.title;$("cover-title").value=prev.cover;
+    syncTrim(false);klSyncCaptionField();genPost();seekTo(clipStart());
+    klBatchActions();
+  }
+  klBatchNote("<b>Batch selesai: "+done+" klip berhasil"+
+    (failed?", "+failed+" gagal (sebabnya di tiap klip)":"")+
+    (cancelled?", "+cancelled+" dibatalkan":"")+".</b> "+
+    (queuedNow?queuedNow+" klip baru masuk antrian posting dengan caption per klip. ":"")+
+    (done?"Hasil terakhir juga siap di panel Auto Upload. ":"")+
+    "Trim dan hook Studio sudah dikembalikan seperti sebelum batch.",
+    done>0);
+  if(done&&window.onExportDone)onExportDone();
+  if(window.klConnRefresh)klConnRefresh();
+}
+$("btn-batch-export").onclick=klBatchExport;
+$("btn-batch-cancel").onclick=function(){
+  KL_BATCH.cancel=true;
+  toast("Berhenti diminta — klip yang sedang dirender dibatalkan, yang sudah jadi tetap aman");
+};
+/* ganti video: rencana batch + analisis hening video lama tidak ikut */
+window.klBatchSilReset=function(){
+  KL_BATCH.items=[];KL_BATCH.cancel=false;
+  KL_SIL.pcm=null;KL_SIL.winDb=null;KL_SIL.winPeak=null;KL_SIL.segs=[];
+  KL_SIL.factor=1;KL_SIL.level=null;KL_SIL.error="";KL_SIL.skip=false;
+  var sw=$("sil-skip");if(sw)sw.checked=false;
+  if(AU.ctx)klApplyGains();
+  klBatchRender();klBatchNote("");klSilRender();
+  if(window.klConnRefresh)klConnRefresh();
+};
+klSilRender();klBatchRender();
+</script>
+<script>
+/* ================= konektor & auto posting + draf balas komentar =================
+   Fakta status: audit live 22 Des 2026 22:56 WITA. Panel ini tidak
+   mengklaim terposting/terbalas sebelum ada verifikasi; jalur kirim yang
+   nyata dari HP adalah salin paket untuk Muse jadwalkan via
+   Postpone/Buffer, server relay milik user, atau Web Share. */
+var KL_CONN=[
+ {id:"youtube",nm:"YouTube",acct:"@reviewsemua99",connected:true,via:"Postpone",
+  status:"Posting terhubung",pf:"shorts",limit:100,
+  limitNote:"Kuota Postpone Free 5 post/bulan total lintas akun — Desember PENUH (4 published + 1 scheduled 23 Des 05:30 WITA). Simple Tax Law tidak ada di Postpone.",
+  reply:"Balas komentar: tidak bisa via Postpone. Butuh akses owner YouTube Studio/API dan owner-nya belum terverifikasi.",
+  connect:"https://postpone.app",connectLabel:"Buka Postpone"},
+ {id:"tiktok",nm:"TikTok",acct:"@sportscenterltd",connected:true,via:"Postpone",
+  status:"Posting terhubung",pf:"tiktok",limit:2200,
+  limitNote:"Kuota Postpone yang sama (5/bulan lintas akun, Desember penuh). Tag lokasi/voucher TikTok GO tetap harus lewat aplikasi TikTok. @andes.ads tidak ada di Postpone.",
+  reply:"Balas komentar: tidak bisa via Postpone — manual di aplikasi TikTok.",
+  connect:"https://postpone.app",connectLabel:"Buka Postpone"},
+ {id:"instagram",nm:"Instagram",acct:"@worldofmoslem_",connected:true,via:"Buffer",
+  status:"Posting terhubung (akun business)",pf:"reels",limit:2200,
+  limitNote:"Buffer Free 3 channel (terpakai 1), antrean 5/10 per audit. Slot berikutnya mengikuti antrean Buffer.",
+  reply:"Balas komentar: tidak bisa via Buffer. Bisa bila konektor Instagram langsung dihubungkan.",
+  connect:"https://agent.meta.ai/foa_ac_link/instagram",connectLabel:"Hubungkan Instagram langsung",
+  connect2:"https://publish.buffer.com",connect2Label:"Buka Buffer"},
+ {id:"threads",nm:"Threads",acct:"Belum terhubung",connected:false,via:"Konektor langsung Meta",
+  status:"Belum terhubung",pf:"reels",limit:500,
+  limitNote:"Konektor langsung tersedia untuk posting + balas komentar setelah dihubungkan.",
+  reply:"Balas komentar: bisa setelah konektor langsung terhubung; hari ini belum aktif.",
+  connect:"https://agent.meta.ai/foa_ac_link/threads",connectLabel:"Hubungkan Threads"},
+ {id:"x",nm:"X",acct:"Belum terhubung di mana pun",connected:false,via:"Postpone / Buffer",
+  status:"Belum terhubung",pf:"tiktok",limit:280,
+  limitNote:"Tidak ada konektor langsung X. Jalurnya: hubungkan di postpone.app (berbagi kuota 5 post/bulan) atau tambah channel Buffer (2 slot kosong; dukungan X di Buffer Free belum terverifikasi).",
+  reply:"Balas komentar: manual.",
+  connect:"https://postpone.app",connectLabel:"Hubungkan via Postpone",
+  connect2:"https://publish.buffer.com",connect2Label:"Buka Buffer"},
+ {id:"facebook",nm:"Facebook",acct:"Belum terhubung · Page belum terverifikasi",connected:false,via:"Konektor langsung Meta",
+  status:"Belum terhubung",pf:"reels",limit:2200,
+  limitNote:"Konektor langsung tersedia untuk posting Page + balas komentar sebagai Page setelah dihubungkan dan Page-nya terverifikasi.",
+  reply:"Balas komentar: bisa sebagai Page setelah konektor langsung terhubung; hari ini belum aktif.",
+  connect:"https://agent.meta.ai/foa_ac_link/facebook",connectLabel:"Hubungkan Facebook"}
+];
+var KL_CONN_STATE={on:{youtube:true,tiktok:false,instagram:false},when:"queue",sources:[]};
+function klConnCards(){
+  $("conn-cards").innerHTML=KL_CONN.map(function(p){
+    return '<div class="pfcard'+(p.connected?"":" off")+'">'+
+      '<div class="head2"><div class="tx"><h3>'+esc(p.nm)+' <span class="dim" style="font-weight:700">· '+esc(p.acct)+"</span></h3>"+
+      '<span class="acct '+(p.connected?"on":"off2")+'">'+esc(p.status)+" · "+esc(p.via)+"</span></div></div>"+
+      '<p class="tiny dim" style="margin:9px 0 4px">'+esc(p.limitNote)+"</p>"+
+      '<p class="tiny dim" style="margin:0 0 10px">'+esc(p.reply)+"</p>"+
+      '<div class="row"><a class="btn sm" href="'+p.connect+'" target="_blank" rel="noopener" style="min-height:44px">'+esc(p.connectLabel)+"</a>"+
+      (p.connect2?'<a class="btn sm ghost" href="'+p.connect2+'" target="_blank" rel="noopener" style="min-height:44px">'+esc(p.connect2Label)+"</a>":"")+
+      "</div></div>";
+  }).join("");
+}
+function klConnSources(){
+  var out=[];
+  if(window.lastExport&&window.lastExport.blob)
+    out.push({id:"export",label:"Hasil export terakhir — "+window.lastExport.name,
+      blob:window.lastExport.blob,name:window.lastExport.name,plan:window.lastExportPlan||currentPlan()});
+  if(typeof KL_BATCH!=="undefined")
+    KL_BATCH.items.forEach(function(it,i){
+      if(it.result&&it.result.blob)
+        out.push({id:"batch"+i,label:"Batch klip "+(i+1)+" — "+it.result.name+" (skor "+it.score+")",
+          blob:it.result.blob,name:it.result.name,
+          plan:it.plan||{hook:it.hook,caption:it.text,title:it.hook,channel:S.channel.nm,
+            brand:$("brand").value.trim(),tags:$("hashtags").value.trim(),start:it.start,end:it.end,
+            file:it.result.name,layout:"",style:"",cta:klCta(),platform:S.pf,vo:null}});
+    });
+  S.queue.forEach(function(p,i){
+    out.push({id:"queue"+i,label:"Antrian #"+(i+1)+" — "+(p.title||p.hook||"tanpa judul")+
+      " ("+fmt(p.start)+"–"+fmt(p.end)+")",blob:null,name:p.file||"",plan:p});
+  });
+  if(!out.length)
+    out.push({id:"studio",label:"Studio saat ini (belum ada hasil export/antrian)",blob:null,
+      name:S.fileName||"",plan:currentPlan()});
+  return out;
+}
+function klConnCaption(p,plan){
+  var hook=plan.hook||"",cap=plan.caption||"",tags=plan.tags||"",
+      title=plan.title||"",cta=plan.cta!=null?plan.cta:klCta();
+  if(!hook&&!cap&&!title)return "";
+  function j(parts){return parts.filter(function(x){return String(x||"").trim()}).join("\n\n")}
+  if(p.id==="youtube")return trimCaption(title||hook||cap.split(/(?<=[.!?])\s+/)[0]||cap,100);
+  if(p.id==="x"){
+    var t=tags.split(/\s+/).slice(0,3).join(" ");
+    return trimCaption(hook+(cap&&cap!==hook?"\n\n"+cap:""),280-(t?t.length+2:0))+(t?"\n\n"+t:"");
+  }
+  if(p.id==="threads")return trimCaption(j([hook,cap,cta,tags.split(/\s+/).slice(0,4).join(" ")]),500);
+  return trimCaption(j([hook,cap,cta,tags]),p.limit);
+}
+function klConnSelectedSource(){
+  var id=$("conn-source").value;
+  return KL_CONN_STATE.sources.filter(function(s){return s.id===id})[0]||KL_CONN_STATE.sources[0];
+}
+function klConnRenderPlatforms(){
+  var src=klConnSelectedSource();
+  $("conn-platforms").innerHTML=KL_CONN.map(function(p){
+    var dis=!p.connected;
+    return '<label class="check" style="margin-bottom:8px'+(dis?";opacity:.55":"")+'">'+
+      '<input type="checkbox" data-conn-pf="'+p.id+'"'+(KL_CONN_STATE.on[p.id]&&!dis?" checked":"")+(dis?" disabled":"")+'>'+
+      "<span><b>"+esc(p.nm)+" — "+esc(p.acct)+"</b><span>"+
+      (dis?esc(p.status+". Hubungkan dulu lewat kartu di atas; platform ini tidak bisa dipilih untuk kirim.")
+          :esc(p.status+" via "+p.via+". "+p.limitNote))+"</span></span></label>";
+  }).join("");
+  $("conn-platforms").querySelectorAll("[data-conn-pf]").forEach(function(cb){
+    cb.onchange=function(){KL_CONN_STATE.on[cb.dataset.connPf]=cb.checked;klConnRenderCaptions()};
+  });
+  klConnRenderCaptions();
+}
+function klConnRenderCaptions(){
+  var src=klConnSelectedSource(),box=$("conn-captions");
+  if(!src){box.innerHTML="";return}
+  var sel=KL_CONN.filter(function(p){return p.connected&&KL_CONN_STATE.on[p.id]});
+  if(!sel.length){
+    box.innerHTML='<p class="small mut">Centang minimal satu platform terhubung untuk melihat caption persisnya.</p>';
+    return;
+  }
+  box.innerHTML=sel.map(function(p){
+    return '<label class="f" for="conn-cap-'+p.id+'">Caption '+esc(p.nm)+" ("+esc(p.acct)+") — persis yang akan terkirim</label>"+
+      '<textarea id="conn-cap-'+p.id+'" rows="'+(p.id==="youtube"?2:5)+'">'+
+      esc(klConnCaption(p,src.plan))+"</textarea>"+
+      '<div class="charcount" id="conn-count-'+p.id+'"></div>';
+  }).join("");
+  sel.forEach(function(p){
+    var ta=$("conn-cap-"+p.id);
+    function count(){
+      var el=$("conn-count-"+p.id),n=ta.value.length;
+      el.textContent=n+" / "+p.limit+" karakter"+(n>p.limit?" — kepanjangan untuk "+p.nm:"");
+      el.classList.toggle("over",n>p.limit);
+    }
+    ta.addEventListener("input",count);count();
+  });
+  $("conn-confirm").style.display="none";
+}
+window.klConnRefresh=function(){
+  KL_CONN_STATE.sources=klConnSources();
+  var sel=$("conn-source"),prev=sel.value;
+  sel.innerHTML=KL_CONN_STATE.sources.map(function(s){
+    return '<option value="'+esc(s.id)+'">'+esc(s.label)+"</option>"}).join("");
+  if(KL_CONN_STATE.sources.some(function(s){return s.id===prev}))sel.value=prev;
+  klConnRenderPlatforms();
+};
+$("btn-conn-refresh").onclick=function(){klConnRefresh();toast("Daftar sumber dimuat ulang dari export, batch, dan antrian sesi ini")};
+$("conn-source").addEventListener("change",klConnRenderCaptions);
+$("conn-when").querySelectorAll("button").forEach(function(b){
+  b.onclick=function(){
+    KL_CONN_STATE.when=b.dataset.cw;
+    $("conn-when").querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});
+    $("conn-schedule-box").style.display=KL_CONN_STATE.when==="schedule"?"block":"none";
+    if(KL_CONN_STATE.when==="schedule"&&!$("conn-datetime").value){
+      var d=new Date(Date.now()+3600000);
+      $("conn-datetime").value=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+
+        String(d.getDate()).padStart(2,"0")+"T19:00";
+    }
+    $("conn-confirm").style.display="none";
+  };
+});
+function klConnWhenText(){
+  if(KL_CONN_STATE.when==="now")return "posting sekarang";
+  if(KL_CONN_STATE.when==="queue")return "antrian slot berikutnya per akun";
+  var v=$("conn-datetime").value;
+  return v?("terjadwal "+v.replace("T"," ")+" WITA"):"terjadwal (jam belum dipilih)";
+}
+function klConnStatus(html){
+  $("conn-status").innerHTML=html?'<div class="note" style="margin:0">'+html+"</div>":"";
+}
+$("btn-conn-review").onclick=function(){
+  var src=klConnSelectedSource();
+  var sel=KL_CONN.filter(function(p){return p.connected&&KL_CONN_STATE.on[p.id]});
+  if(!src){klConnStatus("<b>Belum ada sumber klip.</b> Export dulu, atau masukkan rencana ke antrian.");return}
+  if(!sel.length){klConnStatus("<b>Centang minimal satu platform yang terhubung</b> (YouTube, TikTok, atau Instagram).");return}
+  if(KL_CONN_STATE.when==="schedule"&&!$("conn-datetime").value){
+    klConnStatus("<b>Pilih tanggal dan jam tayangnya dulu (WITA).</b>");return}
+  var over=sel.filter(function(p){return $("conn-cap-"+p.id).value.length>p.limit});
+  if(over.length){klConnStatus("<b>Caption "+over.map(function(p){return p.nm}).join(", ")+
+    " melewati batas karakternya.</b> Pendekkan dulu sebelum konfirmasi.");return}
+  var empty=sel.filter(function(p){return !$("conn-cap-"+p.id).value.trim()});
+  if(empty.length){klConnStatus("<b>Caption "+empty.map(function(p){return p.nm}).join(", ")+
+    " masih kosong.</b> KlipLabs tidak mengarang caption untuk videomu — isi hook/caption di Studio atau tulis langsung di kotaknya.");return}
+  var route=$("conn-route").value;
+  var routeText=route==="copy"?"salin paket posting untuk Muse jadwalkan via Postpone/Buffer"
+    :route==="relay"?"kirim ke server relay milikmu (URL panel 07)"
+    :"Web Share ke aplikasi di HP ini";
+  var box=$("conn-confirm");
+  box.style.display="block";
+  box.innerHTML='<div class="note" style="margin:0"><b>Konfirmasi terakhir — periksa persisnya:</b><br>'+
+    "Sumber: <b>"+esc(src.label)+"</b>"+(src.blob?"":" <b>(tanpa file video — rencana antrian saja)</b>")+"<br>"+
+    "Jalur: <b>"+esc(routeText)+"</b> · Kapan: <b>"+esc(klConnWhenText())+"</b><br>"+
+    sel.map(function(p){
+      return "<br><b>"+esc(p.nm)+" "+esc(p.acct)+" via "+esc(p.via)+":</b><br>"+
+        esc($("conn-cap-"+p.id).value).replace(/\n/g,"<br>");
+    }).join("")+
+    (sel.some(function(p){return p.via==="Postpone"})
+      ? "<br><br><b>Kuota Postpone Free Desember sudah penuh</b> (5 post/bulan lintas akun) — paket ini mungkin baru bisa dijadwalkan bulan berikutnya atau setelah kuota dicek ulang di Postpone."
+      : "")+
+    '<div class="row" style="margin-top:12px"><button class="btn sm primary" id="btn-conn-send">Ya, '+
+    (route==="copy"?"salin paketnya":route==="relay"?"kirim ke relay saya":"bagikan sekarang")+
+    '</button><button class="btn sm ghost" id="btn-conn-no">Batal</button></div></div>';
+  $("btn-conn-no").onclick=function(){box.style.display="none"};
+  $("btn-conn-send").onclick=function(){klConnSend(src,sel,route)};
+  box.scrollIntoView({behavior:"smooth",block:"center"});
+};
+async function klConnSend(src,sel,route){
+  var when=klConnWhenText();
+  var lines=sel.map(function(p){
+    return {p:p,caption:$("conn-cap-"+p.id).value};
+  });
+  if(route==="copy"){
+    var txt="PAKET POSTING KLIPLABS — tolong jadwalkan setelah caption persis ini saya setujui.\n"+
+      "Sumber: "+src.label+"\nKapan: "+when+"\n"+
+      (src.blob?"File video: "+src.name+" (sudah saya unduh dari KlipLabs; lampirkan file ini)\n"
+              :"File video: belum ada hasil export untuk sumber ini — ini rencana captionnya saja.\n")+
+      lines.map(function(x){
+        return "\n----- "+x.p.nm+" "+x.p.acct+" via "+x.p.via+" -----\n"+x.caption+"\n";
+      }).join("")+
+      "\nCatatan kuota: Postpone Free 5 post/bulan lintas akun, Desember penuh per audit 22 Des 2026 22:56 WITA; Buffer @worldofmoslem_ antrean 5/10. Verifikasi slot sebelum menjadwalkan, dan jangan klaim terposting sebelum terverifikasi.";
+    copyText(txt,"Paket posting tersalin — tempel di chat Muse untuk dijadwalkan");
+    klConnStatus("<b>Paket tersalin, belum terposting.</b> Status per platform: "+
+      lines.map(function(x){return esc(x.p.nm)+" "+esc(x.p.acct)+": menunggu Muse menjadwalkan via "+esc(x.p.via)}).join(" · ")+
+      ". Tempel paketnya di chat Muse (lampirkan file videonya bila diminta), lalu Muse memverifikasi slot Postpone/Buffer sebelum menjadwalkan.");
+    $("conn-confirm").style.display="none";
+    return;
+  }
+  if(route==="share"){
+    if(!src.blob){
+      klConnStatus("<b>Sumber ini belum punya file video</b> (rencana antrian), jadi Web Share tidak bisa mengirim videonya. Export dulu klipnya, atau pakai jalur salin paket.");
+      return;
+    }
+    var file=new File([src.blob],src.name,{type:src.blob.type||"video/mp4"});
+    var text=lines.map(function(x){return x.caption}).join("\n\n");
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      try{
+        await navigator.share({files:[file],text:text,title:src.plan.title||src.plan.hook||src.name});
+        klConnStatus("<b>Share sheet dibuka.</b> Status per platform belum terverifikasi dari sini — postingnya selesai hanya setelah kamu menekan Post di aplikasi tujuan. Untuk TikTok GO, tag lokasi/voucher memang harus dipilih di aplikasi TikTok.");
+      }catch(e){
+        if(e&&e.name!=="AbortError")
+          klConnStatus("<b>Web Share belum berhasil:</b> "+esc(e.message||String(e))+". Pakai jalur salin paket atau unduh file-nya lalu upload manual.");
+      }
+    }else{
+      copyText(text,"Caption tersalin — Web Share file tidak didukung browser ini");
+      klConnStatus("<b>Browser/WebView ini tidak mendukung Web Share file.</b> Captionnya sudah disalin; unduh file videonya dari hasil export, lalu upload manual ke aplikasi platformnya.");
+    }
+    $("conn-confirm").style.display="none";
+    return;
+  }
+  /* relay server milik user */
+  var url=$("upload-server").value.trim();
+  if(!url){
+    klConnStatus("<b>URL server relay belum diisi</b> (panel 07 Auto Upload). Isi URL server upload/proxy milikmu, atau pakai jalur salin paket untuk Muse jadwalkan.");
+    return;
+  }
+  var parsed;try{parsed=new URL(url)}catch(e){
+    klConnStatus("<b>URL server relay tidak terbaca.</b> Contoh: https://upload.domainkamu.id/kliplabs");return}
+  if(parsed.protocol!=="https:"&&parsed.hostname!=="localhost"){
+    klConnStatus("<b>Server relay harus HTTPS</b> supaya file dan captionmu tidak berangkat lewat jalur terbuka.");return}
+  if(!src.blob){
+    klConnStatus("<b>Sumber ini belum punya file video</b> (rencana antrian), jadi relay tidak punya yang dikirim. Export dulu klipnya.");
+    return;
+  }
+  var btn=$("btn-conn-send");if(btn)btn.disabled=true;
+  klConnStatus("<b>Mengirim ke relay "+esc(parsed.hostname)+"…</b> Status akhir mengikuti jawaban servermu, bukan klaim KlipLabs.");
+  try{
+    var fd=new FormData();
+    fd.append("file",src.blob,src.name);
+    fd.append("when",KL_CONN_STATE.when);
+    fd.append("schedule_wita",$("conn-datetime").value||"");
+    fd.append("platforms",JSON.stringify(lines.map(function(x){
+      return {platform:x.p.id,account:x.p.acct,via:x.p.via,caption:x.caption}})));
+    var ctl=new AbortController(),timer=setTimeout(function(){ctl.abort()},180000);
+    var r=await fetch(url,{method:"POST",body:fd,signal:ctl.signal});
+    clearTimeout(timer);
+    var body=await r.text();
+    if(!r.ok)throw new Error("server menjawab "+r.status+": "+body.slice(0,240));
+    klConnStatus("<b>Relay menerima kiriman.</b> Jawaban servermu apa adanya: "+esc(body.slice(0,400))+
+      "<br>Status per platform: "+lines.map(function(x){
+        return esc(x.p.nm)+": terkirim ke relay, menunggu verifikasi jadwal/terbit di "+esc(x.p.via)}).join(" · ")+
+      ". KlipLabs tidak menyebutnya terposting sebelum server/platform membuktikannya.");
+  }catch(e){
+    klConnStatus("<b>Kirim ke relay belum berhasil:</b> "+
+      esc(e.name==="AbortError"?"server tidak menjawab dalam 3 menit":(e.message||String(e)))+
+      ". Paket salin untuk Muse dan Web Share tetap jalan.");
+  }finally{
+    if(btn)btn.disabled=false;
+    $("conn-confirm").style.display="none";
+  }
+}
+
+/* ---- draf balas komentar sesuai aturan channel ---- */
+var KL_REPLY_RULES={
+ review:"Aturan Review Semua: balas Bahasa Indonesia, tiap balasan diakhiri pertanyaan yang mengundang penonton membalas lagi, jangan balas komentar sendiri, komentar spam dilewati/dilaporkan — bukan dibalas. Balasan otomatisnya sendiri belum aktif (butuh owner Studio/API).",
+ tax:"Simple Tax Law rules: reply in English and always end with the education disclaimer. Never reply to your own comments; skip/report spam. Auto-reply is not active yet (needs owner Studio/API access).",
+ world:"Aturan @worldofmoslem_: balas sesuai bahasa komentar/channel (Arab bila komentarnya Arab, Inggris bila Inggris), sopan dan singkat. Balasan otomatis belum aktif — baru bisa setelah konektor Instagram langsung terhubung."
+};
+var KL_REPLY_QUEUE=[];
+function klReplyRuleRender(){
+  $("reply-rule").textContent=KL_REPLY_RULES[$("reply-channel").value]||"";
+}
+$("reply-channel").addEventListener("change",klReplyRuleRender);
+function klReplyDraft(){
+  var ch=$("reply-channel").value,comment=$("reply-comment").value.trim(),
+      topic=$("reply-topic").value.trim(),out=$("reply-out"),st=$("reply-status");
+  function note(html){st.innerHTML=html?'<div class="note" style="margin:0">'+html+"</div>":""}
+  out.value="";$("btn-reply-copy").disabled=true;$("btn-reply-queue").disabled=true;
+  if($("reply-own").checked){
+    note("<b>Ini komentar sendiri — tidak dibalas.</b> Aturannya memang begitu di semua channel.");
+    return;
+  }
+  if(!comment){note("<b>Tempel komentar penontonnya dulu.</b> Draf tidak dibuat dari komentar karangan.");return}
+  var low=comment.toLowerCase();
+  if(/(https?:\/\/|www\.|bit\.ly|t\.me\/|wa\.me|judi|slot gacor|pinjol|klik link|cek bio|promo murah|giveaway uang)/i.test(comment)){
+    note("<b>Komentar ini berbau spam</b> (link/promosi di luar topik). Sesuai aturan: lewati atau laporkan di platformnya, jangan dibalas — membalas spam hanya menaikkannya.");
+    return;
+  }
+  var isQuestion=/\?|\b(berapa|gimana|bagaimana|cara|kenapa|kapan|di mana|dimana|apakah|bisakah|how|why|when|what|can i|do i)\b/i.test(comment);
+  var draft="";
+  if(ch==="review"){
+    var ask=/harga|berapa|link|beli|checkout|keranjang/.test(low)
+      ? "Kalau Kakak mau, saya bantu cekkan detailnya — Kakak lagi cari yang ukuran atau warna apa?"
+      : /cara|gimana|bagaimana|pasang|pakai/.test(low)
+      ? "Di rumah Kakak rencananya mau dipakai di ruangan yang mana, biar saya sesuaikan sarannya?"
+      : "Kalau di tempat Kakak, bagian mana yang paling terasa manfaatnya?";
+    draft="Terima kasih sudah mampir dan berkomentar, Kak. "+
+      (isQuestion
+        ? "[isi jawabanmu di sini — singkat dan sesuai isi video"+(topic?" tentang "+topic:"")+"] "
+        : "Senang dengarnya"+(topic?", apalagi soal "+topic:"")+". ")+
+      ask;
+  }else if(ch==="tax"){
+    draft="Thanks for watching and commenting. "+
+      (isQuestion
+        ? "[write your answer here — keep it general"+(topic?" about "+topic:"")+", no personal tax advice] "
+        : "Glad this helped"+(topic?" on "+topic:"")+". ")+
+      "What part of your gig or freelance work should we break down next? "+
+      "Education only, not tax advice — check IRS.gov and talk to your CPA.";
+  }else{
+    var arabic=/[\u0600-\u06FF]/.test(comment);
+    draft=arabic
+      ? "جزاك الله خيرا على تعليقك. "+(isQuestion?"[اكتب إجابتك هنا باختصار] ":"")+
+        "ما الموضوع الذي تريد أن نتأمله معا في الفيديو القادم؟\n"+
+        "(Jazakallahu khairan for your comment. What topic should we reflect on together in the next video?)"
+      : "Jazakallahu khairan for your comment. "+
+        (isQuestion?"[write your answer here, briefly] ":"")+
+        "What topic should we reflect on together in the next video?";
+  }
+  out.value=draft;
+  $("btn-reply-copy").disabled=false;$("btn-reply-queue").disabled=false;
+  note("<b>Draf siap diperiksa.</b> Ini template aturan channel, bukan AI yang memahami komentarnya — "+
+    (isQuestion?"isi dulu bagian dalam kurung dengan jawabanmu, ":"")+
+    "lalu salin dan kirim manual di platformnya. Balasan otomatis belum aktif di channel ini.");
+}
+$("btn-reply-draft").onclick=klReplyDraft;
+$("btn-reply-copy").onclick=function(){
+  if($("reply-out").value.trim())copyText($("reply-out").value,"Draf balasan tersalin — kirim manual di platformnya");
+};
+function klReplyQueueRender(){
+  var box=$("reply-queue");
+  if(!KL_REPLY_QUEUE.length){box.innerHTML="";return}
+  box.innerHTML='<label class="f">Antrian komentar manual <span class="dim">(sesi ini saja, belum terkirim ke mana pun)</span></label>'+
+    KL_REPLY_QUEUE.map(function(q,i){
+      return '<div class="pfcard"><div class="head2"><div class="tx"><h3>'+esc(q.channelLabel)+"</h3>"+
+        '<span class="acct off2">menunggu kamu kirim manual</span></div></div>'+
+        '<p class="tiny dim" style="margin:8px 0 4px">Komentar: '+esc(q.comment)+"</p>"+
+        '<p class="small" style="margin:0 0 10px">'+esc(q.draft).replace(/\n/g,"<br>")+"</p>"+
+        '<div class="row"><button class="btn sm" data-rq-copy="'+i+'">Salin draf</button>'+
+        '<button class="btn sm ghost danger" data-rq-del="'+i+'">Hapus</button></div></div>';
+    }).join("");
+  box.querySelectorAll("[data-rq-copy]").forEach(function(b){
+    b.onclick=function(){copyText(KL_REPLY_QUEUE[+b.dataset.rqCopy].draft,"Draf balasan tersalin")}});
+  box.querySelectorAll("[data-rq-del]").forEach(function(b){
+    b.onclick=function(){KL_REPLY_QUEUE.splice(+b.dataset.rqDel,1);klReplyQueueRender()}});
+}
+$("btn-reply-queue").onclick=function(){
+  var draft=$("reply-out").value.trim();
+  if(!draft)return;
+  var labels={review:"Review Semua",tax:"Simple Tax Law",world:"@worldofmoslem_"};
+  KL_REPLY_QUEUE.push({channel:$("reply-channel").value,
+    channelLabel:labels[$("reply-channel").value]||$("reply-channel").value,
+    comment:$("reply-comment").value.trim(),draft:draft});
+  klReplyQueueRender();
+  toast("Masuk antrian komentar manual — belum terkirim, kirim sendiri di platformnya");
+};
+klConnCards();klConnRefresh();klReplyRuleRender();
 </script>
 </body>
 
