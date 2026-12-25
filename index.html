@@ -7,17 +7,17 @@
 <meta name="theme-color" content="#edf0f3">
 <link rel="icon" href="data:,">
 <title>KlipLabs — AI Video Clipper Versi Kita</title>
-<meta name="kliplabs-web-version" content="2026.12.25.1150">
+<meta name="kliplabs-web-version" content="2026.12.25.1354">
 <script>
 /* Penanda versi bundle web. APK KlipLabs membaca ini (window.KLIPLABS_WEB_VERSION
    atau meta di atas) untuk membandingkan bundle yang terpasang dengan yang
    terbaru, lalu mengunduh bundle web baru saja — tanpa install ulang APK.
    String versi sengaja bisa diurutkan apa adanya: YYYY.MM.DD.HHMM (WITA). */
-window.KLIPLABS_WEB_VERSION="2026.12.25.1150";
+window.KLIPLABS_WEB_VERSION="2026.12.25.1354";
 window.KLIPLABS_WEB_BUILD={
-  version:"2026.12.25.1150",
-  builtAt:"2026-12-25T11:50:00+08:00",
-  notes:"Hook cold-open 3 detik (toggle diingat di perangkat, default menyala: hook tampil besar hanya di 3 detik pertama segmen dengan animasi pop di preview, export tunggal, dan batch lewat drawFrame yang sama, lalu hilang agar caption terbaca; mati berarti hook tampil sepanjang klip seperti hook biasa) + skor momen transparan beralasan di panel hook (0-100 dari caption segmen terpilih dan hook saat ini, breakdown 6 komponen yang jumlahnya sama dengan total, alasan konkret dan saran perbaikan, ter-update otomatis, dilabeli perkiraan lokal dari teks bukan jaminan viral) + generator 5 varian hook cold-open dari kalimat inti caption/hook sumber tanpa mengarang fakta atau angka baru (maks 60 karakter, ketuk untuk memakai) + kartu QA Cek sebelum export di panel export (video, hak, caption bukan demo, hook, skor, durasi, audio/voice-over jujur tidak terverifikasi bila browser tidak bisa memastikan, layout/preset) yang memperingatkan tanpa memblokir export melebihi syarat lama. Preset gaya caption orisinal (11 preset: Klasik Putih, Kuning Sorot, Neon Mint, Kotak Hitam, Outline Tebal, Pastel Lembut, Merah Energi, Minimal Bawah, Biru Tenang, Pink Cerah, Elegan Emas) dengan contoh mini Aa, ketuk untuk pakai, preset aktif ditandai dan diingat di perangkat (localStorage), mengatur warna teks, sorot karaoke per kata, kotak/latar caption, ketebalan/ukuran relatif font, dan outline/shadow/glow — satu jalur render drawFrame yang sama untuk preview, export tunggal, dan batch Quick Process. Brand kit tersimpan per channel: sampai 8 profil bernama (4 contoh awal Review Semua, Sportscenterltd, World of Moslem, Simple Tax Law yang bisa diedit, tidak terhubung ke akun mana pun), tambah/ubah/hapus profil, nama channel/teks watermark, warna aksen swatch + color picker, posisi watermark 4 sudut, ukuran kecil/sedang, toggle tampil di preview+export, profil aktif diingat di perangkat (localStorage, lokal saja), dan opsi sorot karaoke mengikuti warna brand (default mati). Watermark digambar di sudut terpilih tanpa menutupi caption. Library persisten My Videos / All Clips di perangkat (IndexedDB): metadata proyek tersimpan otomatis saat video dimuat dan saat export/batch selesai — nama file, durasi, ukuran, tanggal, thumbnail kecil, hook/caption, status, dan riwayat export per klip; hitungan nyata dari IndexedDB, meter penyimpanan dari navigator.storage.estimate, maks 100 entri (tertua dibuang), aksi muat ulang caption/hook ke editor, salin caption, hapus per item dan hapus semua dengan konfirmasi dua ketuk. File video TIDAK disimpan di Library (hanya metadata + thumbnail) supaya kuota HP aman — untuk render lagi, pilih file-nya lagi dari galeri. Karaoke highlight per kata di preview DAN export: kata yang sedang diucapkan menyala warna aksen gaya caption + skala halus, memakai timestamp kata Whisper bila transkripsi menyediakannya (Whisper di perangkat kini meminta timestamp per kata, ElevenLabs/OpenAI API juga), selain itu perkiraan proporsional dari timing baris — sumbernya dilabeli jujur di panel Caption, toggle sorot kata default menyala dan pilihannya diingat di perangkat. Auto caption Whisper otomatis + perapi cue, batch multi-klip, potong hening + loudness, panel konektor incl. Repliz, paste link rights-only, Auto Upload, proxy sesi, API key sesi saja, voice-over Melayu/Indonesia/Inggris, dan Perbarui Aplikasi tetap."
+  version:"2026.12.25.1354",
+  builtAt:"2026-12-25T13:54:00+08:00",
+  notes:"Perbaikan auto caption di Muse Space (bug screenshot 25 Des 2026 13:52 WITA): loader transformers.js kini berlapis — global yang sudah termuat, lalu dynamic import() seperti sebelumnya (jalur APK WebView tidak berubah), lalu cadangan fetch teks library dari jsDelivr yang diubah dari ESM menjadi script klasik window.__KL_TRANSFORMERS__ (blob URL, inline bila ditolak) karena tunnel Muse Space memblokir dynamic import() URL eksternal. Pesan gagal auto caption kini menyebut sebab sebenarnya per kategori (diblokir Space / jaringan / model / provider), error teknis mentah hanya di detail lipat Detail teknis, dan kategori Space menampilkan panduan bahwa auto caption jalan penuh di aplikasi KlipLabs APK lewat Perbarui Aplikasi plus tombol ke panelnya; caption manual/tempel transkrip tetap jalan di Space. Hook cold-open 3 detik (toggle diingat di perangkat, default menyala: hook tampil besar hanya di 3 detik pertama segmen dengan animasi pop di preview, export tunggal, dan batch lewat drawFrame yang sama, lalu hilang agar caption terbaca; mati berarti hook tampil sepanjang klip seperti hook biasa) + skor momen transparan beralasan di panel hook (0-100 dari caption segmen terpilih dan hook saat ini, breakdown 6 komponen yang jumlahnya sama dengan total, alasan konkret dan saran perbaikan, ter-update otomatis, dilabeli perkiraan lokal dari teks bukan jaminan viral) + generator 5 varian hook cold-open dari kalimat inti caption/hook sumber tanpa mengarang fakta atau angka baru (maks 60 karakter, ketuk untuk memakai) + kartu QA Cek sebelum export di panel export (video, hak, caption bukan demo, hook, skor, durasi, audio/voice-over jujur tidak terverifikasi bila browser tidak bisa memastikan, layout/preset) yang memperingatkan tanpa memblokir export melebihi syarat lama. Preset gaya caption orisinal (11 preset: Klasik Putih, Kuning Sorot, Neon Mint, Kotak Hitam, Outline Tebal, Pastel Lembut, Merah Energi, Minimal Bawah, Biru Tenang, Pink Cerah, Elegan Emas) dengan contoh mini Aa, ketuk untuk pakai, preset aktif ditandai dan diingat di perangkat (localStorage), mengatur warna teks, sorot karaoke per kata, kotak/latar caption, ketebalan/ukuran relatif font, dan outline/shadow/glow — satu jalur render drawFrame yang sama untuk preview, export tunggal, dan batch Quick Process. Brand kit tersimpan per channel: sampai 8 profil bernama (4 contoh awal Review Semua, Sportscenterltd, World of Moslem, Simple Tax Law yang bisa diedit, tidak terhubung ke akun mana pun), tambah/ubah/hapus profil, nama channel/teks watermark, warna aksen swatch + color picker, posisi watermark 4 sudut, ukuran kecil/sedang, toggle tampil di preview+export, profil aktif diingat di perangkat (localStorage, lokal saja), dan opsi sorot karaoke mengikuti warna brand (default mati). Watermark digambar di sudut terpilih tanpa menutupi caption. Library persisten My Videos / All Clips di perangkat (IndexedDB): metadata proyek tersimpan otomatis saat video dimuat dan saat export/batch selesai — nama file, durasi, ukuran, tanggal, thumbnail kecil, hook/caption, status, dan riwayat export per klip; hitungan nyata dari IndexedDB, meter penyimpanan dari navigator.storage.estimate, maks 100 entri (tertua dibuang), aksi muat ulang caption/hook ke editor, salin caption, hapus per item dan hapus semua dengan konfirmasi dua ketuk. File video TIDAK disimpan di Library (hanya metadata + thumbnail) supaya kuota HP aman — untuk render lagi, pilih file-nya lagi dari galeri. Karaoke highlight per kata di preview DAN export: kata yang sedang diucapkan menyala warna aksen gaya caption + skala halus, memakai timestamp kata Whisper bila transkripsi menyediakannya (Whisper di perangkat kini meminta timestamp per kata, ElevenLabs/OpenAI API juga), selain itu perkiraan proporsional dari timing baris — sumbernya dilabeli jujur di panel Caption, toggle sorot kata default menyala dan pilihannya diingat di perangkat. Auto caption Whisper otomatis + perapi cue, batch multi-klip, potong hening + loudness, panel konektor incl. Repliz, paste link rights-only, Auto Upload, proxy sesi, API key sesi saja, voice-over Melayu/Indonesia/Inggris, dan Perbarui Aplikasi tetap."
 };
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -7085,18 +7085,45 @@ function acFail(e){
     return;
   }
   var msg=e&&e.message?e.message:String(e);
-  var sebab=AC.phase==="model"
-    ? (navigator.onLine===false
-        ? "Perangkat ini sedang offline, dan model suaranya belum pernah terunduh, jadi belum ada yang bisa mendengarkan. Sambungkan internet sekali untuk unduhan sekitar 90 MB itu; sesudahnya auto caption bisa offline."
-        : "Model suaranya gagal diunduh atau dimuat ("+msg+"). Biasanya jaringan putus di tengah unduhan 90 MB, atau cache WebView penuh. Coba lagi di Wi-Fi; unduhan yang sudah masuk cache tidak diulang dari nol bila browser menyimpannya.")
-    : AC.phase==="api"
-      ? "Providernya belum menjawab dengan transkrip ("+msg+"). Key salah atau kuota habis dan blokir CORS adalah sebab lazimnya; jalur di perangkat tidak butuh key sama sekali."
-      : msg.charAt(0).toUpperCase()+msg.slice(1)+".";
-  acNote("<b>Auto caption belum berhasil — clip kamu tidak terganggu.</b> "+esc(sebab)+
+  /* sebab sebenarnya per kategori, bukan tebakan umum: "space" = diblokir
+     Muse Space, "network" = unduhan tidak sampai, "model" = library
+     termuat tapi modelnya gagal, "api" = provider. Error teknis mentah
+     hanya tampil di detail lipat, tidak di permukaan. */
+  var cat=(e&&e.klCategory)?e.klCategory
+    : acIsSpaceBlock(e)?"space"
+    : AC.phase==="api"?"api"
+    : AC.phase==="model"?(navigator.onLine===false?"network":"model")
+    : "";
+  var sebab,detail=(e&&e.klDetail)||msg,showDetail=!!cat;
+  if(cat==="space")
+    sebab="Muse Space memblokir pemuatan model suara Whisper dari CDN, jadi auto caption di perangkat belum bisa jalan <b>di Space ini</b> — ini bukan jaringan putus dan bukan cache HP-mu. <b>Auto caption jalan penuh di aplikasi KlipLabs APK</b>: buka APK-nya, klik <b>Perbarui Aplikasi</b>, lalu upload videonya di sana.";
+  else if(cat==="network")
+    sebab=navigator.onLine===false
+      ? "Perangkat ini sedang offline, dan model suaranya belum pernah terunduh, jadi belum ada yang bisa mendengarkan. Sambungkan internet sekali untuk unduhan sekitar 90 MB itu; sesudahnya auto caption bisa offline."
+      : "Library/model suara gagal diunduh dari CDN — koneksinya yang tidak sampai, bukan videomu. Coba lagi saat sinyal atau Wi-Fi stabil; bagian yang sudah masuk cache tidak diulang dari nol bila browser menyimpannya.";
+  else if(cat==="model")
+    sebab="Library suaranya berhasil termuat, tapi model Whisper-nya gagal dimuat atau diunduh sampai selesai. Coba lagi di Wi-Fi; unduhan sekitar 90 MB yang sudah masuk cache tidak diulang dari nol bila browser menyimpannya.";
+  else if(cat==="api")
+    sebab="Providernya belum menjawab dengan transkrip. Key salah atau kuota habis dan blokir CORS adalah sebab lazimnya; jalur di perangkat tidak butuh key sama sekali.";
+  else{sebab=esc(msg.charAt(0).toUpperCase()+msg.slice(1))+".";showDetail=false}
+  acNote("<b>Auto caption belum berhasil — clip kamu tidak terganggu.</b> "+sebab+
     " Caption manual, tempel transkrip, upload .srt/.vtt, dan server Whisper milikmu tetap jalan seperti biasa, dan tidak ada kalimat yang dikarang untuk menutupi kegagalan ini."+
-    '<div class="row" style="margin-top:11px"><button class="btn sm primary" id="btn-ac-retry" style="min-height:50px">Coba lagi</button></div>');
+    (showDetail
+      ? '<details style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">Detail teknis</summary>'+
+        '<div style="margin-top:6px;word-break:break-word;font-size:12px;opacity:.85">'+esc(detail)+"</div></details>"
+      : "")+
+    '<div class="row" style="margin-top:11px">'+
+    (cat==="space"
+      ? '<button class="btn sm primary" id="btn-ac-goto-update" style="min-height:50px">Lihat panel Perbarui Aplikasi</button>'
+      : "")+
+    '<button class="btn sm '+(cat==="space"?"ghost":"primary")+'" id="btn-ac-retry" style="min-height:50px">Coba lagi</button></div>');
   var rb=$("btn-ac-retry");
   if(rb)rb.onclick=function(){acNote("");acRunDevice({force:true})};
+  var ub=$("btn-ac-goto-update");
+  if(ub)ub.onclick=function(){
+    var el=$("update-panel");
+    if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
+  };
 }
 function acGuard(){
   if(S.source!=="file"){
@@ -7110,6 +7137,128 @@ function acGuard(){
   return true;
 }
 
+/* ---- pemuat transformers.js: import() -> script klasik ----
+   Bug 25 Des 2026 13:52 WITA: KlipLabs dibuka di Muse Space, dan tunnel
+   Space memblokir dynamic import() URL eksternal ("[__tunnel] dynamic
+   import() of '...transformers.min.js' is not supported in Muse
+   Spaces."), jadi auto caption gagal sebelum modelnya sempat diunduh —
+   pesan lama malah menyalahkan jaringan/cache. Bundle aslinya ESM webpack
+   tanpa build UMD/global, tanpa import.meta dan tanpa dynamic import()
+   di dalamnya, dengan satu pernyataan export{...} di akhir file. Jadi
+   jalur cadangannya: fetch teks library dari jsDelivr (CORS *), ubah
+   export{ A as B } terakhir menjadi window.__KL_TRANSFORMERS__={B:A},
+   lalu muat sebagai script KLASIK (blob URL dulu, inline bila ditolak).
+   Urutan loader: (a) global yang sudah termuat, (b) dynamic import()
+   seperti sebelumnya — jalur terbukti di APK WebView, tidak diubah,
+   (c) fetch+transform+script klasik, (d) error terstruktur berkategori
+   space/network/model supaya pesan ke user menyebut sebab sebenarnya. */
+function acLibValid(mod){
+  return !!(mod&&typeof mod.pipeline==="function"&&mod.env&&typeof mod.env==="object");
+}
+function acIsSpaceBlock(e){
+  var m=e&&e.message?e.message:String(e||"");
+  return /__tunnel|not supported in Muse Spaces/i.test(m);
+}
+function acErr(category,detail){
+  var e=new Error(detail||category);
+  e.klCategory=category;e.klDetail=detail||"";
+  return e;
+}
+function acTransformBundle(src){
+  src=String(src||"").replace(/\/\/# sourceMappingURL=[^\n]*\s*$/,"");
+  var m=src.match(/export\{([^}]*)\};?\s*$/);
+  if(!m)throw new Error("pernyataan export tidak ditemukan di akhir bundle transformers.js");
+  var pairs=m[1].split(",").map(function(s){return s.trim()}).filter(Boolean).map(function(p){
+    var mm=p.match(/^([A-Za-z_$][\w$]*)\s+as\s+([A-Za-z_$][\w$]*)$/);
+    if(mm)return mm[2]+":"+mm[1];
+    if(/^[A-Za-z_$][\w$]*$/.test(p))return p+":"+p;
+    throw new Error("pasangan export tidak dikenal: "+p);
+  });
+  var adaPipeline=pairs.some(function(p){return p.indexOf("pipeline:")===0});
+  var adaEnv=pairs.some(function(p){return p.indexOf("env:")===0});
+  if(!adaPipeline||!adaEnv)
+    throw new Error("export pipeline/env tidak ada di bundle transformers.js");
+  return src.slice(0,m.index)+"window.__KL_TRANSFORMERS__={"+pairs.join(",")+"};";
+}
+function acRunClassicScript(code,useBlob){
+  return new Promise(function(resolve,reject){
+    var s=document.createElement("script"),url=null,done=false;
+    function finish(err){
+      if(done)return;done=true;
+      if(url)try{URL.revokeObjectURL(url)}catch(e){}
+      if(s.parentNode)s.parentNode.removeChild(s);
+      if(err)reject(err);else resolve();
+    }
+    s.onload=function(){finish(null)};
+    s.onerror=function(){finish(new Error(useBlob
+      ? "script blob library ditolak lingkungan ini"
+      : "script inline library ditolak lingkungan ini"))};
+    if(useBlob){
+      try{
+        url=URL.createObjectURL(new Blob([code],{type:"text/javascript"}));
+        s.src=url;
+      }catch(e){finish(e);return}
+      document.head.appendChild(s);
+    }else{
+      s.textContent=code;
+      document.head.appendChild(s);
+      /* script inline berjalan sinkron saat ditempel dan error di dalamnya
+         tidak memicu onerror — validasi global sesudahnya yang jadi bukti */
+      finish(null);
+    }
+  });
+}
+async function acLoadClassic(){
+  var r;
+  try{r=await fetch(AC_CDN+"/dist/transformers.min.js")}
+  catch(e){
+    throw acErr("network","fetch library transformers.js gagal: "+
+      (e&&e.message?e.message:String(e)));
+  }
+  if(!r.ok)throw acErr("network",
+    "CDN menjawab "+r.status+" saat library transformers.js diminta");
+  var code;
+  try{code=acTransformBundle(await r.text())}
+  catch(e){throw acErr("model","bundle library tidak bisa diubah jadi script klasik: "+
+    (e&&e.message?e.message:String(e)))}
+  var errs=[];
+  try{await acRunClassicScript(code,true)}
+  catch(e){errs.push(e.message)}
+  if(!acLibValid(window.__KL_TRANSFORMERS__)){
+    try{await acRunClassicScript(code,false)}
+    catch(e){errs.push(e.message)}
+  }
+  if(!acLibValid(window.__KL_TRANSFORMERS__))
+    throw acErr("space","library terunduh tapi script klasiknya tidak menghasilkan pipeline/env"+
+      (errs.length?" ("+errs.join("; ")+")":""));
+  return window.__KL_TRANSFORMERS__;
+}
+async function acLoadTransformers(){
+  if(acLibValid(window.__KL_TRANSFORMERS__))return window.__KL_TRANSFORMERS__;
+  var importErr=null;
+  try{
+    var mod=await import(AC_CDN+"/dist/transformers.min.js");
+    if(acLibValid(mod))return mod;
+    importErr=new Error("modul transformers.js termuat tapi pipeline/env tidak ada");
+  }catch(e){importErr=e}
+  AC.spaceBlocked=acIsSpaceBlock(importErr);
+  if(AC.spaceBlocked)
+    acStage("Muse Space memblokir import() — memuat model suara lewat jalur script klasik…",14);
+  try{
+    return await acLoadClassic();
+  }catch(classicErr){
+    var detail="import(): "+(importErr&&importErr.message?importErr.message:String(importErr))+
+      " | script klasik: "+(classicErr.klDetail||classicErr.message||String(classicErr));
+    if(AC.spaceBlocked)throw acErr("space",detail);
+    if(classicErr.klCategory==="network"||navigator.onLine===false)
+      throw acErr("network",detail);
+    throw acErr(classicErr.klCategory||"model",detail);
+  }
+}
+window.KL_AC_LOADER={load:acLoadTransformers,classic:acLoadClassic,
+  transform:acTransformBundle,valid:acLibValid,isSpaceBlock:acIsSpaceBlock,
+  fail:function(e){acFail(e)}};
+
 /* ---- mesin utama: Whisper di perangkat ---- */
 function acPipeline(){
   if(AC.pipe)return Promise.resolve(AC.pipe);
@@ -7118,7 +7267,7 @@ function acPipeline(){
   var files={},t0=performance.now();
   acStage("Menyiapkan Whisper di perangkat…",12);
   AC.pipePromise=(async function(){
-    var mod=await import(AC_CDN+"/dist/transformers.min.js");
+    var mod=await acLoadTransformers();
     mod.env.allowLocalModels=false;
     mod.env.useBrowserCache=true;
     try{
@@ -7126,7 +7275,9 @@ function acPipeline(){
       mod.env.backends.onnx.wasm.numThreads=1;
       mod.env.backends.onnx.wasm.proxy=false;
     }catch(e){}
-    var pipe=await mod.pipeline("automatic-speech-recognition","Xenova/whisper-base",{
+    var pipe;
+    try{
+    pipe=await mod.pipeline("automatic-speech-recognition","Xenova/whisper-base",{
       quantized:true,
       progress_callback:function(d){
         if(!d||!d.file)return;
@@ -7141,6 +7292,17 @@ function acPipeline(){
           " — sesudah ini tersimpan di cache dan bisa offline",
           12+28*loaded/total);
       }});
+    }catch(e){
+      /* library sudah termuat di titik ini; yang gagal model/wasm-nya.
+         Bila import() tadi diblokir Space dan unduhan model/wasm ikut
+         ditolak lingkungan, sebabnya tetap Space — katakan apa adanya. */
+      var msg=e&&e.message?e.message:String(e);
+      if(AC.spaceBlocked&&/fetch|network|wasm|failed to|blocked|cors/i.test(msg))
+        throw acErr("space","library termuat lewat script klasik, tapi model/wasm gagal dimuat di Muse Space: "+msg);
+      if(navigator.onLine===false||/fetch|network|failed to fetch/i.test(msg))
+        throw acErr("network","model suara gagal diunduh: "+msg);
+      throw acErr("model","model suara gagal dimuat: "+msg);
+    }
     AC.pipe=pipe;AC.modelSeconds=(performance.now()-t0)/1000;
     return pipe;
   })().catch(function(e){AC.pipePromise=null;throw e});
