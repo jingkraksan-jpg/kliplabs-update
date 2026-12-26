@@ -7,17 +7,17 @@
 <meta name="theme-color" content="#edf0f3">
 <link rel="icon" href="data:,">
 <title>KlipLabs — AI Video Clipper Versi Kita</title>
-<meta name="kliplabs-web-version" content="2026.12.25.1354">
+<meta name="kliplabs-web-version" content="2026.12.26.1150">
 <script>
 /* Penanda versi bundle web. APK KlipLabs membaca ini (window.KLIPLABS_WEB_VERSION
    atau meta di atas) untuk membandingkan bundle yang terpasang dengan yang
    terbaru, lalu mengunduh bundle web baru saja — tanpa install ulang APK.
    String versi sengaja bisa diurutkan apa adanya: YYYY.MM.DD.HHMM (WITA). */
-window.KLIPLABS_WEB_VERSION="2026.12.25.1354";
+window.KLIPLABS_WEB_VERSION="2026.12.26.1150";
 window.KLIPLABS_WEB_BUILD={
-  version:"2026.12.25.1354",
-  builtAt:"2026-12-25T13:54:00+08:00",
-  notes:"Perbaikan auto caption di Muse Space (bug screenshot 25 Des 2026 13:52 WITA): loader transformers.js kini berlapis — global yang sudah termuat, lalu dynamic import() seperti sebelumnya (jalur APK WebView tidak berubah), lalu cadangan fetch teks library dari jsDelivr yang diubah dari ESM menjadi script klasik window.__KL_TRANSFORMERS__ (blob URL, inline bila ditolak) karena tunnel Muse Space memblokir dynamic import() URL eksternal. Pesan gagal auto caption kini menyebut sebab sebenarnya per kategori (diblokir Space / jaringan / model / provider), error teknis mentah hanya di detail lipat Detail teknis, dan kategori Space menampilkan panduan bahwa auto caption jalan penuh di aplikasi KlipLabs APK lewat Perbarui Aplikasi plus tombol ke panelnya; caption manual/tempel transkrip tetap jalan di Space. Hook cold-open 3 detik (toggle diingat di perangkat, default menyala: hook tampil besar hanya di 3 detik pertama segmen dengan animasi pop di preview, export tunggal, dan batch lewat drawFrame yang sama, lalu hilang agar caption terbaca; mati berarti hook tampil sepanjang klip seperti hook biasa) + skor momen transparan beralasan di panel hook (0-100 dari caption segmen terpilih dan hook saat ini, breakdown 6 komponen yang jumlahnya sama dengan total, alasan konkret dan saran perbaikan, ter-update otomatis, dilabeli perkiraan lokal dari teks bukan jaminan viral) + generator 5 varian hook cold-open dari kalimat inti caption/hook sumber tanpa mengarang fakta atau angka baru (maks 60 karakter, ketuk untuk memakai) + kartu QA Cek sebelum export di panel export (video, hak, caption bukan demo, hook, skor, durasi, audio/voice-over jujur tidak terverifikasi bila browser tidak bisa memastikan, layout/preset) yang memperingatkan tanpa memblokir export melebihi syarat lama. Preset gaya caption orisinal (11 preset: Klasik Putih, Kuning Sorot, Neon Mint, Kotak Hitam, Outline Tebal, Pastel Lembut, Merah Energi, Minimal Bawah, Biru Tenang, Pink Cerah, Elegan Emas) dengan contoh mini Aa, ketuk untuk pakai, preset aktif ditandai dan diingat di perangkat (localStorage), mengatur warna teks, sorot karaoke per kata, kotak/latar caption, ketebalan/ukuran relatif font, dan outline/shadow/glow — satu jalur render drawFrame yang sama untuk preview, export tunggal, dan batch Quick Process. Brand kit tersimpan per channel: sampai 8 profil bernama (4 contoh awal Review Semua, Sportscenterltd, World of Moslem, Simple Tax Law yang bisa diedit, tidak terhubung ke akun mana pun), tambah/ubah/hapus profil, nama channel/teks watermark, warna aksen swatch + color picker, posisi watermark 4 sudut, ukuran kecil/sedang, toggle tampil di preview+export, profil aktif diingat di perangkat (localStorage, lokal saja), dan opsi sorot karaoke mengikuti warna brand (default mati). Watermark digambar di sudut terpilih tanpa menutupi caption. Library persisten My Videos / All Clips di perangkat (IndexedDB): metadata proyek tersimpan otomatis saat video dimuat dan saat export/batch selesai — nama file, durasi, ukuran, tanggal, thumbnail kecil, hook/caption, status, dan riwayat export per klip; hitungan nyata dari IndexedDB, meter penyimpanan dari navigator.storage.estimate, maks 100 entri (tertua dibuang), aksi muat ulang caption/hook ke editor, salin caption, hapus per item dan hapus semua dengan konfirmasi dua ketuk. File video TIDAK disimpan di Library (hanya metadata + thumbnail) supaya kuota HP aman — untuk render lagi, pilih file-nya lagi dari galeri. Karaoke highlight per kata di preview DAN export: kata yang sedang diucapkan menyala warna aksen gaya caption + skala halus, memakai timestamp kata Whisper bila transkripsi menyediakannya (Whisper di perangkat kini meminta timestamp per kata, ElevenLabs/OpenAI API juga), selain itu perkiraan proporsional dari timing baris — sumbernya dilabeli jujur di panel Caption, toggle sorot kata default menyala dan pilihannya diingat di perangkat. Auto caption Whisper otomatis + perapi cue, batch multi-klip, potong hening + loudness, panel konektor incl. Repliz, paste link rights-only, Auto Upload, proxy sesi, API key sesi saja, voice-over Melayu/Indonesia/Inggris, dan Perbarui Aplikasi tetap."
+  version:"2026.12.26.1150",
+  builtAt:"2026-12-26T11:50:00+08:00",
+  notes:"Panel baru Cover & Judul (26 Des 2026): cover/thumbnail A/B 3 varian orisinal 1080×1920 (A hook besar bawah + kotak sorot brand, B hook tengah outline tebal, C hook atas + strip bawah) dari frame saat ini/awal/tengah/akhir segmen, teks cover terpisah dari hook video (maks 60 karakter), watermark brand kit mengikuti toggle-nya, latar gradien brand berlabel jujur bila belum ada frame video, unduh terpilih atau semua sebagai JPG/PNG tanpa mengubah export video; plus Title Optimizer lokal: 5 judul siap posting maks 100 karakter dari hook + caption/transkrip segmen (Pertanyaan, Angka/Fakta hanya bila angka asli ada di sumber, Kontras, Peringatan, Janji hasil), hitungan karakter, skor transparan beralasan, label sumber, tombol Salin dan Pakai sebagai caption posting yang mengisi judul paket posting + caption Shorts Auto Upload yang sudah ada — perkiraan lokal dari teks, bukan jaminan viral, tanpa fakta/angka karangan. Perbaikan auto caption di Muse Space (bug screenshot 25 Des 2026 13:52 WITA): loader transformers.js kini berlapis — global yang sudah termuat, lalu dynamic import() seperti sebelumnya (jalur APK WebView tidak berubah), lalu cadangan fetch teks library dari jsDelivr yang diubah dari ESM menjadi script klasik window.__KL_TRANSFORMERS__ (blob URL, inline bila ditolak) karena tunnel Muse Space memblokir dynamic import() URL eksternal. Pesan gagal auto caption kini menyebut sebab sebenarnya per kategori (diblokir Space / jaringan / model / provider), error teknis mentah hanya di detail lipat Detail teknis, dan kategori Space menampilkan panduan bahwa auto caption jalan penuh di aplikasi KlipLabs APK lewat Perbarui Aplikasi plus tombol ke panelnya; caption manual/tempel transkrip tetap jalan di Space. Hook cold-open 3 detik (toggle diingat di perangkat, default menyala: hook tampil besar hanya di 3 detik pertama segmen dengan animasi pop di preview, export tunggal, dan batch lewat drawFrame yang sama, lalu hilang agar caption terbaca; mati berarti hook tampil sepanjang klip seperti hook biasa) + skor momen transparan beralasan di panel hook (0-100 dari caption segmen terpilih dan hook saat ini, breakdown 6 komponen yang jumlahnya sama dengan total, alasan konkret dan saran perbaikan, ter-update otomatis, dilabeli perkiraan lokal dari teks bukan jaminan viral) + generator 5 varian hook cold-open dari kalimat inti caption/hook sumber tanpa mengarang fakta atau angka baru (maks 60 karakter, ketuk untuk memakai) + kartu QA Cek sebelum export di panel export (video, hak, caption bukan demo, hook, skor, durasi, audio/voice-over jujur tidak terverifikasi bila browser tidak bisa memastikan, layout/preset) yang memperingatkan tanpa memblokir export melebihi syarat lama. Preset gaya caption orisinal (11 preset: Klasik Putih, Kuning Sorot, Neon Mint, Kotak Hitam, Outline Tebal, Pastel Lembut, Merah Energi, Minimal Bawah, Biru Tenang, Pink Cerah, Elegan Emas) dengan contoh mini Aa, ketuk untuk pakai, preset aktif ditandai dan diingat di perangkat (localStorage), mengatur warna teks, sorot karaoke per kata, kotak/latar caption, ketebalan/ukuran relatif font, dan outline/shadow/glow — satu jalur render drawFrame yang sama untuk preview, export tunggal, dan batch Quick Process. Brand kit tersimpan per channel: sampai 8 profil bernama (4 contoh awal Review Semua, Sportscenterltd, World of Moslem, Simple Tax Law yang bisa diedit, tidak terhubung ke akun mana pun), tambah/ubah/hapus profil, nama channel/teks watermark, warna aksen swatch + color picker, posisi watermark 4 sudut, ukuran kecil/sedang, toggle tampil di preview+export, profil aktif diingat di perangkat (localStorage, lokal saja), dan opsi sorot karaoke mengikuti warna brand (default mati). Watermark digambar di sudut terpilih tanpa menutupi caption. Library persisten My Videos / All Clips di perangkat (IndexedDB): metadata proyek tersimpan otomatis saat video dimuat dan saat export/batch selesai — nama file, durasi, ukuran, tanggal, thumbnail kecil, hook/caption, status, dan riwayat export per klip; hitungan nyata dari IndexedDB, meter penyimpanan dari navigator.storage.estimate, maks 100 entri (tertua dibuang), aksi muat ulang caption/hook ke editor, salin caption, hapus per item dan hapus semua dengan konfirmasi dua ketuk. File video TIDAK disimpan di Library (hanya metadata + thumbnail) supaya kuota HP aman — untuk render lagi, pilih file-nya lagi dari galeri. Karaoke highlight per kata di preview DAN export: kata yang sedang diucapkan menyala warna aksen gaya caption + skala halus, memakai timestamp kata Whisper bila transkripsi menyediakannya (Whisper di perangkat kini meminta timestamp per kata, ElevenLabs/OpenAI API juga), selain itu perkiraan proporsional dari timing baris — sumbernya dilabeli jujur di panel Caption, toggle sorot kata default menyala dan pilihannya diingat di perangkat. Auto caption Whisper otomatis + perapi cue, batch multi-klip, potong hening + loudness, panel konektor incl. Repliz, paste link rights-only, Auto Upload, proxy sesi, API key sesi saja, voice-over Melayu/Indonesia/Inggris, dan Perbarui Aplikasi tetap."
 };
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -639,6 +639,26 @@ nav.bottom button.on .nl{display:inline}
 .kl-qa-item.bad .ic{background:#ffe1e1;color:#8a1f1f}
 .kl-qa-item .tx{flex:1;min-width:0;overflow-wrap:anywhere}
 .kl-qa-item .tx span{color:var(--mut)}
+
+/* cover A/B + title optimizer (26 Des 2026) */
+.kl-covers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.kl-cover{border:2px solid var(--line);background:#fff;border-radius:18px;padding:7px;text-align:center;min-width:0}
+.kl-cover canvas{width:100%;height:auto;aspect-ratio:9/16;display:block;border-radius:12px;background:#141419}
+.kl-cover .nm{display:block;font-weight:900;font-size:12.5px;margin-top:7px;line-height:1.3;overflow-wrap:anywhere}
+.kl-cover .st{display:block;font-size:11px;font-weight:800;color:var(--dim);margin-top:1px}
+.kl-cover.on{border-color:var(--y2);background:#fff8db;box-shadow:inset 0 0 0 1px var(--y2)}
+.kl-cover.on .st{color:#8a6d00}
+.kl-titles{display:grid;gap:9px;margin-top:12px}
+.kl-title{border:1px solid var(--line);background:#fbfcfd;border-radius:16px;padding:12px 13px;min-width:0}
+.kl-title .top{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.kl-title .pat{font-size:11px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:var(--dim)}
+.kl-title .cc{font-family:var(--mono);font-size:11.5px;color:var(--dim);margin-left:auto;white-space:nowrap}
+.kl-title .tt{font-size:15.5px;font-weight:800;line-height:1.4;margin:4px 0 6px;overflow-wrap:anywhere}
+.kl-title .sc{font-size:12.5px;color:var(--mut);line-height:1.5;overflow-wrap:anywhere}
+.kl-title .sc b{color:var(--ink)}
+#cover-frame-seg button{padding:8px 4px;font-size:12px;min-width:0}
+#btn-cover-download{flex:1.15 1 158px;font-size:13.5px;padding-left:8px;padding-right:8px}
+#btn-cover-download-all{flex:1 1 148px;font-size:13.5px;padding-left:8px;padding-right:8px}
 </style>
 </head>
 <body>
@@ -1408,6 +1428,58 @@ nav.bottom button.on .nl{display:inline}
           <button class="btn danger" id="btn-batch-cancel" style="min-height:54px;display:none">Berhenti</button>
         </div>
         <p class="tiny dim" style="margin-top:9px">Pernyataan hak di panel 05 tetap wajib sebelum batch export, sama seperti export tunggal. Klip yang selesai dan audionya terbukti tidak sunyi otomatis masuk antrian posting dengan caption klipnya sendiri; satu klip gagal tidak menghentikan sisanya, dan Berhenti membatalkan klip yang sedang dirender tanpa merusak yang sudah jadi.</p>
+      </div>
+
+      <div class="panel" id="cover-title-panel">
+        <div class="panel-head"><span class="no">CT</span><h2>Cover &amp; Judul</h2><span class="sub">thumbnail A/B + judul siap posting</span></div>
+        <p class="small mut" style="margin-top:0">Tiga varian cover 9:16 dibuat dari frame videomu sendiri, dan lima judul disusun dari hook + caption/transkrip segmen yang sedang terpilih. Semuanya lokal di perangkat ini — cover tidak mengubah export video, dan judulnya <b>perkiraan lokal dari teks, bukan jaminan viral</b>.</p>
+
+        <h3 style="margin:16px 0 4px">Cover / thumbnail A/B · 1080×1920</h3>
+        <div class="mt"><label class="f" for="cover-text">Teks cover <span class="dim">(maks 60 karakter · khusus cover, tidak mengubah hook video)</span></label>
+        <input type="text" id="cover-text" maxlength="60" placeholder="Mengikuti hook saat ini — edit di sini hanya untuk cover"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="btn sm ghost" id="btn-cover-from-hook" style="min-height:44px">Ambil lagi dari hook</button>
+          <span class="tiny dim" id="cover-text-count" style="align-self:center"></span>
+        </div>
+        <label class="f mt">Frame untuk cover</label>
+        <div class="seg" id="cover-frame-seg" role="group" aria-label="Pilihan frame cover">
+          <button type="button" data-coverframe="current" class="on">Ambil frame saat ini</button>
+          <button type="button" data-coverframe="start">Awal segmen</button>
+          <button type="button" data-coverframe="mid">Tengah segmen</button>
+          <button type="button" data-coverframe="end">Akhir segmen</button>
+        </div>
+        <p class="tiny dim" id="cover-frame-status" role="status" aria-live="polite" style="margin-top:8px">Menyiapkan frame cover…</p>
+        <div class="kl-covers" id="cover-variants" role="group" aria-label="Tiga varian cover, ketuk untuk memilih">
+          <button type="button" class="kl-cover on" data-cover="A" aria-pressed="true">
+            <canvas id="cover-canvas-A" width="1080" height="1920" aria-label="Preview cover varian A"></canvas>
+            <span class="nm">A · Hook bawah</span><span class="st" data-cover-st="A">Aktif</span></button>
+          <button type="button" class="kl-cover" data-cover="B" aria-pressed="false">
+            <canvas id="cover-canvas-B" width="1080" height="1920" aria-label="Preview cover varian B"></canvas>
+            <span class="nm">B · Hook tengah</span><span class="st" data-cover-st="B">Ketuk untuk memilih</span></button>
+          <button type="button" class="kl-cover" data-cover="C" aria-pressed="false">
+            <canvas id="cover-canvas-C" width="1080" height="1920" aria-label="Preview cover varian C"></canvas>
+            <span class="nm">C · Hook atas</span><span class="st" data-cover-st="C">Ketuk untuk memilih</span></button>
+        </div>
+        <div class="grid2 mt">
+          <div><label class="f" for="cover-format">Format unduhan cover</label>
+            <select id="cover-format"><option value="jpg">JPG — lebih kecil</option><option value="png">PNG — paling tajam</option></select></div>
+          <div><label class="f">Watermark cover</label>
+            <p class="small mut" id="cover-wm-note" style="margin:9px 0 0">Mengikuti toggle watermark brand kit aktif.</p></div>
+        </div>
+        <div class="row mt">
+          <button class="btn primary" id="btn-cover-download" style="flex:1;min-height:52px">Unduh Cover terpilih</button>
+          <button class="btn" id="btn-cover-download-all" style="min-height:52px">Unduh Semua (3 file)</button>
+        </div>
+        <p class="tiny dim" id="cover-download-status" role="status" aria-live="polite" style="margin-top:8px"></p>
+
+        <h3 style="margin:22px 0 4px">Title Optimizer</h3>
+        <p class="small mut" style="margin:0">Lima pola judul — Pertanyaan, Angka/Fakta, Kontras, Peringatan, Janji hasil — masing-masing maksimal 100 karakter supaya aman untuk Shorts. Angka hanya muncul bila memang ada di sumbernya; tidak ada fakta yang dikarang.</p>
+        <p class="tiny dim" id="title-source" role="status" aria-live="polite" style="margin-top:8px"></p>
+        <div class="row" style="margin-top:9px">
+          <button class="btn sm" id="btn-titles-regen" style="min-height:46px">Buat Ulang Judul</button>
+          <span class="tiny dim" style="align-self:center">Judul juga ter-update sendiri saat hook/caption berubah.</span>
+        </div>
+        <div class="kl-titles" id="title-list" aria-live="polite"></div>
       </div>
 
       <div class="panel">
@@ -5616,7 +5688,7 @@ var TOOLS=[
  ["Video Editor","Cut & Edit Clips","BARU","Jalan di HP","studio","","Studio lengkap: layout 9:16, potong, caption, voice over, export."],
  ["Merge Video","Cut & Edit Clips","BARU","Butuh server/AI","","","Menggabungkan beberapa file dengan rapi butuh FFmpeg di server atau tahap APK. Hari ini antrian bisa menampung urutan klipnya, lalu Muse menggabungkannya."],
  ["Loop Video","Cut & Edit Clips","","Jalan di HP","studio","","Helper kalimat penutup loop supaya rewatch terasa alami."],
- ["Thumbnail","Cut & Edit Clips","","Jalan di HP","studio","","Cover PNG 1080×1920 dari frame yang sedang tampil."],
+ ["Thumbnail / Cover A/B","Cut & Edit Clips","BARU","Jalan di HP","studio","cover-title-panel","3 varian cover 1080×1920 dari frame saat ini/awal/tengah/akhir segmen, teks cover terpisah dari hook, unduh JPG/PNG terpilih atau semua."],
  ["Download Video","Cut & Edit Clips","","Server sendiri","studio","link-panel","Rights-only lewat Luna/proxy kamu atau Muse. Tanpa downloader pihak ketiga, tanpa bypass login/DRM."],
  ["Subtitle Presets","Cut & Edit Clips","","Jalan di HP","studio","caption-panel","11 preset gaya caption orisinal (Klasik Putih sampai Elegan Emas), ketuk untuk pakai, tersimpan di perangkat, sama di preview/export/batch."],
  ["Brand Kit","Cut & Edit Clips","BARU","Jalan di HP","studio","brandkit-panel","Profil brand kit tersimpan per channel (maks 8): watermark, warna aksen, posisi 4 sudut, ukuran, toggle tampil — lokal di perangkat."],
@@ -5637,7 +5709,7 @@ var TOOLS=[
  ["AI Gallery","KlipLabs AI","","Sesi ini","antrian","","Hasil export dan antrian sesi ini; permanennya lewat unduhan atau JSON."],
  ["Viral Analytics","Research, Distribution & Library","","Jalan di HP","tren","","Struktur retensi 2026 dan sinyal tiap platform. Angka akun asli datang dari riset Muse, tidak dikarang di sini."],
  ["Viral AI Suggestion","Research, Distribution & Library","","Jalan di HP","momen","","Momen terkuat plus hook, dengan skor yang terbuka alasannya."],
- ["Title Optimizer","Research, Distribution & Library","","Jalan di HP","studio","upload-panel","Judul Shorts dan caption per platform disesuaikan batas karakternya."],
+ ["Title Optimizer","Research, Distribution & Library","BARU","Jalan di HP","studio","cover-title-panel","5 judul siap posting maks 100 karakter dari hook + caption/transkrip segmen, skor transparan beralasan, angka hanya dari sumber, salin atau pakai sebagai caption posting."],
  ["Transcript AI","Research, Distribution & Library","","Butuh server/AI","momen","","Transkrip otomatis per kata butuh faster-whisper/WhisperX di server. Tempel transkrip yang ada, analisisnya jalan sekarang."],
  ["WA Story HD","Research, Distribution & Library","BARU","Jalan di HP","studio","","Export 9:16 1080×1920 siap status, lalu Bagikan ke Aplikasi."],
  ["Auto Upload","Research, Distribution & Library","VIRAL","Jalan di HP","studio","upload-panel","Threads, X, TikTok, Shorts dengan satu konfirmasi sebelum kirim."],
@@ -9512,6 +9584,496 @@ if(vb)vb.onclick=function(){
 });
 setInterval(function(){klHookQaRefresh(false)},750);
 klHookQaRefresh(true);
+})();
+</script>
+<script>
+/* ================= cover A/B + title optimizer (26 Des 2026) =================
+   Cover: 3 varian orisinal 1080x1920 dari frame video saat ini / awal /
+   tengah / akhir segmen. Teks cover terpisah dari hook video. Bila belum
+   ada frame video, latarnya gradien brand kit dan dilabeli jujur di
+   cover-nya sendiri. Cover tidak menyentuh jalur export video.
+   Judul: 5 pola dari hook + caption/transkrip segmen terpilih, maks 100
+   karakter, angka hanya bila ada di sumber, skor transparan beralasan.
+   Perkiraan lokal dari teks, bukan jaminan viral. */
+(function(){
+var W=1080,H=1920;
+var st={variant:"A",frameMode:"current",base:null,baseLabel:"",baseKey:"",
+  coverEdited:false,titles:[],titleSig:"",renderSig:"",sourceKey:"",
+  capturing:false,lastDownloads:[]};
+var CURIOS=["rahasia","ternyata","sebenarnya","padahal","justru","kenapa","mengapa","gimana","bagaimana","cara","trik","bocoran","kuncinya","intinya","stop","jangan","hindari","kesalahan","wajib","bukti","hasilnya","why","how","secret","never","mistake","actually","nobody"];
+var QW=["kenapa","mengapa","gimana","bagaimana","apa","apakah","siapa","kapan","berapa","why","how","what","when"];
+var STOP={yang:1,dan:1,di:1,ke:1,dari:1,ini:1,itu:1,untuk:1,dengan:1,ada:1,tidak:1,nggak:1,juga:1,akan:1,sudah:1,bisa:1,lebih:1,karena:1,saat:1,pada:1,atau:1,tapi:1,the:1,and:1,for:1,you:1,your:1,this:1,that:1,with:1,are:1,have:1,will:1,from:1};
+function low(s){return " "+String(s||"").toLowerCase()+" "}
+function hits(text,list){var l=low(text);return list.filter(function(w){return l.indexOf(w)>=0})}
+function sentences(text){
+  return String(text||"").replace(/\s+/g," ").trim()
+    .split(/(?<=[.!?])\s+/).map(function(s){return s.trim()}).filter(Boolean);
+}
+function cleanCore(s){
+  return String(s||"").replace(/\s+/g," ").trim()
+    .replace(/^(halo|hai|oke|jadi|nah|well|so|okay)[ ,]+/i,"")
+    .replace(/[.!?]+$/,"").trim();
+}
+function lowerFirst(s){return s?s.charAt(0).toLowerCase()+s.slice(1):s}
+function capFirst(s){return s?s.charAt(0).toUpperCase()+s.slice(1):s}
+function segText(){
+  if(S.captionMode==="transcript"&&S.cues&&S.cues.length){
+    var inClip=(typeof klClipCues==="function")?klClipCues():[];
+    return {text:inClip.map(function(c){return c.text}).join(" ").trim(),
+      src:inClip.length?"transcript":"none",cues:inClip.length};
+  }
+  var cap=$("caption")?$("caption").value.trim():"";
+  if(cap&&S.manualFields&&S.manualFields.caption)return {text:cap,src:"manual",cues:0};
+  if(S.source==="demo"&&cap)return {text:cap,src:"demo",cues:0};
+  if(cap&&S.captionMode!=="none")return {text:cap,src:"manual",cues:0};
+  return {text:"",src:"none",cues:0};
+}
+
+/* ---------- cover: teks ---------- */
+function coverText(){var el=$("cover-text");return el?el.value.trim():""}
+function syncCoverFromHook(force){
+  var el=$("cover-text");if(!el)return;
+  if(st.coverEdited&&!force)return;
+  var src=($("hook").value.trim()||$("cover-title").value.trim()).slice(0,60);
+  if(el.value!==src)el.value=src;
+  var cc=$("cover-text-count");
+  if(cc)cc.textContent=src.length+"/60 karakter teks cover"+(st.coverEdited?" · diedit khusus cover, hook video tidak berubah":" · mengikuti hook");
+}
+
+/* ---------- cover: ambil frame ---------- */
+function gradientBase(){
+  var bk=(typeof klBrandActive==="function")?klBrandActive():null;
+  var col=(bk&&/^#[0-9a-f]{6}$/i.test(bk.color||""))?bk.color:"#ffd21f";
+  var cv=document.createElement("canvas");cv.width=W;cv.height=H;
+  var c=cv.getContext("2d");
+  var g=c.createLinearGradient(0,0,W,H);
+  g.addColorStop(0,col);g.addColorStop(.55,"#23232b");g.addColorStop(1,"#101014");
+  c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.fillStyle="rgba(255,255,255,.92)";c.textAlign="center";c.textBaseline="middle";
+  c.font="900 64px 'Plus Jakarta Sans',sans-serif";
+  wrap(c,"Belum ada frame video",W*.8).forEach(function(L,i){
+    c.fillText(L,W/2,H*.40+i*76)});
+  c.font="600 38px 'Plus Jakarta Sans',sans-serif";c.fillStyle="rgba(255,255,255,.78)";
+  wrap(c,"Pilih video milikmu dari galeri atau link berizin, lalu ambil frame-nya di panel ini.",W*.78)
+    .forEach(function(L,i){c.fillText(L,W/2,H*.40+170+i*50)});
+  return cv;
+}
+function frameBase(t){
+  var cv=document.createElement("canvas");cv.width=W;cv.height=H;
+  if(S.source==="demo")drawDemo(t);
+  drawLayout(cv.getContext("2d"),W,H);
+  return cv;
+}
+function seekVideo(t){
+  return new Promise(function(res){
+    var done=false,t0=Date.now();
+    function fin(){if(done)return;done=true;video.removeEventListener("seeked",fin);res()}
+    video.addEventListener("seeked",fin);
+    try{video.currentTime=t}catch(e){fin();return}
+    (function check(){
+      if(done)return;
+      if(video.readyState>=2&&Math.abs((video.currentTime||0)-t)<0.08){fin();return}
+      if(Date.now()-t0>2500){fin();return}
+      setTimeout(check,60);
+    })();
+  });
+}
+function modeTime(mode){
+  var a=clipStart(),b=clipEnd(),d=Math.max(.1,b-a);
+  if(mode==="start")return a+Math.min(.1,d/10);
+  if(mode==="mid")return a+d/2;
+  if(mode==="end")return Math.max(a,b-Math.min(.1,d/10));
+  return curTime();
+}
+function modeLabel(mode){
+  return mode==="start"?"awal segmen":mode==="mid"?"tengah segmen":
+    mode==="end"?"akhir segmen":"frame saat ini";
+}
+function capture(mode){
+  if(st.capturing)return Promise.resolve(false);
+  st.frameMode=mode||st.frameMode;
+  var status=$("cover-frame-status");
+  st.capturing=true;
+  if(status)status.textContent="Mengambil "+modeLabel(st.frameMode)+" untuk cover…";
+  var t=modeTime(st.frameMode);
+  function finish(base,label){
+    st.base=base;st.baseLabel=label;
+    st.baseKey=[S.source,S.fileName,st.frameMode,t.toFixed(2)].join("|");
+    st.capturing=false;st.renderSig="";
+    renderCovers();
+    if(status)status.textContent=label+" · 3 varian 1080×1920 siap — ketuk satu untuk memilih, lalu unduh.";
+    return true;
+  }
+  if(S.source==="demo"){
+    return Promise.resolve(finish(frameBase(t),
+      "Frame demo pada "+fmt(t)+" ("+modeLabel(st.frameMode)+") — teks contoh demo"));
+  }
+  if(S.source==="file"&&srcReady()){
+    var wasPlaying=!!S.playing,prev=video.currentTime||0;
+    if(wasPlaying&&typeof pause==="function")pause();
+    return seekVideo(t).then(function(){
+      var base=frameBase(t);
+      var label="Frame video pada "+fmt(t)+" ("+modeLabel(st.frameMode)+")";
+      var restore=(st.frameMode==="current"||Math.abs(prev-t)<0.08)
+        ?Promise.resolve():seekVideo(prev);
+      return restore.then(function(){
+        if(wasPlaying&&typeof play==="function")play();
+        return finish(base,label);
+      });
+    });
+  }
+  return Promise.resolve(finish(gradientBase(),
+    "Belum ada frame video — latar gradien brand kit dipakai, dilabeli apa adanya di cover"));
+}
+
+/* ---------- cover: gambar 3 varian ---------- */
+function fitLines(c,text,maxW,startSize,maxLines){
+  var size=startSize;
+  c.font="900 "+size+"px 'Plus Jakarta Sans',sans-serif";
+  while(wrap(c,text,maxW).length>maxLines&&size>54){
+    size-=6;c.font="900 "+size+"px 'Plus Jakarta Sans',sans-serif";
+  }
+  return {size:size,lines:wrap(c,text,maxW).slice(0,maxLines)};
+}
+function drawVariant(letter){
+  var cv=$("cover-canvas-"+letter);if(!cv)return;
+  var c=cv.getContext("2d");
+  c.drawImage(st.base||gradientBase(),0,0,W,H);
+  var bk=(typeof klBrandActive==="function")?klBrandActive():null;
+  var color=(bk&&/^#[0-9a-f]{6}$/i.test(bk.color||""))?bk.color:"#ffd21f";
+  var ink=klInkOn(color);
+  var raw=coverText();
+  var text=(raw||"Isi hook / teks cover dulu").toUpperCase();
+  c.save();
+  if(!raw)c.globalAlpha=.88;
+  c.lineJoin="round";c.textBaseline="top";
+  if(letter==="A"){
+    var g=c.createLinearGradient(0,H*.44,0,H);
+    g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(.55,"rgba(0,0,0,.78)");g.addColorStop(1,"rgba(0,0,0,.95)");
+    c.fillStyle=g;c.fillRect(0,H*.42,W,H*.58);
+    var fa=fitLines(c,text,W*.86,112,4),lhA=fa.size*1.1;
+    var yA=H*.925-fa.lines.length*lhA;
+    c.fillStyle=color;c.fillRect(W*.07,yA-fa.size*.42,W*.14,12);
+    c.textAlign="left";
+    fa.lines.forEach(function(L,i){
+      var y=yA+i*lhA;
+      if(i===fa.lines.length-1&&raw){
+        var w=c.measureText(L).width;
+        c.fillStyle=color;rr(c,W*.07-fa.size*.16,y-fa.size*.08,w+fa.size*.32,lhA,fa.size*.18);c.fill();
+        c.fillStyle=ink;c.fillText(L,W*.07,y+fa.size*.02);
+      }else{
+        c.strokeStyle="rgba(0,0,0,.85)";c.lineWidth=fa.size*.13;c.strokeText(L,W*.07,y);
+        c.fillStyle="#ffffff";c.fillText(L,W*.07,y);
+      }
+    });
+  }else if(letter==="B"){
+    var fb=fitLines(c,text,W*.82,118,4),lhB=fb.size*1.12;
+    var blockH=fb.lines.length*lhB,padB=fb.size*.55;
+    var yB=(H-blockH)/2;
+    c.fillStyle="rgba(10,10,14,.55)";
+    rr(c,W*.05,yB-padB,W*.9,blockH+padB*2,36);c.fill();
+    c.textAlign="center";
+    fb.lines.forEach(function(L,i){
+      var y=yB+i*lhB;
+      c.strokeStyle="#000000";c.lineWidth=fb.size*.2;c.strokeText(L,W/2,y);
+      c.fillStyle="#ffffff";c.fillText(L,W/2,y);
+    });
+    c.fillStyle=color;c.fillRect(W/2-W*.11,yB+blockH+padB*.45,W*.22,12);
+  }else{
+    var g2=c.createLinearGradient(0,0,0,H*.46);
+    g2.addColorStop(0,"rgba(0,0,0,.88)");g2.addColorStop(1,"rgba(0,0,0,0)");
+    c.fillStyle=g2;c.fillRect(0,0,W,H*.46);
+    var fc=fitLines(c,text,W*.86,104,4),lhC=fc.size*1.1;
+    c.textAlign="left";
+    fc.lines.forEach(function(L,i){
+      var y=H*.065+i*lhC;
+      c.strokeStyle="rgba(0,0,0,.85)";c.lineWidth=fc.size*.13;c.strokeText(L,W*.07,y);
+      c.fillStyle=i===0?color:"#ffffff";c.fillText(L,W*.07,y);
+    });
+    c.fillStyle=color;c.fillRect(0,H*.915,W,H*.085);
+    if(bk&&bk.show&&(bk.wm||bk.name)){
+      c.fillStyle=ink;c.font="800 46px 'Plus Jakarta Sans',sans-serif";
+      c.textBaseline="middle";
+      c.fillText(String(bk.wm||bk.name).slice(0,34),W*.07,H*.915+H*.0425);
+    }
+  }
+  c.restore();
+  drawBrand(c,W,H);
+}
+function renderCovers(){
+  ["A","B","C"].forEach(drawVariant);
+  document.querySelectorAll("[data-cover]").forEach(function(b){
+    var on=b.dataset.cover===st.variant;
+    b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");
+    var s=b.querySelector("[data-cover-st]");
+    if(s)s.textContent=on?"Aktif":"Ketuk untuk memilih";
+  });
+  var bk=(typeof klBrandActive==="function")?klBrandActive():null;
+  var note=$("cover-wm-note");
+  if(note)note.textContent=(bk&&bk.show&&bk.wm)
+    ?"Watermark "+bk.wm+" tampil di cover (toggle brand kit menyala)."
+    :"Watermark mati di brand kit — cover tampil tanpa watermark.";
+}
+function selectVariant(letter){
+  if(["A","B","C"].indexOf(letter)<0)return;
+  st.variant=letter;renderCovers();
+}
+function downloadCover(letter){
+  letter=letter||st.variant;
+  if(!coverText()){
+    toast("Isi teks cover atau hook video ini dulu — cover tidak saya beri teks karangan");
+    var el=$("cover-text");if(el)el.focus();
+    return Promise.resolve(null);
+  }
+  renderCovers();
+  var cv=$("cover-canvas-"+letter);
+  var fmtSel=$("cover-format")?$("cover-format").value:"jpg";
+  var type=fmtSel==="png"?"image/png":"image/jpeg";
+  var ext=fmtSel==="png"?"png":"jpg";
+  return new Promise(function(res){
+    cv.toBlob(function(blob){
+      if(!blob){toast("Cover gagal dibuat di browser ini — coba format PNG");res(null);return}
+      var name="kliplabs-cover-"+letter+"-1080x1920."+ext;
+      download(blob,name);
+      var info={variant:letter,name:name,size:blob.size,width:cv.width,
+        height:cv.height,type:type};
+      st.lastDownloads.push(info);
+      var ds=$("cover-download-status");
+      if(ds)ds.textContent="Cover "+letter+" terunduh: "+name+" · "+cv.width+"×"+cv.height+
+        " · "+Math.max(1,Math.round(blob.size/1024))+" KB ("+ext.toUpperCase()+
+        "). Export video tidak berubah.";
+      res(info);
+    },type,.92);
+  });
+}
+
+/* ---------- title optimizer ---------- */
+function fitTitle(prefix,core,suffix){
+  suffix=suffix||"";
+  var room=100-prefix.length-suffix.length;
+  var c=String(core||"").trim();
+  if(c.length>room){
+    /* berhenti di batas klausa utuh dulu — judul siap posting tidak boleh
+       terpotong di tengah frasa ("...di bawah dua") */
+    var clauses=c.split(/,\s+|;\s+|\s+—\s+/),acc="";
+    for(var i=0;i<clauses.length;i++){
+      var cand=acc?acc+", "+clauses[i]:clauses[i];
+      if(cand.length<=room)acc=cand;else break;
+    }
+    if(acc&&acc.length>=20)c=acc;
+    else{
+      c=c.slice(0,Math.max(0,room));
+      var sp=c.lastIndexOf(" ");
+      if(sp>20)c=c.slice(0,sp);
+    }
+    var trail=/\s+(dan|yang|di|ke|dari|untuk|dengan|ada|adalah|pada|atau|tapi|tetapi|namun|karena|supaya|agar|bawah|atas|ini|itu)$/i;
+    while(trail.test(c))c=c.replace(trail,"");
+    c=c.replace(/[,;:]+$/,"").trim();
+  }
+  return capFirst((prefix+c+suffix).slice(0,100).trim());
+}
+function scoreTitle(title,hook){
+  var reasons=[],pts=0,len=title.length;
+  var lenPts=(len>=35&&len<=70)?30:(len>=25&&len<35)||(len>70&&len<=85)?22:
+    (len>=15&&len<25)||(len>85&&len<=100)?14:6;
+  pts+=lenPts;
+  reasons.push("panjang "+len+" karakter ("+(lenPts===30?"ideal 35–70":lenPts>=22?"cukup":"kurang ideal")+", +"+lenPts+")");
+  var titleWords=title.toLowerCase().replace(/[^a-z0-9à-ÿ\s]/gi," ").split(/\s+/).filter(Boolean);
+  var hookWords=String(hook||"").toLowerCase().replace(/[^a-z0-9à-ÿ\s]/gi," ")
+    .split(/\s+/).filter(function(w){return w.length>3&&!STOP[w]});
+  var kw=[];
+  hookWords.forEach(function(w){
+    if(titleWords.indexOf(w)>=0&&kw.indexOf(w)<0)kw.push(w)});
+  hits(title,CURIOS).forEach(function(w){
+    if(kw.indexOf(w)<0)kw.push(w)});
+  var kwPts=Math.min(30,kw.length*10);pts+=kwPts;
+  reasons.push(kw.length?("kata kunci hook/pemicu: "+kw.slice(0,3).join(", ")+" (+"+kwPts+")")
+    :"belum ada kata kunci hook/pemicu (+0)");
+  var hasQ=/\?/.test(title),hasNum=/\d/.test(title);
+  var qPts=hasQ&&hasNum?25:(hasQ||hasNum)?18:0;pts+=qPts;
+  reasons.push(hasQ&&hasNum?"ada pertanyaan + angka asli dari sumber (+"+qPts+")"
+    :hasQ?"ada pertanyaan (+"+qPts+")":hasNum?"ada angka asli dari sumber (+"+qPts+")"
+    :"tanpa pertanyaan/angka (+0)");
+  var words=title.split(/\s+/).filter(Boolean);
+  var avg=words.length?words.join("").length/words.length:0;
+  var allCaps=title===title.toUpperCase()&&/[A-Z]/.test(title);
+  var readPts=(!allCaps&&words.length>=5&&words.length<=14&&avg<=7.5)?15:
+    (!allCaps&&words.length>=4&&words.length<=16)?9:4;
+  pts+=readPts;
+  reasons.push("keterbacaan "+words.length+" kata"+(allCaps?", huruf kapital semua":"")+" (+"+readPts+")");
+  return {score:clamp(Math.round(pts),0,100),reasons:reasons};
+}
+function makeTitles(){
+  var hook=$("hook")?$("hook").value.trim():"";
+  var seg=segText();
+  var srcLabel=seg.src==="transcript"
+    ?"Sumber: caption transkrip segmen terpilih ("+seg.cues+" baris) + hook."
+    :seg.src==="manual"?"Sumber: caption manual segmen ini + hook."
+    :seg.src==="demo"?"Sumber: caption contoh demo + hook contoh."
+    :hook?"Sumber: hook saja — caption segmen belum ada."
+    :"Belum ada hook/caption sumber.";
+  if(!hook&&!seg.text)return {titles:[],srcLabel:srcLabel,src:seg.src};
+  var sents=sentences(seg.text);
+  var core=cleanCore(sents[0]||hook);
+  if(!core)return {titles:[],srcLabel:srcLabel,src:seg.src};
+  var source=seg.text+" "+hook;
+  var numSent=sentences(source).filter(function(x){return /\d/.test(x)})[0]||"";
+  var conSent=sents.filter(function(x){
+    return /\b(padahal|justru|tetapi|namun|sebaliknya)\b/i.test(x)&&cleanCore(x)!==core})[0]||"";
+  var warnSent=sents.filter(function(x){
+    return /\b(jangan|hindari|kesalahan|waspada|berhenti|stop)\b/i.test(x)&&cleanCore(x)!==core})[0]||"";
+  var lastSent=sents.length>1?cleanCore(sents[sents.length-1]):"";
+  var out=[];
+  out.push({pattern:"Pertanyaan",text:(/\?$/.test(core)||
+    QW.indexOf(core.toLowerCase().split(/\s+/)[0])>=0)
+    ?fitTitle("",core,"?"):fitTitle("Kenapa ",lowerFirst(core),"?")});
+  if(numSent)out.push({pattern:"Angka / Fakta",text:fitTitle("",cleanCore(numSent),"")});
+  else out.push({pattern:"Fakta inti",text:fitTitle("Fakta intinya: ",lowerFirst(core),"")});
+  out.push({pattern:"Kontras",text:conSent?fitTitle("",cleanCore(conSent),"")
+    :/^padahal\b/i.test(core)
+      ?fitTitle("Justru, ",lowerFirst(core.replace(/^padahal[ ,]*/i,"")),"")
+      :fitTitle("Padahal, ",lowerFirst(core),"")});
+  out.push({pattern:"Peringatan",text:warnSent?fitTitle("",cleanCore(warnSent),"")
+    :fitTitle("Jangan lewatkan: ",lowerFirst(core),"")});
+  out.push({pattern:"Janji hasil",text:(lastSent&&lastSent!==core)
+    ?fitTitle("Di akhir: ",lowerFirst(lastSent),"")
+    :fitTitle("Tonton sampai akhir: ",lowerFirst(core),"")});
+  var seen={},alts=["Intinya: ","Yang perlu kamu tahu: ","Catat ini: ","Simpan ini: "],ai=0;
+  out.forEach(function(t){
+    while(seen[t.text.toLowerCase()]&&ai<alts.length){
+      t.text=fitTitle(alts[ai++],lowerFirst(core),"");
+    }
+    seen[t.text.toLowerCase()]=1;
+    var sc=scoreTitle(t.text,hook);
+    t.score=sc.score;t.reasons=sc.reasons;
+  });
+  return {titles:out,srcLabel:srcLabel,src:seg.src};
+}
+function renderTitles(force){
+  var made=makeTitles();
+  var sig=made.titles.map(function(t){return t.text}).join("|")+"#"+made.srcLabel;
+  if(!force&&sig===st.titleSig)return made;
+  st.titleSig=sig;st.titles=made.titles;
+  var src=$("title-source");
+  if(src)src.textContent=made.srcLabel+
+    " Perkiraan lokal dari teks, bukan jaminan viral — angka hanya dari sumber di atas.";
+  var box=$("title-list");if(!box)return made;
+  if(!made.titles.length){
+    box.innerHTML='<div class="note">Belum ada hook atau caption segmen untuk dijadikan judul — judul tidak saya karang. Isi hook di panel 04 atau buat caption dari transkrip, lalu judulnya muncul sendiri di sini.</div>';
+    return made;
+  }
+  box.innerHTML=made.titles.map(function(t,i){
+    return '<div class="kl-title"><div class="top"><span class="pat">'+esc(t.pattern)+'</span>'
+      +'<span class="cc">'+t.text.length+'/100 karakter</span></div>'
+      +'<div class="tt">'+esc(t.text)+'</div>'
+      +'<div class="sc"><b>Skor judul '+t.score+'/100</b> — '+esc(t.reasons.join(" · "))+'</div>'
+      +'<div class="row" style="margin-top:10px">'
+      +'<button type="button" class="btn sm" data-title-copy="'+i+'" style="min-height:44px">Salin</button>'
+      +'<button type="button" class="btn sm primary" data-title-use="'+i+'" style="min-height:44px">Pakai sebagai caption posting</button>'
+      +'</div></div>';
+  }).join("");
+  box.querySelectorAll("[data-title-copy]").forEach(function(b){
+    b.onclick=function(){
+      var t=st.titles[+b.dataset.titleCopy];if(!t)return;
+      copyText(t.text,"Judul "+t.pattern.toLowerCase()+" tersalin ("+t.text.length+"/100 karakter)");
+    };
+  });
+  box.querySelectorAll("[data-title-use]").forEach(function(b){
+    b.onclick=function(){
+      var t=st.titles[+b.dataset.titleUse];if(!t)return;
+      var pt=$("post-title");
+      if(pt){pt.value=t.text;
+        if(typeof klMarkTexts==="function")klMarkTexts(["post-title"]);
+        pt.dispatchEvent(new Event("input",{bubbles:true}));}
+      if(typeof genPost==="function")genPost();
+      var up=$("up-cap-shorts"),filled="judul paket posting panel 06";
+      if(up){up.value=t.text;up.dispatchEvent(new Event("input",{bubbles:true}));
+        filled+=" + caption Shorts Auto Upload panel 07";}
+      toast("Judul dipakai sebagai caption posting — "+filled+" terisi. Periksa lagi sebelum kirim.");
+    };
+  });
+  return made;
+}
+
+/* ---------- refresh + event ---------- */
+function refresh(){
+  syncCoverFromHook(false);
+  var bk=(typeof klBrandActive==="function")?klBrandActive():null;
+  var sig=[coverText(),st.baseKey,bk?bk.color:"",bk?bk.wm:"",bk&&bk.show?1:0,
+    bk?bk.name:""].join("|");
+  if(sig!==st.renderSig){st.renderSig=sig;renderCovers()}
+  var sourceKey=[S.source,S.fileName,S.fileReady?1:0,S.loadError?1:0].join("|");
+  if(sourceKey!==st.sourceKey){
+    st.sourceKey=sourceKey;
+    if(!S.exporting&&!st.capturing)capture(st.frameMode);
+  }
+  renderTitles(false);
+}
+document.querySelectorAll("[data-cover]").forEach(function(b){
+  b.onclick=function(){selectVariant(b.dataset.cover);
+    toast("Cover "+b.dataset.cover+" dipilih — ketuk Unduh Cover terpilih untuk menyimpannya")};
+});
+document.querySelectorAll("[data-coverframe]").forEach(function(b){
+  b.onclick=function(){
+    document.querySelectorAll("[data-coverframe]").forEach(function(x){
+      x.classList.toggle("on",x===b)});
+    capture(b.dataset.coverframe);
+  };
+});
+var ct=$("cover-text");
+if(ct)ct.addEventListener("input",function(){
+  st.coverEdited=true;st.renderSig="";syncCoverFromHook(false);renderCovers();
+});
+var cfh=$("btn-cover-from-hook");
+if(cfh)cfh.onclick=function(){
+  st.coverEdited=false;syncCoverFromHook(true);st.renderSig="";renderCovers();
+  toast("Teks cover diambil lagi dari hook saat ini");
+};
+var cd=$("btn-cover-download");
+if(cd)cd.onclick=function(){downloadCover(st.variant)};
+var cda=$("btn-cover-download-all");
+if(cda)cda.onclick=function(){
+  if(!coverText()){downloadCover(st.variant);return}
+  var letters=["A","B","C"],done=[];
+  (function next(i){
+    if(i>=letters.length){
+      var ds=$("cover-download-status");
+      if(ds)ds.textContent="3 cover terunduh ("+done.map(function(d){
+        return d.name+" "+Math.max(1,Math.round(d.size/1024))+" KB"}).join(" · ")+
+        "), semuanya 1080×1920. Bila browser menahan unduhan beruntun, unduh satu-satu lewat Unduh Cover terpilih.";
+      toast("3 varian cover terunduh, masing-masing 1080×1920");
+      return;
+    }
+    downloadCover(letters[i]).then(function(info){
+      if(info)done.push(info);
+      setTimeout(function(){next(i+1)},420);
+    });
+  })(0);
+};
+var tr=$("btn-titles-regen");
+if(tr)tr.onclick=function(){
+  var made=renderTitles(true);
+  toast(made.titles.length
+    ?"5 judul dibuat ulang dari hook + caption segmen saat ini"
+    :"Belum ada hook/caption sumber — judul tidak saya karang");
+};
+["hook","caption","studio-transcript","transcript","start","end"].forEach(function(id){
+  var el=$(id);if(el)el.addEventListener("input",function(){
+    setTimeout(refresh,60)});
+});
+window.KL_COVER_TITLE={
+  capture:capture,downloadCover:downloadCover,selectVariant:selectVariant,
+  makeTitles:makeTitles,renderTitles:renderTitles,refresh:refresh,
+  titles:function(){return st.titles.slice()},
+  lastDownloads:function(){return st.lastDownloads.slice()},
+  state:function(){return {variant:st.variant,frameMode:st.frameMode,
+    baseLabel:st.baseLabel,coverText:coverText(),coverEdited:st.coverEdited,
+    hook:$("hook")?$("hook").value:""}}};
+st.sourceKey=[S.source,S.fileName,S.fileReady?1:0,S.loadError?1:0].join("|");
+syncCoverFromHook(true);
+capture("current");
+renderTitles(true);
+setInterval(refresh,900);
 })();
 </script>
 </body>
