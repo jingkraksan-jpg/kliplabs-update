@@ -7,17 +7,17 @@
 <meta name="theme-color" content="#edf0f3">
 <link rel="icon" href="data:,">
 <title>KlipLabs — AI Video Clipper Versi Kita</title>
-<meta name="kliplabs-web-version" content="2026.12.26.1150">
+<meta name="kliplabs-web-version" content="2026.12.27.1150">
 <script>
 /* Penanda versi bundle web. APK KlipLabs membaca ini (window.KLIPLABS_WEB_VERSION
    atau meta di atas) untuk membandingkan bundle yang terpasang dengan yang
    terbaru, lalu mengunduh bundle web baru saja — tanpa install ulang APK.
    String versi sengaja bisa diurutkan apa adanya: YYYY.MM.DD.HHMM (WITA). */
-window.KLIPLABS_WEB_VERSION="2026.12.26.1150";
+window.KLIPLABS_WEB_VERSION="2026.12.27.1150";
 window.KLIPLABS_WEB_BUILD={
-  version:"2026.12.26.1150",
-  builtAt:"2026-12-26T11:50:00+08:00",
-  notes:"Panel baru Cover & Judul (26 Des 2026): cover/thumbnail A/B 3 varian orisinal 1080×1920 (A hook besar bawah + kotak sorot brand, B hook tengah outline tebal, C hook atas + strip bawah) dari frame saat ini/awal/tengah/akhir segmen, teks cover terpisah dari hook video (maks 60 karakter), watermark brand kit mengikuti toggle-nya, latar gradien brand berlabel jujur bila belum ada frame video, unduh terpilih atau semua sebagai JPG/PNG tanpa mengubah export video; plus Title Optimizer lokal: 5 judul siap posting maks 100 karakter dari hook + caption/transkrip segmen (Pertanyaan, Angka/Fakta hanya bila angka asli ada di sumber, Kontras, Peringatan, Janji hasil), hitungan karakter, skor transparan beralasan, label sumber, tombol Salin dan Pakai sebagai caption posting yang mengisi judul paket posting + caption Shorts Auto Upload yang sudah ada — perkiraan lokal dari teks, bukan jaminan viral, tanpa fakta/angka karangan. Perbaikan auto caption di Muse Space (bug screenshot 25 Des 2026 13:52 WITA): loader transformers.js kini berlapis — global yang sudah termuat, lalu dynamic import() seperti sebelumnya (jalur APK WebView tidak berubah), lalu cadangan fetch teks library dari jsDelivr yang diubah dari ESM menjadi script klasik window.__KL_TRANSFORMERS__ (blob URL, inline bila ditolak) karena tunnel Muse Space memblokir dynamic import() URL eksternal. Pesan gagal auto caption kini menyebut sebab sebenarnya per kategori (diblokir Space / jaringan / model / provider), error teknis mentah hanya di detail lipat Detail teknis, dan kategori Space menampilkan panduan bahwa auto caption jalan penuh di aplikasi KlipLabs APK lewat Perbarui Aplikasi plus tombol ke panelnya; caption manual/tempel transkrip tetap jalan di Space. Hook cold-open 3 detik (toggle diingat di perangkat, default menyala: hook tampil besar hanya di 3 detik pertama segmen dengan animasi pop di preview, export tunggal, dan batch lewat drawFrame yang sama, lalu hilang agar caption terbaca; mati berarti hook tampil sepanjang klip seperti hook biasa) + skor momen transparan beralasan di panel hook (0-100 dari caption segmen terpilih dan hook saat ini, breakdown 6 komponen yang jumlahnya sama dengan total, alasan konkret dan saran perbaikan, ter-update otomatis, dilabeli perkiraan lokal dari teks bukan jaminan viral) + generator 5 varian hook cold-open dari kalimat inti caption/hook sumber tanpa mengarang fakta atau angka baru (maks 60 karakter, ketuk untuk memakai) + kartu QA Cek sebelum export di panel export (video, hak, caption bukan demo, hook, skor, durasi, audio/voice-over jujur tidak terverifikasi bila browser tidak bisa memastikan, layout/preset) yang memperingatkan tanpa memblokir export melebihi syarat lama. Preset gaya caption orisinal (11 preset: Klasik Putih, Kuning Sorot, Neon Mint, Kotak Hitam, Outline Tebal, Pastel Lembut, Merah Energi, Minimal Bawah, Biru Tenang, Pink Cerah, Elegan Emas) dengan contoh mini Aa, ketuk untuk pakai, preset aktif ditandai dan diingat di perangkat (localStorage), mengatur warna teks, sorot karaoke per kata, kotak/latar caption, ketebalan/ukuran relatif font, dan outline/shadow/glow — satu jalur render drawFrame yang sama untuk preview, export tunggal, dan batch Quick Process. Brand kit tersimpan per channel: sampai 8 profil bernama (4 contoh awal Review Semua, Sportscenterltd, World of Moslem, Simple Tax Law yang bisa diedit, tidak terhubung ke akun mana pun), tambah/ubah/hapus profil, nama channel/teks watermark, warna aksen swatch + color picker, posisi watermark 4 sudut, ukuran kecil/sedang, toggle tampil di preview+export, profil aktif diingat di perangkat (localStorage, lokal saja), dan opsi sorot karaoke mengikuti warna brand (default mati). Watermark digambar di sudut terpilih tanpa menutupi caption. Library persisten My Videos / All Clips di perangkat (IndexedDB): metadata proyek tersimpan otomatis saat video dimuat dan saat export/batch selesai — nama file, durasi, ukuran, tanggal, thumbnail kecil, hook/caption, status, dan riwayat export per klip; hitungan nyata dari IndexedDB, meter penyimpanan dari navigator.storage.estimate, maks 100 entri (tertua dibuang), aksi muat ulang caption/hook ke editor, salin caption, hapus per item dan hapus semua dengan konfirmasi dua ketuk. File video TIDAK disimpan di Library (hanya metadata + thumbnail) supaya kuota HP aman — untuk render lagi, pilih file-nya lagi dari galeri. Karaoke highlight per kata di preview DAN export: kata yang sedang diucapkan menyala warna aksen gaya caption + skala halus, memakai timestamp kata Whisper bila transkripsi menyediakannya (Whisper di perangkat kini meminta timestamp per kata, ElevenLabs/OpenAI API juga), selain itu perkiraan proporsional dari timing baris — sumbernya dilabeli jujur di panel Caption, toggle sorot kata default menyala dan pilihannya diingat di perangkat. Auto caption Whisper otomatis + perapi cue, batch multi-klip, potong hening + loudness, panel konektor incl. Repliz, paste link rights-only, Auto Upload, proxy sesi, API key sesi saja, voice-over Melayu/Indonesia/Inggris, dan Perbarui Aplikasi tetap."
+  version:"2026.12.27.1150",
+  builtAt:"2026-12-27T11:50:00+08:00",
+  notes:"Panel baru Rapikan Ucapan (27 Des 2026): analisis caption cue di segmen terpilih mendeteksi filler bunyi Indonesia/Melayu/Inggris (eee, ee, emm, em, hmm, hm, eh, ah, oh eh, um, uh, er, erm, anu), pengulangan kata berurutan, dan dugaan retake frasa yang diulang persis (hanya saran, tidak tercentang otomatis karena berisiko); kata bermakna seperti jadi/kayak/like/gitu tidak dipotong otomatis. Tiap temuan tampil dengan timestamp, jenis, durasi potong, dan checkbox (filler+pengulangan tercentang default), ringkasan jumlah temuan + estimasi detik dihemat + durasi segmen sebelum/sesudah, tombol Analisis Ulang, dan keadaan kosong jujur bila belum ada caption atau tidak ada filler. Rentang potong memakai timestamp kata Whisper bila tersedia (dilabeli timestamp kata), selain itu perkiraan proporsional dari timing baris (dilabeli jujur), dengan pengaman maks 1,2 detik per potongan, total maks 30% durasi segmen, rentang tumpang tindih digabung, bantalan 80 ms di tepi, dan tidak menembus batas segmen. Toggle Potong filler saat preview & export default mati dan diingat di perangkat (localStorage); saat menyala preview melompati rentang tercentang, export tunggal dan batch Quick Process melompati rentang yang sama lewat mekanisme skip potong hening yang sudah ada (satu jalur klExportClip), dan kata yang dipotong hilang dari caption karaoke yang tampil/dirender; saat mati perilaku lama persis. Analisis ter-update sendiri saat caption/trim berubah, dan QA Cek sebelum export menyebut status rapikan ucapan tanpa mengubah gerbang hak. Panel baru Cover & Judul (26 Des 2026): cover/thumbnail A/B 3 varian orisinal 1080×1920 (A hook besar bawah + kotak sorot brand, B hook tengah outline tebal, C hook atas + strip bawah) dari frame saat ini/awal/tengah/akhir segmen, teks cover terpisah dari hook video (maks 60 karakter), watermark brand kit mengikuti toggle-nya, latar gradien brand berlabel jujur bila belum ada frame video, unduh terpilih atau semua sebagai JPG/PNG tanpa mengubah export video; plus Title Optimizer lokal: 5 judul siap posting maks 100 karakter dari hook + caption/transkrip segmen (Pertanyaan, Angka/Fakta hanya bila angka asli ada di sumber, Kontras, Peringatan, Janji hasil), hitungan karakter, skor transparan beralasan, label sumber, tombol Salin dan Pakai sebagai caption posting yang mengisi judul paket posting + caption Shorts Auto Upload yang sudah ada — perkiraan lokal dari teks, bukan jaminan viral, tanpa fakta/angka karangan. Perbaikan auto caption di Muse Space (bug screenshot 25 Des 2026 13:52 WITA): loader transformers.js kini berlapis — global yang sudah termuat, lalu dynamic import() seperti sebelumnya (jalur APK WebView tidak berubah), lalu cadangan fetch teks library dari jsDelivr yang diubah dari ESM menjadi script klasik window.__KL_TRANSFORMERS__ (blob URL, inline bila ditolak) karena tunnel Muse Space memblokir dynamic import() URL eksternal. Pesan gagal auto caption kini menyebut sebab sebenarnya per kategori (diblokir Space / jaringan / model / provider), error teknis mentah hanya di detail lipat Detail teknis, dan kategori Space menampilkan panduan bahwa auto caption jalan penuh di aplikasi KlipLabs APK lewat Perbarui Aplikasi plus tombol ke panelnya; caption manual/tempel transkrip tetap jalan di Space. Hook cold-open 3 detik (toggle diingat di perangkat, default menyala: hook tampil besar hanya di 3 detik pertama segmen dengan animasi pop di preview, export tunggal, dan batch lewat drawFrame yang sama, lalu hilang agar caption terbaca; mati berarti hook tampil sepanjang klip seperti hook biasa) + skor momen transparan beralasan di panel hook (0-100 dari caption segmen terpilih dan hook saat ini, breakdown 6 komponen yang jumlahnya sama dengan total, alasan konkret dan saran perbaikan, ter-update otomatis, dilabeli perkiraan lokal dari teks bukan jaminan viral) + generator 5 varian hook cold-open dari kalimat inti caption/hook sumber tanpa mengarang fakta atau angka baru (maks 60 karakter, ketuk untuk memakai) + kartu QA Cek sebelum export di panel export (video, hak, caption bukan demo, hook, skor, durasi, audio/voice-over jujur tidak terverifikasi bila browser tidak bisa memastikan, layout/preset) yang memperingatkan tanpa memblokir export melebihi syarat lama. Preset gaya caption orisinal (11 preset: Klasik Putih, Kuning Sorot, Neon Mint, Kotak Hitam, Outline Tebal, Pastel Lembut, Merah Energi, Minimal Bawah, Biru Tenang, Pink Cerah, Elegan Emas) dengan contoh mini Aa, ketuk untuk pakai, preset aktif ditandai dan diingat di perangkat (localStorage), mengatur warna teks, sorot karaoke per kata, kotak/latar caption, ketebalan/ukuran relatif font, dan outline/shadow/glow — satu jalur render drawFrame yang sama untuk preview, export tunggal, dan batch Quick Process. Brand kit tersimpan per channel: sampai 8 profil bernama (4 contoh awal Review Semua, Sportscenterltd, World of Moslem, Simple Tax Law yang bisa diedit, tidak terhubung ke akun mana pun), tambah/ubah/hapus profil, nama channel/teks watermark, warna aksen swatch + color picker, posisi watermark 4 sudut, ukuran kecil/sedang, toggle tampil di preview+export, profil aktif diingat di perangkat (localStorage, lokal saja), dan opsi sorot karaoke mengikuti warna brand (default mati). Watermark digambar di sudut terpilih tanpa menutupi caption. Library persisten My Videos / All Clips di perangkat (IndexedDB): metadata proyek tersimpan otomatis saat video dimuat dan saat export/batch selesai — nama file, durasi, ukuran, tanggal, thumbnail kecil, hook/caption, status, dan riwayat export per klip; hitungan nyata dari IndexedDB, meter penyimpanan dari navigator.storage.estimate, maks 100 entri (tertua dibuang), aksi muat ulang caption/hook ke editor, salin caption, hapus per item dan hapus semua dengan konfirmasi dua ketuk. File video TIDAK disimpan di Library (hanya metadata + thumbnail) supaya kuota HP aman — untuk render lagi, pilih file-nya lagi dari galeri. Karaoke highlight per kata di preview DAN export: kata yang sedang diucapkan menyala warna aksen gaya caption + skala halus, memakai timestamp kata Whisper bila transkripsi menyediakannya (Whisper di perangkat kini meminta timestamp per kata, ElevenLabs/OpenAI API juga), selain itu perkiraan proporsional dari timing baris — sumbernya dilabeli jujur di panel Caption, toggle sorot kata default menyala dan pilihannya diingat di perangkat. Auto caption Whisper otomatis + perapi cue, batch multi-klip, potong hening + loudness, panel konektor incl. Repliz, paste link rights-only, Auto Upload, proxy sesi, API key sesi saja, voice-over Melayu/Indonesia/Inggris, dan Perbarui Aplikasi tetap."
 };
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -659,6 +659,22 @@ nav.bottom button.on .nl{display:inline}
 #cover-frame-seg button{padding:8px 4px;font-size:12px;min-width:0}
 #btn-cover-download{flex:1.15 1 158px;font-size:13.5px;padding-left:8px;padding-right:8px}
 #btn-cover-download-all{flex:1 1 148px;font-size:13.5px;padding-left:8px;padding-right:8px}
+
+/* rapikan ucapan: filler + pengulangan + dugaan retake (27 Des 2026) */
+.rap-sum{border:1px solid var(--line);border-radius:18px;padding:13px 15px;background:#fbfcfd;margin-top:12px;font-size:13.5px;line-height:1.55;overflow-wrap:anywhere}
+.rap-sum b{color:var(--ink)}
+.rap-list{display:grid;gap:7px;margin-top:11px}
+.rap-item{display:flex;gap:11px;align-items:flex-start;background:#f4f6f8;border-radius:14px;padding:11px 13px;min-height:48px;cursor:pointer;min-width:0}
+.rap-item input{width:22px;height:22px;flex:none;accent-color:#121417;margin:1px 0 0}
+.rap-item .tx{flex:1;min-width:0;overflow-wrap:anywhere}
+.rap-item .tm{font-family:var(--mono);font-size:11.5px;font-weight:600;color:#8a6d00;white-space:nowrap}
+.rap-item .ph{font-weight:800;font-size:14px}
+.rap-item .meta{display:block;font-size:12px;color:var(--dim);line-height:1.5;margin-top:1px}
+.rap-badge{display:inline-block;border-radius:999px;padding:2px 9px;font-size:10.5px;font-weight:900;letter-spacing:.03em;text-transform:uppercase;vertical-align:1px;margin-left:6px;white-space:nowrap}
+.rap-badge.filler{background:#fff0bf;color:#6b5600}
+.rap-badge.ulang{background:#dcf5e8;color:#0b5c35}
+.rap-badge.retake{background:#ffe1e1;color:#8a1f1f}
+.rap-item.off{opacity:.55}
 </style>
 </head>
 <body>
@@ -1154,6 +1170,20 @@ nav.bottom button.on .nl{display:inline}
         <p class="tiny dim" id="cap-preset-note" style="margin-top:8px"></p>
       </div>
 
+      <div class="panel" id="rapikan-panel">
+        <div class="panel-head"><span class="no">RU</span><h2>Rapikan Ucapan</h2><span class="sub">potong filler &amp; pengulangan</span></div>
+        <p class="small mut" style="margin-top:0">KlipLabs membaca caption di segmen yang sedang terpilih dan menandai kata pengisi bunyi (<span class="mono">eee, emm, hmm, eh, um, uh, anu</span> dan kawan-kawannya), kata yang terucap dua kali berurutan, dan dugaan retake — frasa awal yang diulang persis. Kata bermakna seperti <b>jadi, kayak, like,</b> dan <b>gitu</b> tidak pernah dipotong otomatis. Dugaan retake hanya saran dan <b>tidak tercentang otomatis</b>, karena frasa berulang kadang memang disengaja — centang sendiri kalau memang salah ucap.</p>
+        <label class="switchrow"><span class="tx"><b>Potong filler saat preview &amp; export</b><span>Menyala: preview, export tunggal, dan batch Quick Process melompati rentang tercentang di bawah, dan kata yang dipotong hilang dari caption karaoke yang tampil/dirender. Mati: temuan hanya ditampilkan, perilaku lama persis. Pilihan diingat di perangkat ini; default mati.</span></span>
+          <span class="sw"><input type="checkbox" id="rapikan-on" aria-label="Potong filler saat preview dan export"><i></i></span></label>
+        <div class="row" style="margin-top:6px">
+          <button class="btn sm" id="btn-rapikan-analyze" style="min-height:46px">Analisis Ulang</button>
+          <span class="tiny dim" style="align-self:center">Analisis juga ter-update sendiri saat caption atau trim berubah.</span>
+        </div>
+        <div id="rapikan-summary" aria-live="polite"></div>
+        <div id="rapikan-list" aria-live="polite"></div>
+        <p class="tiny dim" style="margin-top:11px">Pengaman potongan: tiap potongan maksimal 1,2 detik, total maksimal 30% durasi segmen, rentang yang tumpang tindih digabung, disisakan bantalan 80&nbsp;ms di tepi supaya kata tetangga tidak ikut terpotong, dan potongan tidak menembus batas segmen. Rentangnya memakai timestamp kata Whisper bila tersedia; selain itu perkiraan proporsional dari timing baris caption — sumbernya dilabeli di tiap temuan. Voice over file tetap berjalan terus, jadi bila VO aktif sinkronnya bergeser sebesar potongan yang dilompati.</p>
+      </div>
+
       <div class="panel" id="brandkit-panel">
         <div class="panel-head"><span class="no">BK</span><h2>Brand kit per channel</h2><span class="sub">tersimpan lokal di perangkat ini saja</span></div>
         <p class="small mut" style="margin-top:0">Simpan identitas tiap channel sekali — teks watermark, warna aksen, posisi, dan ukuran — lalu ketuk profilnya sebelum export. Empat profil awal di bawah ini hanya contoh nama yang bisa kamu edit atau hapus; <b>tidak terhubung ke akun mana pun</b> dan tidak ada yang dikirim ke server. Watermark digambar di sudut terpilih pada preview, export, dan batch, tanpa menutupi caption.</p>
@@ -1410,7 +1440,7 @@ nav.bottom button.on .nl{display:inline}
 
       <div class="panel" id="batch-panel">
         <div class="panel-head"><span class="no">QP</span><h2>Batch Klip — Quick Process</h2><span class="sub">satu video, beberapa klip sekali jalan</span></div>
-        <p class="small mut" style="margin-top:0">Dari transkrip/caption video ini, KlipLabs menyusun rencana 3–5 klip terbaik yang tidak tumpang tindih, dinilai dengan skor momen transparan yang sama seperti tab Momen AI. Tiap klip bisa dicentang, hook-nya diedit, dan di-preview trim-nya dulu. Export berjalan berurutan memakai mesin, layout, caption karaoke, brand, dan campuran voice over yang sedang aktif — termasuk potong hening bila toggle-nya menyala. Render-nya real-time di HP ini, jadi 5 klip 30 detik butuh sekitar 2,5 menit dan layar sebaiknya tetap menyala.</p>
+        <p class="small mut" style="margin-top:0">Dari transkrip/caption video ini, KlipLabs menyusun rencana 3–5 klip terbaik yang tidak tumpang tindih, dinilai dengan skor momen transparan yang sama seperti tab Momen AI. Tiap klip bisa dicentang, hook-nya diedit, dan di-preview trim-nya dulu. Export berjalan berurutan memakai mesin, layout, caption karaoke, brand, dan campuran voice over yang sedang aktif — termasuk potong hening dan rapikan ucapan bila toggle-nya menyala. Render-nya real-time di HP ini, jadi 5 klip 30 detik butuh sekitar 2,5 menit dan layar sebaiknya tetap menyala.</p>
         <label class="f">Durasi tiap klip batch</label>
         <div class="seg" id="batch-dur" role="group" aria-label="Durasi tiap klip batch">
           <button type="button" data-bdur="15">15 dtk</button>
@@ -2983,8 +3013,14 @@ function klCaptionAt(t){
         var w=klWords(c.text);if(!w.length)return null;
         var act=klWordActiveIdx(t-S.captionOffset,c.start-S.captionOffset,w.length);
         if(act<-1)act=klActiveWord(w,(t-c.start)/Math.max(.1,c.end-c.start));
+        /* rapikan ucapan menyala: kata filler/pengulangan tercentang
+           hilang dari caption yang tampil/dirender (preview = export) */
+        if(window.klRapikanFilterWords){
+          var rf=klRapikanFilterWords(i,w,act);w=rf.words;act=rf.active;
+          if(!w.length)return null;
+        }
         return {words:w,active:S.karaokeOn?act:-1,
-          cue:i,text:c.text,start:c.start,end:c.end};
+          cue:i,text:w.join(" "),start:c.start,end:c.end};
       }
     }
     return null;
@@ -2994,7 +3030,12 @@ function klCaptionAt(t){
   var a=clipStart(),b=clipEnd();
   if(t<a||t>=b)return null;
   var words=klWords(text);
-  return {words:words,active:S.karaokeOn?klActiveWord(words,(t-a)/Math.max(.1,b-a)):-1,cue:-1,text:text,start:a,end:b};
+  var mact=klActiveWord(words,(t-a)/Math.max(.1,b-a));
+  if(window.klRapikanFilterWords){
+    var mf=klRapikanFilterWords(-1,words,mact);words=mf.words;mact=mf.active;
+    if(!words.length)return null;
+  }
+  return {words:words,active:S.karaokeOn?mact:-1,cue:-1,text:words.join(" "),start:a,end:b};
 }
 function klClipCues(){
   var a=clipStart(),b=clipEnd();
@@ -4405,14 +4446,22 @@ $("btn-export").onclick=async function(){
     toast("Voice over mulai setelah klip selesai — kecilkan detik mulainya dulu");
     $("vo-offset").focus();return}
   var W=+$("res").value,H=Math.round(W*16/9);
-  var skipSegs=window.klSilSkipSegs?klSilSkipSegs(a,b):[];
+  /* satu mekanisme skip untuk jeda hening + rapikan ucapan: rentangnya
+     digabung dulu supaya tumpang tindih tidak terhitung dua kali */
+  var silSegs=window.klSilSkipSegs?klSilSkipSegs(a,b):[];
+  var rapSegs=window.klRapikanSkipSegs?klRapikanSkipSegs(a,b):[];
+  var skipSegs=window.klMergeSkipSegs?klMergeSkipSegs(silSegs.concat(rapSegs),a,b)
+    :silSegs.concat(rapSegs);
   var skipTotal=skipSegs.reduce(function(n,s){return n+(s.end-s.start)},0);
   var eff=(b-a)-skipTotal;
+  var skipLabel=(silSegs.length?silSegs.length+" jeda hening":"")
+    +(silSegs.length&&rapSegs.length?" + ":"")
+    +(rapSegs.length?rapSegs.length+" potongan filler/pengulangan":"");
   $("btn-export").disabled=true;$("export-progress").classList.add("on");
   var bar=$("export-progress").firstElementChild;bar.style.width="0%";
   var extGuess=(pickMime().indexOf("mp4")>=0)?"mp4":"webm";
   $("export-status").textContent="Merender "+W+"×"+H+" ("+extGuess.toUpperCase()+") secara real-time"+
-    (skipTotal>.1?"; "+skipSegs.length+" jeda hening dilompati, hasil sekitar "+eff.toFixed(1).replace(".",",")+" detik dari trim "+(b-a).toFixed(1).replace(".",",")+" detik":"")+
+    (skipTotal>.1?"; "+skipLabel+" dilompati, hasil sekitar "+eff.toFixed(1).replace(".",",")+" detik dari trim "+(b-a).toFixed(1).replace(".",",")+" detik":"")+
     ". Biarkan layar menyala dan jangan pindah aplikasi.";
   var r;
   try{
@@ -4423,7 +4472,7 @@ $("btn-export").onclick=async function(){
       onProgress:function(p,played,effDur){
         bar.style.width=(p*100).toFixed(1)+"%";
         $("export-status").textContent="Merender "+Math.round(p*100)+"% — "+fmt(played)+" dari "+fmt(effDur)+" · "+W+"×"+H+" "+extGuess.toUpperCase()+
-          (skipTotal>.1?" · hening dilompati":"");
+          (skipTotal>.1?" · potongan dilompati":"");
       }});
   }catch(e){
     $("btn-export").disabled=false;$("export-progress").classList.remove("on");
@@ -4436,7 +4485,7 @@ $("btn-export").onclick=async function(){
   var dl=$("result-download");dl.href=r.url;dl.download=r.name;
   $("result-name").textContent=r.name;
   $("result-meta").textContent=r.width+"×"+r.height+" · "+r.seconds.toFixed(1).replace(".",",")+" detik"+
-    (r.skippedSeconds>.1?" (trim "+r.trimSeconds.toFixed(1).replace(".",",")+" detik, "+r.skippedSeconds.toFixed(1).replace(".",",")+" detik hening dilompati)":"")+
+    (r.skippedSeconds>.1?" (trim "+r.trimSeconds.toFixed(1).replace(".",",")+" detik, "+r.skippedSeconds.toFixed(1).replace(".",",")+" detik dilompati: hening/filler)":"")+
     " · "+(r.blob.size/1048576).toFixed(2).replace(".",",")+
     " MB · "+r.ext.toUpperCase()+(r.audioTrack?(" · 1 track audio ("+(r.voName?"suara video + voice over "+r.voName:"suara video asli")+")"):" · TANPA audio — browser menolak WebAudio, coba Chrome Android")+
     (r.ext==="webm"?" — perangkat ini belum mendukung MP4 di browser; WebM tetap diterima TikTok dan YouTube, tapi Chrome Android terbaru biasanya memberi MP4.":".");
@@ -7859,17 +7908,24 @@ window.klSilOnTrim=function(){
   clearTimeout(klSilTrimT);klSilTrimT=setTimeout(klSilLoudness,220);
 };
 window.klSilPreviewSkip=function(){
-  if(!KL_SIL.skip||!S.playing||S.exporting||S.source!=="file")return;
+  /* satu jalur lompat preview untuk jeda hening + rapikan ucapan;
+     rentangnya digabung klAllSkipSegs supaya tidak lompat dua kali */
+  if(!S.playing||S.exporting)return;
+  var rapOn=!!(window.KL_RAPIKAN&&KL_RAPIKAN.on);
+  if(!KL_SIL.skip&&!rapOn)return;
+  if(S.source!=="file"&&!rapOn)return;
   var t=curTime(),a=clipStart(),b=clipEnd();
   if(t<a||t>=b)return;
-  var segs=klSilSegsIn(a,b);
+  var segs=window.klAllSkipSegs?klAllSkipSegs(a,b)
+    :(KL_SIL.skip?klSilSegsIn(a,b):[]);
   for(var i=0;i<segs.length;i++){
     var sg=segs[i];
     if(t>=sg.start&&t<sg.end-.04){
-      var key=sg.start.toFixed(2),now=Date.now();
+      var key=S.source+":"+sg.start.toFixed(2),now=Date.now();
       if(KL_SIL.lastSkipKey===key&&now-KL_SIL.lastSkipAt<900)return;
       KL_SIL.lastSkipKey=key;KL_SIL.lastSkipAt=now;
-      seekTo(Math.min(b,sg.end+.02));
+      if(S.source==="file")seekTo(Math.min(b,sg.end+.02));
+      else S.demoTime=Math.min(b,sg.end+.02);
       return;
     }
   }
@@ -7994,7 +8050,8 @@ function klBatchCues(){
   return null;
 }
 function klBatchEff(item){
-  var segs=window.klSilSkipSegs?klSilSkipSegs(item.start,item.end):[];
+  var segs=window.klAllSkipSegs?klAllSkipSegs(item.start,item.end)
+    :(window.klSilSkipSegs?klSilSkipSegs(item.start,item.end):[]);
   return (item.end-item.start)-segs.reduce(function(n,s){return n+(s.end-s.start)},0);
 }
 function klBatchPlan(){
@@ -8050,7 +8107,7 @@ function klBatchPlan(){
     (data.timed?"Rentangnya terhadap waktu video asli dari timestamp transkripmu."
               :"Transkripnya tanpa timestamp, jadi rentangnya <b>perkiraan</b> dibagi sebanding kata ke sepanjang video — periksa preview tiap klip sebelum export.")+
     " Export semuanya butuh sekitar "+klFmtT(totalEff)+" render real-time"+
-    (KL_SIL.skip&&KL_SIL.segs.length?" (sudah termasuk jeda hening yang dilompati)":"")+"."+
+    ((KL_SIL.skip&&KL_SIL.segs.length)||(window.KL_RAPIKAN&&KL_RAPIKAN.on)?" (sudah termasuk jeda hening/filler yang dilompati)":"")+"."+
     (KL_BATCH.items.length<3?" Video/transkrip ini hanya cukup untuk "+KL_BATCH.items.length+
       " klip tidak tumpang tindih pada durasi "+dur+" detik — coba durasi lebih pendek untuk klip yang lebih banyak.":"")+
     ($("rights").checked?"":" Pernyataan hak di panel 05 masih perlu dicentang sebelum export."),
@@ -8185,13 +8242,13 @@ async function klBatchExport(){
         cancelled++;continue;
       }
       klBatchApply(it);
-      var skipSegs=window.klSilSkipSegs?klSilSkipSegs(it.start,it.end):[];
+      var skipSegs=window.klAllSkipSegs?klAllSkipSegs(it.start,it.end):(window.klSilSkipSegs?klSilSkipSegs(it.start,it.end):[]);
       if(AU.voName&&(+$("vo-offset").value)>=(it.end-it.start)){
         klBatchSetStatus(i,"<b>Gagal:</b> voice over mulai setelah klip ini selesai — kecilkan detik mulai VO di panel Voice Over, lalu export batch lagi.");
         failed++;continue;
       }
       klBatchSetStatus(i,"<b>Mengexport klip "+(k+1)+" dari "+sel.length+"… 0%</b>"+
-        (skipSegs.length?" Jeda hening dilompati.":"")+" Biarkan layar menyala.");
+        (skipSegs.length?" Jeda hening/filler dilompati.":"")+" Biarkan layar menyala.");
       try{
         var r=await klExportClip({a:it.start,b:it.end,skipSegs:skipSegs,
           nameTag:"batch"+(i+1),
@@ -8229,7 +8286,7 @@ async function klBatchExport(){
         window.lastExportPlan=plan;
         if(window.klLibOnExport)klLibOnExport(r,true);
         klBatchSetStatus(i,"<b>✓ Selesai dan bersuara</b> — "+r.seconds.toFixed(1).replace(".",",")+" detik"+
-          (r.skippedSeconds>.1?", "+r.skippedSeconds.toFixed(1).replace(".",",")+" detik hening dilompati":"")+
+          (r.skippedSeconds>.1?", "+r.skippedSeconds.toFixed(1).replace(".",",")+" detik dilompati (hening/filler)":"")+
           ", puncak audio "+db(r.peak)+". Putar atau unduh di bawah; klip ini masuk antrian posting dengan captionnya sendiri.");
         done++;
       }catch(e){
@@ -8272,9 +8329,387 @@ window.klBatchSilReset=function(){
   var sw=$("sil-skip");if(sw)sw.checked=false;
   if(AU.ctx)klApplyGains();
   klBatchRender();klBatchNote("");klSilRender();
+  if(window.klRapikanReset)klRapikanReset();
   if(window.klConnRefresh)klConnRefresh();
 };
 klSilRender();klBatchRender();
+</script>
+<script>
+/* ================= rapikan ucapan: filler + pengulangan + retake =================
+   Putaran harian 27 Des 2026. Analisis lokal dari caption cue segmen
+   terpilih: filler bunyi, pengulangan kata berurutan, dan dugaan retake
+   (saran saja, tidak tercentang otomatis). Kata bermakna seperti jadi,
+   kayak, like, gitu tidak pernah dipotong otomatis. Rentang potong
+   memakai timestamp kata Whisper bila tersedia, selain itu perkiraan
+   proporsional dari timing baris — dilabeli jujur per temuan.
+   Toggle default mati dan diingat di perangkat; saat menyala rentang
+   tercentang digabung ke mekanisme skip potong hening yang sama untuk
+   preview, export tunggal, dan batch Quick Process (satu klExportClip),
+   dan kata yang dipotong hilang dari caption karaoke tampil/dirender
+   lewat klCaptionAt. Saat mati perilaku lama persis. */
+var KL_RAP={on:false,overrides:{},cacheKey:"",cache:null,sig:"",lastSkipKey:""};
+try{KL_RAP.on=localStorage.getItem("kliplabs-rapikan-ucapan")==="1"}catch(e){}
+window.KL_RAPIKAN=KL_RAP;
+function klRapNorm(w){
+  return String(w||"").toLowerCase()
+    .replace(/^[^a-z0-9\u00e0-\u024f]+/,"").replace(/[^a-z0-9\u00e0-\u024f]+$/,"");
+}
+function klRapIsFiller(n){
+  if(!n)return false;
+  if(n==="anu"||n==="oh")return n==="anu";
+  return /^e{2,}$/.test(n)          /* ee, eee, eeee */
+    ||/^em+$/.test(n)               /* em, emm, emmm */
+    ||/^hm+$/.test(n)               /* hm, hmm */
+    ||/^eh+$/.test(n)||/^ah+$/.test(n)
+    ||/^um+$/.test(n)||/^uh+$/.test(n)
+    ||/^er+m*$/.test(n);            /* er, erm, errm */
+}
+function klRapFmt(x){return x.toFixed(1).replace(".",",")}
+function klRapStamp(t){
+  t=Math.max(0,t||0);var m=Math.floor(t/60),s=Math.floor(t%60);
+  return "["+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")+"]";
+}
+/* cue yang masuk rentang [a,b]: transkrip bertimestamp/tanpa timestamp,
+   atau caption manual/demo sebagai satu baris sepanjang segmen */
+function klRapCuesIn(a,b){
+  if(S.captionMode==="transcript"&&S.cues&&S.cues.length){
+    return klCueTimes().map(function(c,i){
+      return {cue:i,start:c.start,end:c.end,text:c.text};
+    }).filter(function(c){return c.end>a&&c.start<b});
+  }
+  if(S.captionMode==="none")return [];
+  var text=($("caption")?$("caption").value:"").trim();
+  if(!text)return [];
+  return [{cue:-1,start:a,end:b,text:text}];
+}
+function klRapHasCaption(a,b){
+  if(S.captionMode==="transcript"&&S.cues&&S.cues.length)
+    return klRapCuesIn(a,b).length>0;
+  if(S.captionMode==="none")return false;
+  return !!(($("caption")?$("caption").value:"").trim());
+}
+/* waktu tiap kata dalam satu cue: timestamp kata Whisper yang cocok
+   urutannya dengan kata cue, selain itu proporsional menurut panjang
+   kata (bobot sama dengan sorot karaoke) dari timing baris */
+function klRapWordTimes(cueObj,words){
+  var dur=Math.max(.1,cueObj.end-cueObj.start);
+  var weights=words.map(function(w){return w.length+2});
+  var total=weights.reduce(function(x,y){return x+y},0)||1,run=0;
+  var prop=words.map(function(w,i){
+    var s=cueObj.start+dur*run/total;run+=weights[i];
+    return {s:s,e:cueObj.start+dur*run/total,src:"perkiraan"};
+  });
+  if(cueObj.cue<0||!S.wordTimes||!S.wordTimes.length)return prop;
+  var off=S.cuesTimed?S.captionOffset:0;
+  var oStart=cueObj.start-off,oEnd=cueObj.end-off;
+  var cand=S.wordTimes.filter(function(w){return w.e>oStart-.35&&w.s<oEnd+.35});
+  if(!cand.length)return prop;
+  var p=0,matched=0,out=prop.slice();
+  words.forEach(function(w,i){
+    var n=klRapNorm(w);
+    for(var j=p;j<Math.min(cand.length,p+4);j++){
+      if(klRapNorm(cand[j].w)===n){
+        out[i]={s:cand[j].s,e:Math.max(cand[j].e,cand[j].s+.05),src:"kata"};
+        p=j+1;matched++;return;
+      }
+    }
+  });
+  return matched>=Math.max(1,Math.ceil(words.length/2))?out:prop;
+}
+function klRapTokens(a,b){
+  var tokens=[];
+  klRapCuesIn(a,b).forEach(function(c){
+    var words=klWords(c.text),times=klRapWordTimes(c,words);
+    words.forEach(function(w,i){
+      tokens.push({cue:c.cue,wi:i,raw:w,norm:klRapNorm(w),
+        s:times[i].s,e:times[i].e,src:times[i].src});
+    });
+  });
+  return tokens;
+}
+function klRapFinding(type,label,toks,phrase,a,b){
+  var start=Math.min.apply(null,toks.map(function(t){return t.s}));
+  var end=Math.max.apply(null,toks.map(function(t){return t.e}));
+  /* bantalan 80 ms di tepi supaya kata tetangga tidak ikut terpotong;
+     kata sangat pendek menyisakan bantalan sebanding saja */
+  var pad=Math.min(.08,Math.max(0,(end-start)*.25));
+  start+=pad;end-=pad;
+  if(end-start>1.2)end=start+1.2;   /* tiap potongan maks 1,2 detik */
+  var cs=Math.max(a,start),ce=Math.min(b,end); /* tidak menembus segmen */
+  var src=toks.every(function(t){return t.src==="kata"})?"kata":"perkiraan";
+  var id=type+":"+toks[0].cue+":"+toks[0].wi+":"+
+    toks.map(function(t){return t.norm}).join(" ");
+  var def=type!=="retake";
+  return {id:id,type:type,label:label,phrase:phrase,
+    start:cs,end:ce,dur:Math.max(0,ce-cs),src:src,
+    words:toks.map(function(t){return {cue:t.cue,wi:t.wi}}),
+    checked:Object.prototype.hasOwnProperty.call(KL_RAP.overrides,id)
+      ?!!KL_RAP.overrides[id]:def};
+}
+function klRapAnalyze(a,b){
+  var tokens=klRapTokens(a,b),findings=[],i;
+  var fillerAt={};
+  for(i=0;i<tokens.length;i++){
+    var t=tokens[i];
+    if(t.norm==="oh"&&i+1<tokens.length&&tokens[i+1].norm==="eh"){
+      findings.push(klRapFinding("filler","Filler",[t,tokens[i+1]],
+        t.raw+" "+tokens[i+1].raw,a,b));
+      fillerAt[i]=1;fillerAt[i+1]=1;i++;continue;
+    }
+    if(klRapIsFiller(t.norm)){
+      findings.push(klRapFinding("filler","Filler",[t],t.raw,a,b));
+      fillerAt[i]=1;
+    }
+  }
+  for(i=1;i<tokens.length;i++){
+    var cur=tokens[i],prev=tokens[i-1];
+    if(cur.norm&&cur.norm.length>=2&&cur.norm===prev.norm&&!fillerAt[i]){
+      findings.push(klRapFinding("ulang","Pengulangan",[cur],
+        prev.raw+" "+cur.raw,a,b));
+    }
+  }
+  /* dugaan retake: blok frasa >=3 kata yang diulang persis sesudahnya
+     (boleh disela satu filler). Yang dipotong percobaan pertamanya;
+     tidak tercentang otomatis karena bisa saja penekanan yang disengaja */
+  i=0;
+  while(i<tokens.length){
+    var found=null;
+    for(var n=Math.min(6,tokens.length-i);n>=3&&!found;n--){
+      for(var g=0;g<=1&&!found;g++){
+        var j=i+n+g;
+        if(j+n>tokens.length)continue;
+        if(g===1&&!fillerAt[i+n])continue;
+        var same=true,distinct={};
+        for(var k=0;k<n;k++){
+          if(!tokens[i+k].norm||tokens[i+k].norm!==tokens[j+k].norm){same=false;break}
+          distinct[tokens[i+k].norm]=1;
+        }
+        if(same&&Object.keys(distinct).length>=2)found={n:n,j:j};
+      }
+    }
+    if(found){
+      var block=tokens.slice(i,i+found.n);
+      findings.push(klRapFinding("retake","Dugaan retake",block,
+        block.map(function(x){return x.raw}).join(" "),a,b));
+      i=found.j+found.n;
+    }else i++;
+  }
+  findings=findings.filter(function(f){return f.end>f.start+.02&&f.end>a&&f.start<b});
+  var seen={},out=[];
+  findings.sort(function(x,y){return x.start-y.start});
+  findings.forEach(function(f){if(!seen[f.id]){seen[f.id]=1;out.push(f)}});
+  return out;
+}
+/* gabung rentang tumpang tindih + pengaman total maks 30% segmen */
+function klRapRanges(findings,a,b){
+  var raw=findings.filter(function(f){return f.checked})
+    .map(function(f){return {start:Math.max(a,f.start),end:Math.min(b,f.end)}})
+    .filter(function(r){return r.end>r.start+.02})
+    .sort(function(x,y){return x.start-y.start});
+  var merged=[];
+  raw.forEach(function(r){
+    var last=merged[merged.length-1];
+    if(last&&r.start<=last.end+.02)last.end=Math.max(last.end,r.end);
+    else merged.push({start:r.start,end:r.end});
+  });
+  merged.forEach(function(r){if(r.end-r.start>1.2)r.end=r.start+1.2});
+  var cap=Math.max(0,(b-a)*.3),total=0,capped=false,out=[];
+  merged.forEach(function(r){
+    var d=r.end-r.start;
+    if(total+d<=cap){out.push(r);total+=d}
+    else if(cap-total>.05){out.push({start:r.start,end:r.start+(cap-total)});
+      total=cap;capped=true}
+    else capped=true;
+  });
+  return {ranges:out,total:total,capped:capped};
+}
+function klRapCompute(a,b){
+  var findings=klRapAnalyze(a,b);
+  var rr=klRapRanges(findings,a,b);
+  var strip={};
+  if(KL_RAP.on){
+    findings.forEach(function(f){
+      if(!f.checked)return;
+      var hit=rr.ranges.some(function(r){
+        return Math.min(f.end,r.end)-Math.max(f.start,r.start)>.02});
+      if(hit)f.words.forEach(function(w){strip[w.cue+":"+w.wi]=1});
+    });
+  }
+  return {a:a,b:b,findings:findings,ranges:rr.ranges,total:rr.total,
+    capped:rr.capped,strip:strip,hasCaption:klRapHasCaption(a,b),
+    checked:findings.filter(function(f){return f.checked}).length};
+}
+function klRapSig(){
+  var a=clipStart(),b=clipEnd(),h=0,t="";
+  if(S.captionMode==="transcript"&&S.cues)
+    t=S.cues.map(function(c){return c.start+","+c.end+","+c.text}).join("\n");
+  else t=($("caption")?$("caption").value:"");
+  for(var i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;
+  return [S.captionMode,a.toFixed(2),b.toFixed(2),S.captionOffset,h,t.length,
+    S.wordTimes?S.wordTimes.length:0,S.source].join("|");
+}
+KL_RAP.sig=function(){
+  return (KL_RAP.on?"1":"0")+":"+klRapSig()+":"+
+    JSON.stringify(KL_RAP.overrides);
+};
+function klRapCurrent(){
+  var key=KL_RAP.sig();
+  if(KL_RAP.cache&&KL_RAP.cacheKey===key)return KL_RAP.cache;
+  KL_RAP.cache=klRapCompute(clipStart(),clipEnd());
+  KL_RAP.cacheKey=key;
+  return KL_RAP.cache;
+}
+window.klRapikanSkipSegs=function(a,b){
+  if(!KL_RAP.on)return [];
+  if(Math.abs(a-clipStart())<.001&&Math.abs(b-clipEnd())<.001)
+    return klRapCurrent().ranges.slice();
+  return klRapCompute(a,b).ranges;
+};
+window.klMergeSkipSegs=function(segs,a,b){
+  var raw=(segs||[]).map(function(s){
+      return {start:Math.max(a,s.start),end:Math.min(b,s.end)}})
+    .filter(function(s){return s.end>s.start+.02})
+    .sort(function(x,y){return x.start-y.start});
+  var merged=[];
+  raw.forEach(function(r){
+    var last=merged[merged.length-1];
+    if(last&&r.start<=last.end+.02)last.end=Math.max(last.end,r.end);
+    else merged.push({start:r.start,end:r.end});
+  });
+  var eff=(b-a)-merged.reduce(function(n,s){return n+(s.end-s.start)},0);
+  return eff>=.5?merged:[];
+};
+window.klAllSkipSegs=function(a,b){
+  var sil=window.klSilSkipSegs?klSilSkipSegs(a,b):[];
+  return klMergeSkipSegs(sil.concat(klRapikanSkipSegs(a,b)),a,b);
+};
+window.klRapikanFilterWords=function(cue,words,active){
+  if(!KL_RAP.on)return {words:words,active:active};
+  var strip=klRapCurrent().strip,kept=[];
+  words.forEach(function(w,i){if(!strip[cue+":"+i])kept.push(i)});
+  if(kept.length===words.length)return {words:words,active:active};
+  var act=-1;
+  if(active>=0&&kept.length){
+    var pos=kept.indexOf(active);
+    if(pos>=0)act=pos;
+    else{
+      var next=kept.filter(function(i){return i>active})[0];
+      act=next!=null?kept.indexOf(next):kept.length-1;
+    }
+  }
+  return {words:kept.map(function(i){return words[i]}),active:act};
+};
+KL_RAP.qaItem=function(){
+  var c=klRapCurrent(),seg=c.b-c.a;
+  if(!c.hasCaption)return {st:"ok",t:"Rapikan ucapan",
+    d:"belum ada caption di segmen ini untuk dianalisis"};
+  if(KL_RAP.on&&c.ranges.length)return {st:"ok",t:"Rapikan ucapan menyala",
+    d:c.checked+" potongan tercentang, hemat ±"+klRapFmt(c.total)+
+      " detik ("+klRapFmt(seg)+" → "+klRapFmt(seg-c.total)+" detik)"};
+  if(KL_RAP.on)return {st:"warn",t:"Rapikan ucapan menyala tapi kosong",
+    d:"tidak ada potongan tercentang di segmen ini"};
+  return {st:"ok",t:"Rapikan ucapan mati",
+    d:c.findings.length?c.findings.length+" temuan terdeteksi, tidak dipotong"
+      :"tidak ada filler/pengulangan terdeteksi"};
+};
+function klRapRenderSummary(c){
+  var box=$("rapikan-summary");if(!box)return;
+  var seg=c.b-c.a;
+  if(!c.hasCaption){
+    box.innerHTML='<div class="note" style="margin-top:12px"><b>Belum ada caption di segmen ini, jadi belum ada ucapan yang bisa dirapikan.</b> '+
+      'Jalankan <b>Auto caption dari suara video</b> atau tempel transkrip di panel 04, lalu temuan filler dan pengulangannya muncul di sini. KlipLabs tidak mengarang kata yang tidak terdengar.</div>';
+    return;
+  }
+  if(!c.findings.length){
+    box.innerHTML='<div class="note ok-note" style="margin-top:12px"><b>Tidak ada filler, pengulangan, atau dugaan retake yang terdeteksi di segmen ini.</b> '+
+      'Ucapanmu sudah rapi — durasi segmen tetap '+klRapFmt(seg)+' detik'+
+      (S.source==="demo"?' (mode demo, teks contoh)':'')+'.</div>';
+    return;
+  }
+  var srcKata=c.findings.filter(function(f){return f.src==="kata"}).length;
+  box.innerHTML='<div class="rap-sum"><b>'+c.findings.length+' temuan</b> di segmen '+
+    klRapStamp(c.a).replace("[","").replace("]","")+'–'+
+    klRapStamp(c.b).replace("[","").replace("]","")+' · <b>'+c.checked+
+    ' tercentang</b> · estimasi hemat <b>'+klRapFmt(c.total)+' detik</b> · durasi segmen '+
+    '<b>'+klRapFmt(seg)+' → '+klRapFmt(seg-c.total)+' detik</b>'+
+    (c.capped?' (dibatasi pengaman total maks 30% segmen)':'')+'<br>'+
+    '<span class="dim">Sumber timing: '+(srcKata===c.findings.length
+      ?'timestamp kata Whisper'
+      :srcKata?srcKata+' temuan timestamp kata, sisanya perkiraan dari timing baris'
+      :'perkiraan dari timing baris caption')+'. '+
+    (KL_RAP.on
+      ?'Toggle menyala: preview, export, dan batch melompati potongan tercentang, dan katanya hilang dari caption karaoke.'
+      :'Toggle mati: temuan hanya ditampilkan, preview dan export tidak berubah.')+
+    (S.source==="demo"?' Mode demo: teks contoh.':'')+'</span></div>';
+}
+function klRapRender(){
+  var list=$("rapikan-list");if(!list)return;
+  var c=klRapCurrent();
+  KL_RAP.sigShown=klRapSig();
+  klRapRenderSummary(c);
+  if(!c.hasCaption||!c.findings.length){list.innerHTML="";return}
+  list.innerHTML='<div class="rap-list">'+c.findings.map(function(f){
+    return '<label class="rap-item'+(f.checked?"":" off")+'" data-rap-row="'+esc(f.id)+'">'+
+      '<input type="checkbox" data-rap="'+esc(f.id)+'"'+(f.checked?" checked":"")+
+      ' aria-label="Potong '+esc(f.label.toLowerCase())+' '+esc(f.phrase)+'">'+
+      '<span class="tx"><span class="tm">'+klRapStamp(f.start)+'</span> '+
+      '<span class="ph">&ldquo;'+esc(f.phrase)+'&rdquo;</span>'+
+      '<span class="rap-badge '+f.type+'">'+esc(f.label)+'</span>'+
+      '<span class="meta">potong ±'+klRapFmt(f.dur)+' dtk · '+
+      (f.src==="kata"?"timestamp kata":"perkiraan dari timing baris")+
+      (f.type==="retake"?' · saran saja, cek dulu sebelum mencentang':'')+
+      (f.type==="ulang"?' · satu kata yang diulang yang dipotong':'')+
+      '</span></span></label>';
+  }).join("")+"</div>";
+  list.querySelectorAll("[data-rap]").forEach(function(cb){
+    cb.addEventListener("change",function(){
+      KL_RAP.overrides[cb.dataset.rap]=!!cb.checked;
+      KL_RAP.cache=null;
+      var row=list.querySelector('[data-rap-row="'+cb.dataset.rap+'"]');
+      if(row)row.classList.toggle("off",!cb.checked);
+      klRapRenderSummary(klRapCurrent());
+      if(window.KL_HOOK_QA)KL_HOOK_QA.refresh(true);
+    });
+  });
+}
+window.klRapikanReset=function(){
+  KL_RAP.overrides={};KL_RAP.cache=null;klRapRender();
+};
+(function klRapInit(){
+  var tg=$("rapikan-on");
+  if(tg){
+    tg.checked=!!KL_RAP.on;
+    tg.addEventListener("change",function(){
+      KL_RAP.on=!!tg.checked;KL_RAP.cache=null;
+      try{localStorage.setItem("kliplabs-rapikan-ucapan",KL_RAP.on?"1":"0")}catch(e){}
+      klRapRender();
+      if(window.KL_HOOK_QA)KL_HOOK_QA.refresh(true);
+      var c=klRapCurrent();
+      toast(KL_RAP.on
+        ?(c.ranges.length
+          ?"Rapikan ucapan menyala — "+c.checked+" potongan dilompati di preview & export, hemat ±"+klRapFmt(c.total)+" detik"
+          :"Rapikan ucapan menyala — belum ada potongan tercentang di segmen ini")
+        :"Rapikan ucapan mati — preview dan export kembali seperti semula");
+    });
+  }
+  var btn=$("btn-rapikan-analyze");
+  if(btn)btn.onclick=function(){
+    KL_RAP.cache=null;klRapRender();
+    if(window.KL_HOOK_QA)KL_HOOK_QA.refresh(true);
+    var c=klRapCurrent();
+    toast(!c.hasCaption
+      ?"Belum ada caption di segmen ini untuk dianalisis"
+      :c.findings.length
+        ?"Analisis ulang: "+c.findings.length+" temuan, "+c.checked+" tercentang, hemat ±"+klRapFmt(c.total)+" detik"
+        :"Analisis ulang: tidak ada filler atau pengulangan di segmen ini");
+  };
+  klRapRender();
+  /* analisis ter-update sendiri saat caption/trim berubah, pola yang
+     sama dengan skor momen + QA export */
+  setInterval(function(){
+    if(klRapSig()!==KL_RAP.sigShown)klRapRender();
+  },700);
+})();
 </script>
 <script>
 /* ================= konektor & auto posting + draf balas komentar =================
@@ -9502,6 +9937,7 @@ function klExportQaItems(score){
   else if(S.source==="file"&&(video.mozHasAudio===true||(video.audioTracks&&video.audioTracks.length>0)||video.webkitAudioDecodedByteCount>0))
     items.push({st:"ok",t:"Audio video terdeteksi",d:"track audio terbaca browser"});
   else items.push({st:"warn",t:"Audio tidak terverifikasi",d:"browser tidak bisa memastikan track audio video ini — dengarkan preview-nya"});
+  if(window.KL_RAPIKAN&&KL_RAPIKAN.qaItem)items.push(KL_RAPIKAN.qaItem());
   var lay=(typeof LAYOUTS!=="undefined")?LAYOUTS.filter(function(l){return l.id===S.layout})[0]:null;
   items.push({st:"ok",t:"Layout & preset caption terpilih",
     d:(lay?lay.nm:S.layout)+" · "+(S.style?S.style.nm:"preset bawaan")});
@@ -9542,7 +9978,8 @@ function klSig(){
   for(var i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;
   return [$("hook").value,seg.src,h,t.length,clipStart().toFixed(2),clipEnd().toFixed(2),
     S.source,S.fileReady?1:0,S.loadError?1:0,$("rights").checked?1:0,
-    (typeof AU!=="undefined"?AU.voName:""),S.layout,S.style?S.style.id:""].join("|");
+    (typeof AU!=="undefined"?AU.voName:""),S.layout,S.style?S.style.id:"",
+    (window.KL_RAPIKAN&&KL_RAPIKAN.sig)?KL_RAPIKAN.sig():""].join("|");
 }
 function klHookQaRefresh(force){
   var sig=klSig();
