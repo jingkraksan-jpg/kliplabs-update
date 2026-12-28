@@ -7,17 +7,17 @@
 <meta name="theme-color" content="#edf0f3">
 <link rel="icon" href="data:,">
 <title>KlipLabs — AI Video Clipper Versi Kita</title>
-<meta name="kliplabs-web-version" content="2026.12.27.1150">
+<meta name="kliplabs-web-version" content="2026.12.28.1150">
 <script>
 /* Penanda versi bundle web. APK KlipLabs membaca ini (window.KLIPLABS_WEB_VERSION
    atau meta di atas) untuk membandingkan bundle yang terpasang dengan yang
    terbaru, lalu mengunduh bundle web baru saja — tanpa install ulang APK.
    String versi sengaja bisa diurutkan apa adanya: YYYY.MM.DD.HHMM (WITA). */
-window.KLIPLABS_WEB_VERSION="2026.12.27.1150";
+window.KLIPLABS_WEB_VERSION="2026.12.28.1150";
 window.KLIPLABS_WEB_BUILD={
-  version:"2026.12.27.1150",
-  builtAt:"2026-12-27T11:50:00+08:00",
-  notes:"Panel baru Rapikan Ucapan (27 Des 2026): analisis caption cue di segmen terpilih mendeteksi filler bunyi Indonesia/Melayu/Inggris (eee, ee, emm, em, hmm, hm, eh, ah, oh eh, um, uh, er, erm, anu), pengulangan kata berurutan, dan dugaan retake frasa yang diulang persis (hanya saran, tidak tercentang otomatis karena berisiko); kata bermakna seperti jadi/kayak/like/gitu tidak dipotong otomatis. Tiap temuan tampil dengan timestamp, jenis, durasi potong, dan checkbox (filler+pengulangan tercentang default), ringkasan jumlah temuan + estimasi detik dihemat + durasi segmen sebelum/sesudah, tombol Analisis Ulang, dan keadaan kosong jujur bila belum ada caption atau tidak ada filler. Rentang potong memakai timestamp kata Whisper bila tersedia (dilabeli timestamp kata), selain itu perkiraan proporsional dari timing baris (dilabeli jujur), dengan pengaman maks 1,2 detik per potongan, total maks 30% durasi segmen, rentang tumpang tindih digabung, bantalan 80 ms di tepi, dan tidak menembus batas segmen. Toggle Potong filler saat preview & export default mati dan diingat di perangkat (localStorage); saat menyala preview melompati rentang tercentang, export tunggal dan batch Quick Process melompati rentang yang sama lewat mekanisme skip potong hening yang sudah ada (satu jalur klExportClip), dan kata yang dipotong hilang dari caption karaoke yang tampil/dirender; saat mati perilaku lama persis. Analisis ter-update sendiri saat caption/trim berubah, dan QA Cek sebelum export menyebut status rapikan ucapan tanpa mengubah gerbang hak. Panel baru Cover & Judul (26 Des 2026): cover/thumbnail A/B 3 varian orisinal 1080×1920 (A hook besar bawah + kotak sorot brand, B hook tengah outline tebal, C hook atas + strip bawah) dari frame saat ini/awal/tengah/akhir segmen, teks cover terpisah dari hook video (maks 60 karakter), watermark brand kit mengikuti toggle-nya, latar gradien brand berlabel jujur bila belum ada frame video, unduh terpilih atau semua sebagai JPG/PNG tanpa mengubah export video; plus Title Optimizer lokal: 5 judul siap posting maks 100 karakter dari hook + caption/transkrip segmen (Pertanyaan, Angka/Fakta hanya bila angka asli ada di sumber, Kontras, Peringatan, Janji hasil), hitungan karakter, skor transparan beralasan, label sumber, tombol Salin dan Pakai sebagai caption posting yang mengisi judul paket posting + caption Shorts Auto Upload yang sudah ada — perkiraan lokal dari teks, bukan jaminan viral, tanpa fakta/angka karangan. Perbaikan auto caption di Muse Space (bug screenshot 25 Des 2026 13:52 WITA): loader transformers.js kini berlapis — global yang sudah termuat, lalu dynamic import() seperti sebelumnya (jalur APK WebView tidak berubah), lalu cadangan fetch teks library dari jsDelivr yang diubah dari ESM menjadi script klasik window.__KL_TRANSFORMERS__ (blob URL, inline bila ditolak) karena tunnel Muse Space memblokir dynamic import() URL eksternal. Pesan gagal auto caption kini menyebut sebab sebenarnya per kategori (diblokir Space / jaringan / model / provider), error teknis mentah hanya di detail lipat Detail teknis, dan kategori Space menampilkan panduan bahwa auto caption jalan penuh di aplikasi KlipLabs APK lewat Perbarui Aplikasi plus tombol ke panelnya; caption manual/tempel transkrip tetap jalan di Space. Hook cold-open 3 detik (toggle diingat di perangkat, default menyala: hook tampil besar hanya di 3 detik pertama segmen dengan animasi pop di preview, export tunggal, dan batch lewat drawFrame yang sama, lalu hilang agar caption terbaca; mati berarti hook tampil sepanjang klip seperti hook biasa) + skor momen transparan beralasan di panel hook (0-100 dari caption segmen terpilih dan hook saat ini, breakdown 6 komponen yang jumlahnya sama dengan total, alasan konkret dan saran perbaikan, ter-update otomatis, dilabeli perkiraan lokal dari teks bukan jaminan viral) + generator 5 varian hook cold-open dari kalimat inti caption/hook sumber tanpa mengarang fakta atau angka baru (maks 60 karakter, ketuk untuk memakai) + kartu QA Cek sebelum export di panel export (video, hak, caption bukan demo, hook, skor, durasi, audio/voice-over jujur tidak terverifikasi bila browser tidak bisa memastikan, layout/preset) yang memperingatkan tanpa memblokir export melebihi syarat lama. Preset gaya caption orisinal (11 preset: Klasik Putih, Kuning Sorot, Neon Mint, Kotak Hitam, Outline Tebal, Pastel Lembut, Merah Energi, Minimal Bawah, Biru Tenang, Pink Cerah, Elegan Emas) dengan contoh mini Aa, ketuk untuk pakai, preset aktif ditandai dan diingat di perangkat (localStorage), mengatur warna teks, sorot karaoke per kata, kotak/latar caption, ketebalan/ukuran relatif font, dan outline/shadow/glow — satu jalur render drawFrame yang sama untuk preview, export tunggal, dan batch Quick Process. Brand kit tersimpan per channel: sampai 8 profil bernama (4 contoh awal Review Semua, Sportscenterltd, World of Moslem, Simple Tax Law yang bisa diedit, tidak terhubung ke akun mana pun), tambah/ubah/hapus profil, nama channel/teks watermark, warna aksen swatch + color picker, posisi watermark 4 sudut, ukuran kecil/sedang, toggle tampil di preview+export, profil aktif diingat di perangkat (localStorage, lokal saja), dan opsi sorot karaoke mengikuti warna brand (default mati). Watermark digambar di sudut terpilih tanpa menutupi caption. Library persisten My Videos / All Clips di perangkat (IndexedDB): metadata proyek tersimpan otomatis saat video dimuat dan saat export/batch selesai — nama file, durasi, ukuran, tanggal, thumbnail kecil, hook/caption, status, dan riwayat export per klip; hitungan nyata dari IndexedDB, meter penyimpanan dari navigator.storage.estimate, maks 100 entri (tertua dibuang), aksi muat ulang caption/hook ke editor, salin caption, hapus per item dan hapus semua dengan konfirmasi dua ketuk. File video TIDAK disimpan di Library (hanya metadata + thumbnail) supaya kuota HP aman — untuk render lagi, pilih file-nya lagi dari galeri. Karaoke highlight per kata di preview DAN export: kata yang sedang diucapkan menyala warna aksen gaya caption + skala halus, memakai timestamp kata Whisper bila transkripsi menyediakannya (Whisper di perangkat kini meminta timestamp per kata, ElevenLabs/OpenAI API juga), selain itu perkiraan proporsional dari timing baris — sumbernya dilabeli jujur di panel Caption, toggle sorot kata default menyala dan pilihannya diingat di perangkat. Auto caption Whisper otomatis + perapi cue, batch multi-klip, potong hening + loudness, panel konektor incl. Repliz, paste link rights-only, Auto Upload, proxy sesi, API key sesi saja, voice-over Melayu/Indonesia/Inggris, dan Perbarui Aplikasi tetap."
+  version:"2026.12.28.1150",
+  builtAt:"2026-12-28T11:50:00+08:00",
+  notes:"Panel baru Podcast 2 Pembicara (28 Des 2026): toggle Mode Podcast 2 Pembicara default mati dan diingat di perangkat (localStorage) beserta nama Pembicara A/B (maks 24 karakter) dan slider fokus X/Y terpisah per pembicara (default A 30%/50%, B 70%/50%); mati berarti perilaku layout lama persis. Menyala, frame 9:16 dibagi dua pane bertumpuk (atas A, bawah B) dari video sumber yang sama dengan garis pemisah tipis, mengambil alih layout lama selama menyala dan kembali saat dimatikan, lewat jalur drawFrame yang sama untuk preview, export tunggal, batch Quick Process, dan cover. Penanda giliran bicara dari cue caption segmen terpilih: tiap cue tampil dengan timestamp [mm:ss] dan tombol A/B/belum ditandai, saran otomatis yang bisa diubah dari awalan label (A:, B:, Pembicara 1:/2:, nama pembicara diikuti titik dua) atau usulan bergantian hanya bila jeda antar-cue minimal 0,8 detik dan cue sebelumnya sudah ditandai — dilabeli saran otomatis, periksa lagi, bukan diarisasi AI sungguhan; tombol Tandai Bergantian A/B dan Reset Tanda, ringkasan jumlah cue + total detik per pembicara + yang belum ditandai, daftar ter-update sendiri saat caption/trim berubah dan tanda pilihanmu tidak hilang selama cue-nya sama (dicocokkan dari waktu mulai + teks). Sorot pembicara aktif mengikuti cue yang sedang tampil: pane aktif berbingkai aksen warna brand kit aktif + label nama di sudut pane dekat garis pemisah, pane lain diredupkan sekitar 25% dengan label nama tetap tampil lebih redup, transisi halus sekitar 150 ms; cue belum ditandai atau tidak ada cue berarti kedua pane normal tanpa redup. Caption karaoke, hook cold-open, dan watermark brand tetap tampil di atas split. Face-tracking otomatis multi-wajah dan punch-in pada pane split belum ada — fokus manual per pembicara yang dipakai (bila keyframe wajah tersedia dari jalur lain, pane aktif mengikutinya); QA Cek sebelum export menyebut status podcast (kuning bila ada cue belum ditandai, hijau bila semua tertandai, netral bila mati) tanpa memblokir export melebihi gerbang hak lama. Belum ada caption berarti penanda giliran menunggu caption dulu, tapi toggle dan slider fokus tetap bisa diatur dan split tetap tampil. Trend Radar diperbarui dari riset 28 Des 2026 (Volume diukur 27 Des: 719 post TikTok 1–26 Des; TrendRundown Reels 27 Des; OpusClip diperbarui 23 Des; ShortsDNA Des 2026; TikTok Recap 22 Des–6 Jan; Isra Mi'raj 5 Jan 2027 per KHGT/SKB; deadline pajak estimasi AS 15 Jan 2027): format teratas diganti jadi Pin timeless advice to a dated window, Wordless/silent looping demo, Flash finished first (hasil dalam 1,5 detik), Say exactly this, Speak to both sides, Countdown best-for-last, Recap/I haven't done much (hijack 48–72 jam, Recap s.d. 6 Jan), dan First look tempat baru; format Volume 3 Des dipertahankan di bawahnya (Nobody Tells You kini 8,7×). Hook siap pakai 8 channel hanya skor ≥60, satu format uji minggu ini (jendela bertanggal), durasi 6 detik loop / 11–18 / 25–45 dengan nilai di kalimat kedua dan jaga detik 4–10. Panel baru Rapikan Ucapan (27 Des 2026): analisis caption cue di segmen terpilih mendeteksi filler bunyi Indonesia/Melayu/Inggris (eee, ee, emm, em, hmm, hm, eh, ah, oh eh, um, uh, er, erm, anu), pengulangan kata berurutan, dan dugaan retake frasa yang diulang persis (hanya saran, tidak tercentang otomatis karena berisiko); kata bermakna seperti jadi/kayak/like/gitu tidak dipotong otomatis. Tiap temuan tampil dengan timestamp, jenis, durasi potong, dan checkbox (filler+pengulangan tercentang default), ringkasan jumlah temuan + estimasi detik dihemat + durasi segmen sebelum/sesudah, tombol Analisis Ulang, dan keadaan kosong jujur bila belum ada caption atau tidak ada filler. Rentang potong memakai timestamp kata Whisper bila tersedia (dilabeli timestamp kata), selain itu perkiraan proporsional dari timing baris (dilabeli jujur), dengan pengaman maks 1,2 detik per potongan, total maks 30% durasi segmen, rentang tumpang tindih digabung, bantalan 80 ms di tepi, dan tidak menembus batas segmen. Toggle Potong filler saat preview & export default mati dan diingat di perangkat (localStorage); saat menyala preview melompati rentang tercentang, export tunggal dan batch Quick Process melompati rentang yang sama lewat mekanisme skip potong hening yang sudah ada (satu jalur klExportClip), dan kata yang dipotong hilang dari caption karaoke yang tampil/dirender; saat mati perilaku lama persis. Analisis ter-update sendiri saat caption/trim berubah, dan QA Cek sebelum export menyebut status rapikan ucapan tanpa mengubah gerbang hak. Panel baru Cover & Judul (26 Des 2026): cover/thumbnail A/B 3 varian orisinal 1080×1920 (A hook besar bawah + kotak sorot brand, B hook tengah outline tebal, C hook atas + strip bawah) dari frame saat ini/awal/tengah/akhir segmen, teks cover terpisah dari hook video (maks 60 karakter), watermark brand kit mengikuti toggle-nya, latar gradien brand berlabel jujur bila belum ada frame video, unduh terpilih atau semua sebagai JPG/PNG tanpa mengubah export video; plus Title Optimizer lokal: 5 judul siap posting maks 100 karakter dari hook + caption/transkrip segmen (Pertanyaan, Angka/Fakta hanya bila angka asli ada di sumber, Kontras, Peringatan, Janji hasil), hitungan karakter, skor transparan beralasan, label sumber, tombol Salin dan Pakai sebagai caption posting yang mengisi judul paket posting + caption Shorts Auto Upload yang sudah ada — perkiraan lokal dari teks, bukan jaminan viral, tanpa fakta/angka karangan. Perbaikan auto caption di Muse Space (bug screenshot 25 Des 2026 13:52 WITA): loader transformers.js kini berlapis — global yang sudah termuat, lalu dynamic import() seperti sebelumnya (jalur APK WebView tidak berubah), lalu cadangan fetch teks library dari jsDelivr yang diubah dari ESM menjadi script klasik window.__KL_TRANSFORMERS__ (blob URL, inline bila ditolak) karena tunnel Muse Space memblokir dynamic import() URL eksternal. Pesan gagal auto caption kini menyebut sebab sebenarnya per kategori (diblokir Space / jaringan / model / provider), error teknis mentah hanya di detail lipat Detail teknis, dan kategori Space menampilkan panduan bahwa auto caption jalan penuh di aplikasi KlipLabs APK lewat Perbarui Aplikasi plus tombol ke panelnya; caption manual/tempel transkrip tetap jalan di Space. Hook cold-open 3 detik (toggle diingat di perangkat, default menyala: hook tampil besar hanya di 3 detik pertama segmen dengan animasi pop di preview, export tunggal, dan batch lewat drawFrame yang sama, lalu hilang agar caption terbaca; mati berarti hook tampil sepanjang klip seperti hook biasa) + skor momen transparan beralasan di panel hook (0-100 dari caption segmen terpilih dan hook saat ini, breakdown 6 komponen yang jumlahnya sama dengan total, alasan konkret dan saran perbaikan, ter-update otomatis, dilabeli perkiraan lokal dari teks bukan jaminan viral) + generator 5 varian hook cold-open dari kalimat inti caption/hook sumber tanpa mengarang fakta atau angka baru (maks 60 karakter, ketuk untuk memakai) + kartu QA Cek sebelum export di panel export (video, hak, caption bukan demo, hook, skor, durasi, audio/voice-over jujur tidak terverifikasi bila browser tidak bisa memastikan, layout/preset) yang memperingatkan tanpa memblokir export melebihi syarat lama. Preset gaya caption orisinal (11 preset: Klasik Putih, Kuning Sorot, Neon Mint, Kotak Hitam, Outline Tebal, Pastel Lembut, Merah Energi, Minimal Bawah, Biru Tenang, Pink Cerah, Elegan Emas) dengan contoh mini Aa, ketuk untuk pakai, preset aktif ditandai dan diingat di perangkat (localStorage), mengatur warna teks, sorot karaoke per kata, kotak/latar caption, ketebalan/ukuran relatif font, dan outline/shadow/glow — satu jalur render drawFrame yang sama untuk preview, export tunggal, dan batch Quick Process. Brand kit tersimpan per channel: sampai 8 profil bernama (4 contoh awal Review Semua, Sportscenterltd, World of Moslem, Simple Tax Law yang bisa diedit, tidak terhubung ke akun mana pun), tambah/ubah/hapus profil, nama channel/teks watermark, warna aksen swatch + color picker, posisi watermark 4 sudut, ukuran kecil/sedang, toggle tampil di preview+export, profil aktif diingat di perangkat (localStorage, lokal saja), dan opsi sorot karaoke mengikuti warna brand (default mati). Watermark digambar di sudut terpilih tanpa menutupi caption. Library persisten My Videos / All Clips di perangkat (IndexedDB): metadata proyek tersimpan otomatis saat video dimuat dan saat export/batch selesai — nama file, durasi, ukuran, tanggal, thumbnail kecil, hook/caption, status, dan riwayat export per klip; hitungan nyata dari IndexedDB, meter penyimpanan dari navigator.storage.estimate, maks 100 entri (tertua dibuang), aksi muat ulang caption/hook ke editor, salin caption, hapus per item dan hapus semua dengan konfirmasi dua ketuk. File video TIDAK disimpan di Library (hanya metadata + thumbnail) supaya kuota HP aman — untuk render lagi, pilih file-nya lagi dari galeri. Karaoke highlight per kata di preview DAN export: kata yang sedang diucapkan menyala warna aksen gaya caption + skala halus, memakai timestamp kata Whisper bila transkripsi menyediakannya (Whisper di perangkat kini meminta timestamp per kata, ElevenLabs/OpenAI API juga), selain itu perkiraan proporsional dari timing baris — sumbernya dilabeli jujur di panel Caption, toggle sorot kata default menyala dan pilihannya diingat di perangkat. Auto caption Whisper otomatis + perapi cue, batch multi-klip, potong hening + loudness, panel konektor incl. Repliz, paste link rights-only, Auto Upload, proxy sesi, API key sesi saja, voice-over Melayu/Indonesia/Inggris, dan Perbarui Aplikasi tetap."
 };
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -560,7 +560,7 @@ nav.bottom button.on .nl{display:inline}
 #autocap-pill .tx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 #autocap-pill button{flex:none;border:0;border-radius:999px;background:#ffd21f;color:#191400;font-weight:900;padding:9px 14px;min-height:38px;cursor:pointer;font:inherit}
 
-/* Trend Radar 21 Des 2026 */
+/* Trend Radar 28 Des 2026 */
 .trend .mult{color:#8a6d00}
 .hookout .lang{color:#8a6d00}
 .src-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
@@ -675,6 +675,28 @@ nav.bottom button.on .nl{display:inline}
 .rap-badge.ulang{background:#dcf5e8;color:#0b5c35}
 .rap-badge.retake{background:#ffe1e1;color:#8a1f1f}
 .rap-item.off{opacity:.55}
+
+/* podcast 2 pembicara: split + penanda giliran (28 Des 2026) */
+.pod-names{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pod-names>*{min-width:0}
+.pod-focus{display:grid;grid-template-columns:1fr 1fr;gap:2px 18px}
+.pod-focus>*{min-width:0}
+.pod-focus .pod-who{grid-column:1/-1;font-size:12px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:var(--dim);margin-top:10px}
+@media(max-width:380px){.pod-names{grid-template-columns:1fr}}
+.pod-sum{border:1px solid var(--line);border-radius:18px;padding:13px 15px;background:#fbfcfd;margin-top:12px;font-size:13.5px;line-height:1.55;overflow-wrap:anywhere}
+.pod-sum b{color:var(--ink)}
+.pod-list{display:grid;gap:7px;margin-top:11px}
+.pod-item{display:flex;gap:10px;align-items:center;background:#f4f6f8;border-radius:14px;padding:9px 11px;min-height:56px;min-width:0}
+.pod-item.on{background:#fff8db;box-shadow:inset 0 0 0 1px var(--y2)}
+.pod-item .tx{flex:1;min-width:0;overflow-wrap:anywhere}
+.pod-item .tm{font-family:var(--mono);font-size:11.5px;font-weight:600;color:#8a6d00;white-space:nowrap}
+.pod-item .ph{font-size:13.5px;font-weight:600;line-height:1.45}
+.pod-badge{display:inline-block;border-radius:999px;padding:2px 9px;font-size:10.5px;font-weight:900;letter-spacing:.03em;text-transform:uppercase;vertical-align:1px;margin-left:6px;background:#fff0bf;color:#6b5600;white-space:normal}
+.pod-seg{display:flex;flex:none;background:#e8edf0;border-radius:999px;padding:3px;gap:2px}
+.pod-seg button{border:0;background:transparent;color:var(--mut);border-radius:999px;min-width:42px;min-height:44px;padding:6px 10px;font-weight:900;font-size:13px}
+.pod-seg button.on{background:#121417;color:#fff}
+.pod-seg button.on.saran{background:#8a6d00}
+@media(max-width:430px){.pod-item{align-items:flex-start;flex-wrap:wrap}.pod-seg{margin-left:auto}}
 </style>
 </head>
 <body>
@@ -1182,6 +1204,40 @@ nav.bottom button.on .nl{display:inline}
         <div id="rapikan-summary" aria-live="polite"></div>
         <div id="rapikan-list" aria-live="polite"></div>
         <p class="tiny dim" style="margin-top:11px">Pengaman potongan: tiap potongan maksimal 1,2 detik, total maksimal 30% durasi segmen, rentang yang tumpang tindih digabung, disisakan bantalan 80&nbsp;ms di tepi supaya kata tetangga tidak ikut terpotong, dan potongan tidak menembus batas segmen. Rentangnya memakai timestamp kata Whisper bila tersedia; selain itu perkiraan proporsional dari timing baris caption — sumbernya dilabeli di tiap temuan. Voice over file tetap berjalan terus, jadi bila VO aktif sinkronnya bergeser sebesar potongan yang dilompati.</p>
+      </div>
+
+      <div class="panel" id="podcast-panel">
+        <div class="panel-head"><span class="no">P2</span><h2>Podcast 2 Pembicara</h2><span class="sub">split atas/bawah + sorot yang bicara</span></div>
+        <p class="small mut" style="margin-top:0">Untuk klip obrolan dua orang: frame 9:16 dibagi dua pane bertumpuk — <b>atas Pembicara A, bawah Pembicara B</b> — masing-masing crop dari video sumber yang sama dengan titik fokusnya sendiri. Pane pembicara yang sedang bicara (menurut penanda giliran di bawah) diberi bingkai aksen dan label nama, pane satunya sedikit diredupkan. Caption karaoke, hook cold-open, dan watermark brand tetap tampil di atas split seperti biasa.</p>
+        <label class="switchrow"><span class="tx"><b>Mode Podcast 2 Pembicara</b><span>Menyala: split dua pane mengambil alih layout panel 02 selama mode ini menyala, di preview, export tunggal, dan batch — layout lamamu kembali persis saat dimatikan. Mati (default): perilaku lama persis, tidak ada perubahan render. Pilihan, nama, dan fokus diingat di perangkat ini.</span></span>
+          <span class="sw"><input type="checkbox" id="podcast-on" aria-label="Mode Podcast 2 Pembicara"><i></i></span></label>
+        <div class="pod-names mt">
+          <div><label class="f" for="pod-name-a">Nama pembicara A (pane atas)</label>
+            <input type="text" id="pod-name-a" maxlength="24" value="Pembicara A" autocomplete="off"></div>
+          <div><label class="f" for="pod-name-b">Nama pembicara B (pane bawah)</label>
+            <input type="text" id="pod-name-b" maxlength="24" value="Pembicara B" autocomplete="off"></div>
+        </div>
+        <div class="pod-focus">
+          <div class="pod-who">Fokus crop pembicara A</div>
+          <div class="slider"><div class="top"><b>Fokus A X</b><span class="val" id="v-pod-fxa">30%</span></div>
+            <input type="range" id="pod-fxa" min="0" max="100" value="30" aria-label="Fokus pembicara A sumbu X"></div>
+          <div class="slider"><div class="top"><b>Fokus A Y</b><span class="val" id="v-pod-fya">50%</span></div>
+            <input type="range" id="pod-fya" min="0" max="100" value="50" aria-label="Fokus pembicara A sumbu Y"></div>
+          <div class="pod-who">Fokus crop pembicara B</div>
+          <div class="slider"><div class="top"><b>Fokus B X</b><span class="val" id="v-pod-fxb">70%</span></div>
+            <input type="range" id="pod-fxb" min="0" max="100" value="70" aria-label="Fokus pembicara B sumbu X"></div>
+          <div class="slider"><div class="top"><b>Fokus B Y</b><span class="val" id="v-pod-fyb">50%</span></div>
+            <input type="range" id="pod-fyb" min="0" max="100" value="50" aria-label="Fokus pembicara B sumbu Y"></div>
+        </div>
+        <p class="tiny dim" style="margin-top:9px">Geser fokus sampai wajah tiap pembicara pas di pane-nya; zoom crop panel 02 tetap berlaku untuk kedua pane. Jujur soal batasnya: penandaan giliran di bawah adalah <b>manual plus saran bergantian</b>, bukan diarisasi AI otomatis penuh, dan <b>face-tracking otomatis multi-wajah belum ada</b> — fokus manual per pembicara yang dipakai, dan punch-in tidak diterapkan pada pane split.</p>
+        <label class="f mt">Penanda giliran bicara <span class="dim">(dari caption segmen terpilih)</span></label>
+        <div class="row" style="margin-top:2px">
+          <button class="btn sm" id="btn-pod-alt" style="min-height:46px">Tandai Bergantian A/B</button>
+          <button class="btn sm ghost" id="btn-pod-reset" style="min-height:46px">Reset Tanda</button>
+          <span class="tiny dim" style="align-self:center">Daftar ter-update sendiri saat caption atau trim berubah; tandamu tidak hilang selama cue-nya sama.</span>
+        </div>
+        <div id="podcast-summary" aria-live="polite"></div>
+        <div id="podcast-list" aria-live="polite"></div>
       </div>
 
       <div class="panel" id="brandkit-panel">
@@ -1819,56 +1875,53 @@ nav.bottom button.on .nl{display:inline}
 <!-- ================= TREN ================= -->
 <section class="tab" id="tab-tren">
   <div class="head">
-    <p class="kicker">Trend Radar · riset 21 Desember 2026</p>
-    <h1>Minggu terakhir 2026: <span class="hl">wrapped, styling, hasil duluan</span></h1>
-    <p class="lead">Perubahan material minggu ini bukan peringkat baru di TikTok — SocialPilot edisi Desember 2026 tidak mengonfirmasi perubahan peringkat TikTok — melainkan jendela musiman akhir tahun dan cara mengemasnya: format <b>Leaving Behind / 2026 Wrapped</b> yang harus dipakai sebelum 31 Desember, <b>Wearing vs Styling</b> 11–13 detik, dan hook <b>result-first</b> yang menunjukkan hasil dalam 0,8–1,5 detik pertama. Enam format Volume terkuat (POV, Before/After, Day N, If You Know This, Ranking, Under Price) tetap dipertahankan di bawahnya, lengkap dengan kelipatan jangkauannya.</p>
+    <p class="kicker">Trend Radar · riset 28 Desember 2026</p>
+    <h1>Jendela bertanggal menang: <span class="hl">5 Jan, 6 Jan, 15 Jan</span></h1>
+    <p class="lead">Perubahan material minggu ini: nasihat yang biasanya abadi sekarang harus <b>ditempel ke jendela tanggal yang nyata</b>. Volume (diukur 27 Des, 719 post TikTok 1–26 Des yang mengalahkan jangkauan biasanya) menaruh <b>“pin timeless advice to a dated window”</b> di puncak niche faith/spirituality dan <b>“say exactly this on the scary call”</b> di money — sampelnya kecil, jadi angkanya alasan untuk menguji, bukan janji. Di sisi visual, <b>demo tanpa suara dengan payoff disebut di hook</b> dan <b>hasil jadi yang di-flash di detik pertama</b> mengalahkan pembuka bicara panjang. Jendela musimanmu konkret: <b>Isra Mi'raj 5 Januari</b> (27 Rajab, KHGT/SKB — tanggal Hijriah tetap perkiraan/isbat), <b>TikTok Recap tutup 6 Januari</b>, dan <b>deadline pajak estimasi AS 15 Januari</b> untuk Simple Tax Law. Wrapped/Leaving Behind masih hidup, tapi puncaknya sekarang dan umurnya 48–72 jam.</p>
     <div class="row mt">
-      <span class="pill"><span class="dot"></span>Riset: 21 Des 2026</span>
-      <span class="pill hot">Jendela Wrapped tutup 31 Des</span>
+      <span class="pill"><span class="dot"></span>Riset: 28 Des 2026</span>
+      <span class="pill hot">Hijack musiman: 48–72 jam</span>
       <button class="btn sm" id="btn-refresh-trend">Perbarui Tren</button>
     </div>
     <div class="src-list" aria-label="Sumber riset">
-      <span><b>Volume</b> via vanpelt.studio · 3 Des 2026</span>
-      <span><b>Hook Studio</b> · 15 Des 2026</span>
-      <span><b>New Engen</b> Instagram Trends · diperbarui 18 Des 2026</span>
-      <span><b>SocialPilot</b> · Des 2026 (peringkat TikTok belum terkonfirmasi berubah)</span>
-      <span><b>WK Media Indonesia</b> · 9–11 Des 2026</span>
+      <span><b>Volume</b> tryvolume.app · diukur 27 Des 2026 (post 1–26 Des)</span>
+      <span><b>TrendRundown</b> Reels · 27 Des 2026</span>
+      <span><b>OpusClip</b> hook dataset · diperbarui 23 Des 2026</span>
+      <span><b>ShortsDNA</b> · Des 2026</span>
+      <span><b>Later</b> Reels · 25 Des 2026</span>
+      <span><b>TikTok Recap</b> 22 Des–6 Jan (pengumuman 17 Des)</span>
+      <span><b>Isra Mi'raj 5 Jan</b> · KHGT/SKB, perkiraan</span>
+      <span><b>IRS 15 Jan 2027</b> · Form 1040-ES</span>
     </div>
     <div class="note mt" id="trend-refresh-note" style="display:none"></div>
   </div>
 
   <div class="trend-grid" id="trend-grid"></div>
-  <p class="tiny dim" style="margin-top:10px">Kartu 1–6 adalah temuan riset 21 Desember; kartu berikutnya adalah format Volume 3 Desember yang dipertahankan, dan hanya kartu Volume itu yang punya kelipatan jangkauan terbitan. Tren musiman sengaja tidak saya beri angka kelipatan, karena sumbernya memang tidak menerbitkannya.</p>
+  <p class="tiny dim" style="margin-top:10px">Kartu 1–8 adalah temuan riset 28 Desember; kartu berikutnya adalah format Volume 3 Desember yang dipertahankan dan hanya kartu itu yang membawa kelipatan jangkauan terbitannya. Format baru Volume 27 Des berasal dari sampel kecil per niche (mis. 4–8 akun) — cukup untuk diuji di akunmu, tidak cukup untuk dijanjikan.</p>
 
   <div class="bigcard mint" style="margin-top:18px">
-    <h2>Uji minggu ini — dua eksperimen saja</h2>
-    <div class="grid2 mt">
-      <div style="background:rgba(255,255,255,.75);border-radius:20px;padding:16px">
-        <b>1 · Wearing vs Styling, 11–13 detik</b>
-        <p class="small" style="margin:6px 0 0;color:#14532d">Satu item yang sama: dipakai polos dulu, lalu potong tepat di beat ke versi yang sudah ditata. Paling pas untuk mukena/gamis dan barang Review Semua. Aturan design-lock tidak berubah — motif, warna, dan detailnya harus persis listing, yang berubah hanya penataannya.</p>
-      </div>
-      <div style="background:rgba(255,255,255,.75);border-radius:20px;padding:16px">
-        <b>2 · Leaving-Behind + kembaran carousel</b>
-        <p class="small" style="margin:6px 0 0;color:#14532d">“3 hal yang kutinggalkan di 2026” sebagai video pendek untuk jangkauan, lalu isi yang sama jadi carousel Wrapped untuk save dan share. Terbitkan sebelum 31 Desember; jendela hijack tren musiman seperti ini biasanya hanya 48–72 jam setelah puncaknya.</p>
-      </div>
+    <h2>Uji minggu ini — satu format saja</h2>
+    <div style="background:rgba(255,255,255,.75);border-radius:20px;padding:16px;margin-top:14px">
+      <b>Pin timeless advice to a dated window</b>
+      <p class="small" style="margin:6px 0 0;color:#14532d">Ambil satu nasihat yang sudah kamu punya, tempel ke tanggal nyata terdekat, dan sebut sisa harinya di hook: kajian → “8 hari ke Isra Mi'raj, perbaiki 1 salat dulu” (dalil terverifikasi, tanpa klaim amalan khusus 27 Rajab); Simple Tax Law → “18 days left: January 15” (education only); Airdropmania → sisa hari ke deadline resmi garapan gratis; Review Semua/GO → sisa hari voucher atau promo yang benar-benar terlihat di listing/GO hari itu. Satu tanggal, satu tindakan, payoff di kalimat kedua — jangan tunggu detik ke-10.</p>
     </div>
-    <p class="small" style="margin:14px 0 0;color:#14532d">Nilai hasilnya dari angka akunmu sendiri setelah 48 jam — retensi, save, dan share — bukan dari views yang diklaim orang lain.</p>
+    <p class="small" style="margin:14px 0 0;color:#14532d">Nilai hasilnya dari angka akunmu sendiri setelah 48 jam — retensi detik 4–10, save, dan share — bukan dari views yang diklaim orang lain. Recap/Leaving Behind boleh menyusul sebelum 31 Des–6 Jan, tapi itu hijack musiman 48–72 jam, bukan eksperimen utamanya.</p>
   </div>
 
   <div class="panel" style="margin-top:18px">
     <div class="panel-head"><span class="no">★</span><h2>Hook siap pakai minggu ini</h2><span class="sub">hanya yang skornya ≥60</span></div>
-    <p class="small mut" style="margin-bottom:14px">Skornya penilaian editor dari riset 21 Desember, bukan janji viral. Bagian dalam kurung siku wajib kamu ganti dengan data nyata — harga listing hari itu, hari ke-berapa yang sebenarnya — sebelum posting.</p>
+    <p class="small mut" style="margin-bottom:14px">Skornya penilaian editor dari riset 28 Desember (kriteria skor-hook: kejutan, kejelasan, celah penasaran, angka, teks layar), bukan janji viral. Di bawah 60 tidak masuk daftar ini. Bagian dalam kurung siku wajib kamu ganti dengan data nyata — harga listing hari itu, hari ke-berapa yang sebenarnya — sebelum posting.</p>
     <div class="ready-grid" id="ready-hooks"></div>
   </div>
 
   <div class="panel" style="margin-top:18px">
-    <div class="panel-head"><span class="no">◷</span><h2>Durasi dan audio</h2><span class="sub">riset 21 Des 2026</span></div>
+    <div class="panel-head"><span class="no">◷</span><h2>Durasi dan audio</h2><span class="sub">riset 28 Des 2026</span></div>
     <div class="dur3">
-      <div class="rose"><span class="d">11–18 dtk</span><b>Styling &amp; punchline</b><p>Wearing vs Styling cukup 11–13 detik; expectation vs reality boleh sampai 18. Lebih panjang dari itu, punchline-nya kehilangan tenaga.</p></div>
-      <div class="sky"><span class="d">15–35 dtk</span><b>Satu tips</b><p>Satu ide, satu bukti, satu CTA. Ide kedua jadi klip berikutnya, bukan diselipkan di akhir.</p></div>
-      <div class="sand"><span class="d">25–45 dtk</span><b>Explainer</b><p>Pajak, kajian, dan garapan yang butuh langkah. Thesis line tetap di atas layar supaya penonton yang masuk di tengah tetap paham.</p></div>
+      <div class="rose"><span class="d">6 dtk loop</span><b>Demo tanpa suara</b><p>Visual loop senyap, payoff disebut di teks hook, penjelasan lengkapnya di caption posting. Untuk produk, makanan GO, dan hack yang terlihat sendiri — caption karaoke tidak wajib bila tidak ada suara.</p></div>
+      <div class="sky"><span class="d">11–18 dtk</span><b>Flash hasil + styling</b><p>Hasil jadi tampil dalam 1,5 detik pertama, baru prosesnya. Wearing vs Styling tetap 11–13 detik; lebih panjang, punchline-nya melemah.</p></div>
+      <div class="sand"><span class="d">25–45 dtk</span><b>Explainer bertanggal</b><p>Pajak, kajian, garapan: 10–11 kata pertama dalam 3 detik, nilai pertama sudah di kalimat kedua, dan jaga detik 4–10 — di situlah penonton yang sudah tertangkap hook paling banyak pergi. Thesis line menetap di atas, karaoke kata di bawahnya.</p></div>
     </div>
-    <div class="note mt"><b>Audio:</b> untuk akun monetisasi dan affiliate, pakai audio original atau yang berlisensi platform saja. Lagu tren berhak cipta bisa membuat klip affiliate dibisukan atau kehilangan komisi — beat cut-nya tetap bisa kamu buat dari suara dan jeda bicaramu sendiri.</div>
+    <div class="note mt"><b>Caption &amp; audio:</b> teks layar 5–6 kata yang tidak mengulang caption posting; kata kunci pencarian diucapkan sekaligus ditulis. Untuk akun monetisasi/affiliate pakai audio original atau berlisensi platform saja — lagu transisi Tahun Baru yang sedang naik belum tentu tersedia untuk akun bisnis, cek halaman audionya di aplikasi sebelum merekam.</div>
   </div>
 
   <div class="rule3" style="margin-top:14px" aria-label="Aturan yang tidak berubah">
@@ -1878,7 +1931,7 @@ nav.bottom button.on .nl{display:inline}
   </div>
 
   <div class="panel" style="margin-top:18px">
-    <div class="panel-head"><span class="no">✦</span><h2>Generator Hook Tren</h2><span class="sub" id="hookgen-format">Things I'm Leaving Behind in 2026 · sebelum 31 Des</span></div>
+    <div class="panel-head"><span class="no">✦</span><h2>Generator Hook Tren</h2><span class="sub" id="hookgen-format">Pin advice to a dated window · sisa hari nyata</span></div>
     <div class="grid3">
       <div><label class="f" for="hg-topic">Topik / situasi</label><input type="text" id="hg-topic" placeholder="mis. situasi yang dialami penontonmu"></div>
       <div><label class="f" for="hg-detail">Angka / detail spesifik</label><input type="text" id="hg-detail" placeholder="angka nyata dari videomu"></div>
@@ -2449,13 +2502,244 @@ function wrap(c,text,maxW){
     if(c.measureText(t).width>maxW&&line){lines.push(line);line=w}else line=t});
   if(line)lines.push(line);return lines;
 }
-function drawLayout(c,W,H){
+/* ================= podcast 2 pembicara (28 Des 2026) =================
+   Split dua pane bertumpuk (atas A, bawah B) + sorot pembicara aktif
+   mengikuti penanda giliran cue caption. Toggle default mati; mati =
+   perilaku layout lama persis. Pilihan toggle + nama + fokus adalah
+   preferensi non-rahasia di perangkat ini (localStorage), pola yang
+   sama dengan rapikan ucapan / brand kit. Penandaan giliran manual +
+   saran bergantian yang jujur — bukan diarisasi AI otomatis penuh, dan
+   face-tracking multi-wajah otomatis belum ada (fokus manual per
+   pembicara; bila keyframe wajah tersedia dari jalur lain, pane aktif
+   boleh mengikutinya). Punch-in tidak diterapkan pada pane split.
+   Satu jalur drawFrame untuk preview, export tunggal, batch, cover. */
+var KL_POD_KEY="kliplabs-podcast2";
+var KL_POD={on:false,nameA:"Pembicara A",nameB:"Pembicara B",
+  fxA:30,fyA:50,fxB:70,fyB:50,marks:{},marksVer:0,
+  cacheKey:"",cache:null,sigShown:"",activeShown:"__",
+  hl:{a:0,b:0,wall:0,snap:true}};
+(function(){
+  try{
+    var raw=JSON.parse(localStorage.getItem(KL_POD_KEY)||"null");
+    if(raw&&typeof raw==="object"){
+      KL_POD.on=raw.on===true;
+      if(typeof raw.nameA==="string")KL_POD.nameA=raw.nameA.slice(0,24);
+      if(typeof raw.nameB==="string")KL_POD.nameB=raw.nameB.slice(0,24);
+      ["fxA","fyA","fxB","fyB"].forEach(function(k){
+        var v=+raw[k];if(isFinite(v))KL_POD[k]=clamp(Math.round(v),0,100)});
+    }
+  }catch(e){}
+})();
+window.KL_PODCAST=KL_POD;
+function klPodSave(){
+  try{localStorage.setItem(KL_POD_KEY,JSON.stringify({
+    on:!!KL_POD.on,nameA:KL_POD.nameA,nameB:KL_POD.nameB,
+    fxA:KL_POD.fxA,fyA:KL_POD.fyA,fxB:KL_POD.fxB,fyB:KL_POD.fyB}))}catch(e){}
+}
+function klPodName(who){
+  var n=String(who==="B"?KL_POD.nameB:KL_POD.nameA).trim().slice(0,24);
+  return n||(who==="B"?"Pembicara B":"Pembicara A");
+}
+function klPodStamp(t){
+  t=Math.max(0,t||0);var m=Math.floor(t/60),s=Math.floor(t%60);
+  return "["+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")+"]";
+}
+function klPodFmt(x){return x.toFixed(1).replace(".",",")}
+/* cue caption segmen terpilih. Transkrip: cue yang tumpang tindih
+   dengan trim. Caption manual/demo: satu baris sepanjang segmen.
+   Belum ada caption: daftar kosong (keadaan kosong jujur di panel). */
+function klPodCuesIn(a,b){
+  if(S.captionMode==="transcript"&&S.cues&&S.cues.length&&typeof klCueTimes==="function"){
+    return klCueTimes().map(function(c,i){
+      return {cue:i,start:c.start,end:c.end,text:c.text};
+    }).filter(function(c){return c.end>a&&c.start<b});
+  }
+  if(S.captionMode==="none")return [];
+  var el=$("caption"),text=el?el.value.trim():"";
+  if(!text)return [];
+  return [{cue:-1,start:a,end:b,text:text}];
+}
+function klPodHasCaption(a,b){return klPodCuesIn(a,b).length>0}
+function klPodKey(c){
+  return c.start.toFixed(2)+"|"+String(c.text||"").replace(/\s+/g," ").trim();
+}
+function klPodEscRe(s){return String(s).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}
+/* saran dari awalan label di teks cue: "A:", "B:", "Pembicara 1:",
+   "Pembicara 2:", "Speaker A:", atau nama yang diisi user + ":" */
+function klPodPrefixWho(text){
+  var t=String(text||"").trim();
+  var names=[["A",klPodName("A")],["B",klPodName("B")]]
+    .filter(function(x){return x[1].length>=2})
+    .sort(function(x,y){return y[1].length-x[1].length});
+  if(names.length===2&&names[0][1].toLowerCase()!==names[1][1].toLowerCase()){
+    for(var i=0;i<names.length;i++){
+      if(new RegExp("^"+klPodEscRe(names[i][1])+"\\s*:","i").test(t))return names[i][0];
+    }
+  }
+  var m=/^(?:pembicara|speaker)\s*([ab12])\s*:/i.exec(t);
+  if(m){var v=m[1].toLowerCase();return (v==="a"||v==="1")?"A":"B"}
+  m=/^([ab])\s*:/i.exec(t);
+  if(m)return m[1].toUpperCase();
+  return "";
+}
+function klPodSig(){
+  var a=clipStart(),b=clipEnd(),h=0,t="";
+  if(S.captionMode==="transcript"&&S.cues)
+    t=S.cues.map(function(c){return c.start+","+c.end+","+c.text}).join("\n");
+  else t=($("caption")?$("caption").value:"");
+  for(var i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;
+  return [S.captionMode,a.toFixed(2),b.toFixed(2),S.captionOffset||0,h,t.length,
+    S.source,KL_POD.nameA,KL_POD.nameB,KL_POD.marksVer].join("|");
+}
+KL_POD.sig=function(){return (KL_POD.on?"1":"0")+":"+klPodSig()};
+/* baris penanda: tanda pilihan user menang; selain itu saran otomatis
+   (awalan label, atau bergantian hanya bila jeda antar-cue >= 0,8
+   detik dan cue sebelumnya sudah tertandai) yang selalu bisa diubah */
+function klPodRows(){
+  var key=klPodSig();
+  if(KL_POD.cache&&KL_POD.cacheKey===key)return KL_POD.cache;
+  var a=clipStart(),b=clipEnd(),rows=[],prev=null;
+  klPodCuesIn(a,b).forEach(function(c){
+    var k=klPodKey(c),mark="",src="";
+    if(Object.prototype.hasOwnProperty.call(KL_POD.marks,k)){
+      mark=KL_POD.marks[k]||"";src=mark?"manual":"";
+    }else{
+      var pre=klPodPrefixWho(c.text);
+      if(pre){mark=pre;src="saran"}
+      else if(prev&&prev.mark&&(c.start-prev.end)>=0.8){
+        mark=prev.mark==="A"?"B":"A";src="saran";
+      }
+    }
+    var row={key:k,cue:c.cue,start:c.start,end:c.end,text:c.text,
+      mark:mark,src:src,
+      dur:Math.max(0,Math.min(c.end,b)-Math.max(c.start,a))};
+    rows.push(row);prev=row;
+  });
+  var sum={n:rows.length,a:0,b:0,none:0,aDur:0,bDur:0,saran:0};
+  rows.forEach(function(r){
+    if(r.mark==="A"){sum.a++;sum.aDur+=r.dur}
+    else if(r.mark==="B"){sum.b++;sum.bDur+=r.dur}
+    else sum.none++;
+    if(r.src==="saran")sum.saran++;
+  });
+  KL_POD.cache={a:a,b:b,rows:rows,sum:sum,hasCaption:rows.length>0};
+  KL_POD.cacheKey=key;
+  return KL_POD.cache;
+}
+KL_POD.rows=function(){return klPodRows()};
+KL_POD.activeAt=function(t){
+  var rows=klPodRows().rows;
+  for(var i=0;i<rows.length;i++){
+    if(t>=rows[i].start&&t<rows[i].end)return rows[i].mark||"";
+  }
+  return "";
+};
+KL_POD.qaItem=function(){
+  var c=klPodRows(),s=c.sum;
+  if(!KL_POD.on)return {st:"ok",t:"Podcast 2 pembicara mati",
+    d:"layout lama yang dipakai, split tidak dirender"};
+  if(!c.hasCaption)return {st:"warn",t:"Podcast 2 pembicara aktif, belum ada caption",
+    d:"split tampil dengan label nama, tapi sorot giliran menunggu caption dulu"};
+  var d="aktif, A "+s.a+" cue / B "+s.b+" cue, "+s.none+" belum ditandai";
+  return s.none
+    ?{st:"warn",t:"Podcast 2 pembicara: "+d,
+      d:"cue belum ditandai tampil tanpa sorot/redup — tandai di panel Podcast 2 Pembicara"}
+    :{st:"ok",t:"Podcast 2 pembicara: "+d,
+      d:"semua cue tertandai, sorot mengikuti giliran bicara"};
+};
+window.klPodcastResetMarks=function(){
+  KL_POD.marks={};KL_POD.marksVer++;KL_POD.cache=null;
+  if(window.klPodcastRender)klPodcastRender();
+};
+/* fokus wajah dari jalur face-tracking bila suatu saat tersedia:
+   window.klFaceFocusAt(t,who) atau keyframe S.faceKeyframes.
+   Hari ini keduanya belum ada, jadi slider fokus yang dipakai. */
+function klPodFaceFocus(t,who){
+  try{
+    if(typeof window.klFaceFocusAt==="function"){
+      var f=window.klFaceFocusAt(t,who);
+      if(f&&isFinite(f.x)&&isFinite(f.y))
+        return {x:clamp(f.x,0,1),y:clamp(f.y,0,1)};
+    }
+    if(S.faceTrackOn&&Array.isArray(S.faceKeyframes)&&S.faceKeyframes.length){
+      var best=null,bd=1e9;
+      S.faceKeyframes.forEach(function(k){
+        if(k.who&&k.who!==who)return;
+        var d=Math.abs((k.t||0)-t);if(d<bd){bd=d;best=k}});
+      if(best&&bd<=1.5&&isFinite(best.x)&&isFinite(best.y))
+        return {x:clamp(best.x,0,1),y:clamp(best.y,0,1)};
+    }
+  }catch(e){}
+  return null;
+}
+function klPodDrawLabel(c,W,H,name,y,alpha,accent,active){
+  var size=W*.032;
+  c.font="800 "+size+"px 'Plus Jakarta Sans',sans-serif";
+  var label=String(name||""),maxW=W*.60;
+  while(label.length>3&&c.measureText(label).width>maxW)
+    label=label.slice(0,-2).trim()+"…";
+  var w=c.measureText(label).width+size*2.1,h=size*1.85,x=W*.045;
+  c.save();c.globalAlpha=alpha;
+  c.fillStyle="rgba(8,8,10,.66)";rr(c,x,y,w,h,size*.92);c.fill();
+  if(active){c.strokeStyle=accent;c.lineWidth=Math.max(1,W*.0022);
+    rr(c,x,y,w,h,size*.92);c.stroke()}
+  c.fillStyle=accent;c.beginPath();
+  c.arc(x+size*.68,y+h/2,size*.21,0,Math.PI*2);c.fill();
+  c.fillStyle="#fff";c.textAlign="left";c.textBaseline="middle";
+  c.fillText(label,x+size*1.12,y+h/2+size*.02);
+  c.restore();
+}
+function drawPodcastSplit(c,W,H,t){
+  var zoom=($("zoom").value)/100;
+  var active=KL_POD.activeAt(t);
+  /* transisi sorot halus ±150 ms mengikuti jam dinding, tidak berkedip;
+     export real-time jadi transisinya sama dengan preview */
+  var now=(typeof performance!=="undefined"&&performance.now)?performance.now():Date.now();
+  var hl=KL_POD.hl,tA=active==="A"?1:0,tB=active==="B"?1:0;
+  if(hl.snap||!hl.wall){hl.a=tA;hl.b=tB;hl.snap=false}
+  else{
+    var step=clamp((now-hl.wall)/150,0,1);
+    hl.a+=clamp(tA-hl.a,-step,step);
+    hl.b+=clamp(tB-hl.b,-step,step);
+  }
+  hl.wall=now;
+  var bk=(typeof klBrandActive==="function")?klBrandActive():null;
+  var accent=(bk&&/^#[0-9a-f]{6}$/i.test(bk.color||""))?bk.color:"#ffd21f";
+  var fA={x:KL_POD.fxA/100,y:KL_POD.fyA/100},fB={x:KL_POD.fxB/100,y:KL_POD.fyB/100};
+  if(active==="A"){var fa=klPodFaceFocus(t,"A");if(fa)fA=fa}
+  if(active==="B"){var fb=klPodFaceFocus(t,"B");if(fb)fB=fb}
+  cropDraw(c,0,0,W,H/2,fA.x,fA.y,zoom*1.15);
+  cropDraw(c,0,H/2,W,H/2,fB.x,fB.y,zoom*1.15);
+  /* pane tidak aktif diredupkan ±25%; tanpa tanda, keduanya normal */
+  if(hl.b>0){c.fillStyle="rgba(0,0,0,"+(0.25*hl.b).toFixed(3)+")";c.fillRect(0,0,W,H/2)}
+  if(hl.a>0){c.fillStyle="rgba(0,0,0,"+(0.25*hl.a).toFixed(3)+")";c.fillRect(0,H/2,W,H/2)}
+  /* garis pemisah tipis di tengah */
+  c.fillStyle=accent;c.fillRect(0,H/2-Math.max(1,H*.0016),W,Math.max(2,H*.0032));
+  /* bingkai aksen pane aktif */
+  c.save();c.strokeStyle=accent;c.lineWidth=Math.max(2,W*.008);
+  if(hl.a>0){c.globalAlpha=hl.a;
+    c.strokeRect(c.lineWidth/2,c.lineWidth/2,W-c.lineWidth,H/2-c.lineWidth)}
+  if(hl.b>0){c.globalAlpha=hl.b;
+    c.strokeRect(c.lineWidth/2,H/2+c.lineWidth/2,W-c.lineWidth,H/2-c.lineWidth)}
+  c.restore();
+  /* label nama di sudut kiri-bawah tiap pane, supaya tidak tertutup
+     hook cold-open di atas, caption karaoke, atau watermark sudut */
+  var lh=W*.032*1.85;
+  klPodDrawLabel(c,W,H,klPodName("A"),H/2-lh-H*.014,
+    active==="B"?0.62:0.96,accent,active==="A");
+  klPodDrawLabel(c,W,H,klPodName("B"),H-lh-H*.02,
+    active==="A"?0.62:0.96,accent,active==="B");
+}
+function drawLayout(c,W,H,t){
   var fx=($("fx").value)/100,fy=($("fy").value)/100,zoom=($("zoom").value)/100;
   c.fillStyle="#101014";c.fillRect(0,0,W,H);
   if(!srcReady()){c.fillStyle=S.loadError?"#ff9a9a":"#9a98a5";c.font="800 "+(W*.045)+"px 'Plus Jakarta Sans',sans-serif";c.textAlign="center";c.textBaseline="middle";
     c.fillText(S.loadError?"Video tidak terbaca":"Memuat video…",W/2,H/2-W*.04);
     c.font="600 "+(W*.03)+"px 'Plus Jakarta Sans',sans-serif";c.fillStyle="#77757f";
     c.fillText(S.loadError?"Sebab dan jalan keluarnya ada di kartu di atas preview":"Menyiapkan frame pertama dari file kamu",W/2,H/2+W*.03);return}
+  /* mode podcast mengambil alih pembagian pane selama menyala;
+     mati berarti cabang layout lama di bawah yang jalan persis */
+  if(KL_POD.on){drawPodcastSplit(c,W,H,t==null?curTime():t);return}
   if(S.layout==="solo"){cropDraw(c,0,0,W,H,fx,fy,zoom)}
   else if(S.layout==="blur"){
     c.save();c.filter="blur("+(W*.055)+"px) brightness(.62) saturate(1.25)";
@@ -2619,7 +2903,7 @@ function drawSafe(c,W,H){
 function drawFrame(c,W,H,t,opts){
   opts=opts||{};
   if(S.source==="demo")drawDemo(t);
-  drawLayout(c,W,H);
+  drawLayout(c,W,H,t);
   if(!opts.cover){drawCaption(c,W,H,t);drawHook(c,W,H,t)}
   drawBrand(c,W,H);
   if(opts.safe)drawSafe(c,W,H);
@@ -3802,8 +4086,9 @@ function postingText(pf,plan){
     "\n\nSEBELUM TAYANG: cek keranjang/link produk masih aktif, dan pastikan tidak ada klaim di luar listing.";
 }
 function currentPlan(){
-  return {channel:S.channel.nm,brand:$("brand").value.trim(),layout:LAYOUTS.filter(function(l){return l.id===S.layout})[0].nm,
-    layoutId:S.layout,style:S.style.nm,styleId:S.style.id,start:+clipStart().toFixed(1),end:+clipEnd().toFixed(1),
+  return {channel:S.channel.nm,brand:$("brand").value.trim(),
+    layout:(window.KL_PODCAST&&KL_PODCAST.on)?"Podcast 2 Pembicara (split)":LAYOUTS.filter(function(l){return l.id===S.layout})[0].nm,
+    layoutId:(window.KL_PODCAST&&KL_PODCAST.on)?"podcast2":S.layout,style:S.style.nm,styleId:S.style.id,start:+clipStart().toFixed(1),end:+clipEnd().toFixed(1),
     hook:$("hook").value.trim(),caption:$("caption").value.trim(),title:$("post-title").value.trim(),
     topic:$("post-topic").value.trim(),tags:$("hashtags").value.trim(),
     file:S.fileName||"video-demo-kliplabs",platform:S.pf,cta:klCta(),
@@ -4679,42 +4964,54 @@ $("btn-sample").onclick=function(){
 };
 </script>
 <script>
-/* ================= trend radar (riset 21 Des 2026) =================
-   Sumber: Volume via vanpelt.studio 3 Des, Hook Studio 15 Des, New Engen
-   Instagram Trends diperbarui 18 Des, SocialPilot Des 2026 (peringkat TikTok
-   belum terkonfirmasi berubah), WK Media Indonesia 9-11 Des 2026.
-   Kartu tanpa mult memang tidak punya kelipatan terbitan. */
+/* ================= trend radar (riset 28 Des 2026) =================
+   Sumber: Volume tryvolume.app diukur 27 Des (719 post TikTok 1-26 Des,
+   format per niche sampel kecil), TrendRundown Reels 27 Des, OpusClip
+   diperbarui 23 Des, ShortsDNA Des 2026, Later 25 Des, TikTok Recap
+   22 Des-6 Jan, Isra Mi'raj 5 Jan 2027 (KHGT/SKB, perkiraan), IRS
+   Form 1040-ES deadline 15 Jan 2027. Kartu tanpa mult tidak punya
+   kelipatan terbitan yang sebanding; jangan mengarang angka views. */
 var TRENDS=[
- {id:"leaving",nm:"Things I'm Leaving Behind in 2026",mult:null,big:"31 Des",bigSub:"batas pakainya",when:"Musiman · jendela hijack 48–72 jam",
-  desc:"Carousel 2026 Wrapped dan daftar hal yang ditinggalkan. Format paling tepat waktu minggu ini, tapi umurnya pendek: terbitkan sebelum 31 Desember 2026, sesudah itu topiknya basi.",
-  idT:function(t,d,p){return (d||"3")+" hal soal "+t+" yang kutinggalkan di 2026 — yang terakhir paling berat."},
-  enT:function(t,d,p){return (d||"3")+" things about "+t+" I'm leaving behind in 2026 — the last one cost me the most."},
-  scr:function(t,d){return (d||"3")+" HAL KUTINGGALKAN 2026 "+t}},
- {id:"styling",nm:"Wearing vs Styling",mult:null,big:"11–13 dtk",bigSub:"potong di beat",when:"Mukena/gamis · Review Semua",
-  desc:"Item yang sama dua kali: dipakai polos, lalu hard cut tepat di beat ke versi yang sudah ditata. Design-lock tidak berubah — detail produk harus persis listing, yang berubah hanya penataan dan pasangannya.",
-  idT:function(t,d,p){return "Memakai vs menata "+t+" yang sama — barangnya tidak berubah, hasilnya iya."},
-  enT:function(t,d,p){return "Wearing vs styling the same "+t+" — same item, completely different result."},
-  scr:function(t){return "MEMAKAI vs MENATA "+t}},
- {id:"expect",nm:"Expectation vs reality",mult:null,big:"Hard cut",bigSub:"tanpa transisi",when:"11–18 detik",
-  desc:"Ekspektasi ditampilkan serius, lalu realitanya masuk dengan potongan keras. Bekerja karena jujur — untuk affiliate, realitanya harus memang barang dari listing, bukan versi yang dipercantik.",
-  idT:function(t,d,p){return "Ekspektasi saya soal "+t+" vs realitanya setelah "+(d||"dicoba sendiri")+"."},
-  enT:function(t,d,p){return "My expectation for "+t+" vs the reality after "+(d||"actually trying it")+"."},
-  scr:function(t){return "EKSPEKTASI vs REALITA "+t}},
- {id:"thesis",nm:"Satu thesis line + karaoke kata",mult:null,big:"1 baris",bigSub:"tetap di atas",when:"Explainer 25–45 detik",
-  desc:"Satu kalimat tesis menetap di bagian atas layar sepanjang klip, sementara caption karaoke per kata dibakar ke video di bawahnya. Auto caption KlipLabs sudah mengikuti timestamp suara aslimu, jadi tinggal kunci tesisnya.",
-  idT:function(t,d,p){return t.charAt(0).toUpperCase()+t.slice(1)+": "+(d||"satu kalimat yang harus diingat penonton sampai akhir")+"."},
-  enT:function(t,d,p){return t.charAt(0).toUpperCase()+t.slice(1)+": "+(d||"the one line to remember until the end")+"."},
-  scr:function(t){return t+" WAJIB KAMU TAHU"}},
- {id:"resultfirst",nm:"Result-first hook",mult:null,big:"0,8–1,5 dtk",bigSub:"hasil muncul duluan",when:"Kata kunci diucapkan + di layar",
-  desc:"Hasil atau angka akhirnya tampil dalam 0,8–1,5 detik pertama, baru caranya. Kata kunci pencariannya diucapkan sekaligus ditulis di layar, dan caption postingnya pendek saja, 1–15 kata.",
-  idT:function(t,d,p){return "Hasilnya "+(d||p||"sudah kelihatan di detik pertama")+" — ini cara saya beresin "+t+"."},
-  enT:function(t,d,p){return "The result is "+(d||p||"right here in the first second")+" — here's how I fixed "+t+"."},
+ {id:"dated",nm:"Pin advice to a dated window",mult:null,big:"Sisa [X] hari",bigSub:"tanggal nyata",when:"Kajian 5 Jan · Tax 15 Jan · Airdrop deadline",
+  desc:"Format teratas Volume 27 Des di faith/spirituality: nasihat abadi ditempel ke jendela kalender supaya terasa mendesak dan personal sekarang. Sampelnya kecil (4–8 akun), jadi ini alasan menguji — tanggalnya harus nyata dan tindakannya satu saja.",
+  idT:function(t,d,p){return "Sisa "+(d||"8")+" hari menuju "+t+" — lakukan satu hal ini sebelum jendelanya tutup."},
+  enT:function(t,d,p){return "Only "+(d||"18")+" days left until "+t+" — do this one thing before the window closes."},
+  scr:function(t,d){return "SISA "+(d||"8")+" HARI "+t}},
+ {id:"wordless",nm:"Wordless demo, payoff di hook",mult:null,big:"6 dtk loop",bigSub:"tanpa suara",when:"Review Semua · affiliate · makanan GO",
+  desc:"Demo hack tanpa kata dan visual loop senyap dengan penjelasan di caption termasuk format terkuat Volume minggu ini. Payoff-nya disebut di teks hook, visualnya membuktikan sendiri — cocok untuk close-up produk/makanan yang memang terlihat.",
+  idT:function(t,d,p){return t.charAt(0).toUpperCase()+t.slice(1)+", tanpa suara: hasilnya "+(d||p||"kelihatan dalam enam detik")+"."},
+  enT:function(t,d,p){return t.charAt(0).toUpperCase()+t.slice(1)+", no talking: the payoff is "+(d||p||"right there in six seconds")+"."},
+  scr:function(t){return "TANPA SUARA "+t}},
+ {id:"flash",nm:"Flash finished first",mult:null,big:"1,5 dtk",bigSub:"hasil duluan",when:"Produk · masakan · hasil akhir",
+  desc:"Product/outcome showcase adalah tipe hook terkuat di dataset OpusClip (diperbarui 23 Des) dan Volume melihat pola yang sama: hidangan/minuman/hasil jadi di-flash sebelum prosesnya. Baru setelah itu tunjukkan caranya.",
+  idT:function(t,d,p){return "Hasil akhirnya "+(d||p||"ini")+" — sekarang lihat cara saya sampai ke "+t+"."},
+  enT:function(t,d,p){return "This is the finished result, "+(d||p||"right up front")+" — now watch how I got "+t+"."},
   scr:function(t,d,p){return "HASILNYA "+(d||p||t)+" "+t}},
- {id:"twin",nm:"Video + kembaran carousel",mult:null,big:"2 format",bigSub:"satu isi",when:"Jangkauan + save/share",
-  desc:"Reel atau Short mengejar jangkauan, carousel kembarannya menangkap save dan share dari orang yang mau menyimpannya. Satu riset, dua kali terbit — bukan dua ide berbeda.",
-  idT:function(t,d,p){return (d||"5")+" hal soal "+t+" yang layak kamu simpan — videonya di sini, carouselnya menyusul."},
-  enT:function(t,d,p){return (d||"5")+" things about "+t+" worth saving — video here, carousel next."},
-  scr:function(t,d){return (d||"5")+" HAL LAYAK DISIMPAN "+t}},
+ {id:"sayexactly",nm:"Say exactly this",mult:null,big:"Kata per kata",bigSub:"skrip siap ucap",when:"Tax · money · podcast",
+  desc:"Format money teratas Volume Desember: sebut panggilan/momen menakutkannya, lalu berikan skrip verbatim yang tinggal dibaca. Untuk pajak: kalimat persis yang diucapkan/ditulis sebelum deadline — education only, bukan nasihat personal.",
+  idT:function(t,d,p){return "Kalau "+t+" datang, ucapkan persis kalimat ini: "+(d||"satu kalimat yang aman dan jelas")+"."},
+  enT:function(t,d,p){return "When "+t+" happens, say exactly this: "+(d||"one calm, exact sentence")+"."},
+  scr:function(t){return "UCAPKAN PERSIS INI "+t}},
+ {id:"bothsides",nm:"Speak to both sides",mult:null,big:"Share ke DM",bigSub:"satu kirim ke lawan",when:"Reels · podcast · kajian · gaming",
+  desc:"Bicara ke dua kubu sekaligus supaya satu pihak mengirimnya ke pihak lain — mata uang Reels adalah share ke DM. Perdebatan ringan saja; jangan memancing kebencian atau klaim yang tidak bisa dibuktikan.",
+  idT:function(t,d,p){return "Kirim ini ke orang yang selalu bilang "+t+" — dengarkan jawaban kubu sebelahnya."},
+  enT:function(t,d,p){return "Send this to someone who always says "+t+" — now hear the other side."},
+  scr:function(t){return "KIRIM KE DIA "+t}},
+ {id:"countdown",nm:"Countdown, best for last",mult:null,big:"#1 di akhir",bigSub:"urut naik",when:"Ranking · bracket pajak · tier",
+  desc:"Countdown money Volume: urutkan dari yang paling kecil dan tahan yang paling diinginkan sampai akhir. Penonton bertahan untuk nomor satunya — asal urutannya jujur dan buktinya ditunjukkan, bukan ditahan tanpa payoff.",
+  idT:function(t,d,p){return "Saya urutkan "+t+" dari yang terkecil — nomor satunya "+(d||"yang paling tidak kamu duga")+", di akhir."},
+  enT:function(t,d,p){return "Counting down "+t+" from smallest — number one is "+(d||"the one you least expect")+", at the end."},
+  scr:function(t){return "NOMOR SATU TERAKHIR "+t}},
+ {id:"recap",nm:"Recap / I haven't done much",mult:null,big:"s.d. 6 Jan",bigSub:"Recap tutup",when:"Hijack musiman 48–72 jam",
+  desc:"Reels 27 Des: “I haven't done much this year” di puncak, Leaving Behind dan transisi Tahun Baru menyusul; TikTok Recap 2026 dibuka 22 Des–6 Jan. Pakai bahanmu sendiri, terbitkan sebelum 31 Des untuk Wrapped — sesudah itu topiknya basi.",
+  idT:function(t,d,p){return "Katanya tahun ini saya tidak banyak berbuat soal "+t+" — lihat sendiri "+(d||"12 bulannya")+"."},
+  enT:function(t,d,p){return "I haven't done much this year with "+t+" — then look at "+(d||"all twelve months")+"."},
+  scr:function(t){return "RECAP 2026 "+t}},
+ {id:"firstlook",nm:"First look tempat baru",mult:null,big:"Baru buka",bigSub:"akses gampang",when:"TikTok GO · travel · kuliner",
+  desc:"Format travel Volume: tempat/venue baru diposting tepat saat dibuka, hook-nya menyebut kebaruan dan kemudahan akses. Untuk GO: nama, kota, dan voucher persis dari halaman POI, tag lokasi dipasang manual di aplikasi.",
+  idT:function(t,d,p){return "Pertama kali lihat "+t+" yang baru buka — "+(d||"aksesnya gampang")+", vouchernya saya cek di GO."},
+  enT:function(t,d,p){return "Your first look at "+t+", just opened — "+(d||"easy to reach")+", details checked before I came."},
+  scr:function(t){return "BARU BUKA "+t}},
 
  {id:"pov",nm:"POV situasi relatable",mult:11,desc:"Penonton jadi tokohnya. Situasi spesifik yang langsung dikenali orang yang pernah mengalaminya.",
   idT:function(t,d,p){return "POV: kamu lagi ngadepin "+t+", dan ternyata solusinya cuma "+(d||"satu hal kecil ini")+"."},
@@ -4744,7 +5041,7 @@ var TRENDS=[
   idT:function(t,d,p){return "Kenapa orang masih saja salah soal "+t+", padahal "+(d||"buktinya sudah jelas")+"?"},
   enT:function(t,d,p){return "Why do people still get "+t+" wrong, when "+(d||"the evidence is right there")+"?"},
   scr:function(t){return "KENAPA ORANG "+t}},
- {id:"nobody",nm:"Nobody Tells You",mult:null,desc:"Masuk sepuluh besar tanpa kelipatan yang diterbitkan. Paling kuat untuk pajak, airdrop, dan hal yang memang jarang dijelaskan.",
+ {id:"nobody",nm:"Nobody Tells You",mult:8.7,desc:"Naik ke 8,7× di tabel Volume Desember 2026. Paling kuat untuk pajak, airdrop, dan hal yang memang jarang dijelaskan.",
   idT:function(t,d,p){return "Tidak ada yang bilang ini soal "+t+": "+(d||"bagian yang paling menentukan justru yang paling jarang dibahas")+"."},
   enT:function(t,d,p){return "Nobody tells you this about "+t+": "+(d||"the part that matters most is the part nobody explains")+"."},
   scr:function(t){return "NOBODY TELLS YOU "+t}},
@@ -4761,7 +5058,7 @@ S.trend=TRENDS[0];
 function buildTrends(){
   $("trend-grid").innerHTML=TRENDS.map(function(tr,i){
     return '<button class="trend'+(tr.id===S.trend.id?" on":"")+'" data-tr="'+tr.id+'">'+
-    '<span class="rank">#'+(i+1)+' · '+(tr.big?"RISET 21 DES 2026":"VOLUME · DIPERTAHANKAN")+'</span><br>'+
+    '<span class="rank">#'+(i+1)+' · '+(tr.big?"RISET 28 DES 2026":"VOLUME · DIPERTAHANKAN")+'</span><br>'+
     '<span class="mult">'+(tr.big?esc(tr.big):tr.mult?String(tr.mult).replace(".",",")+"×":'Top 10')+' <small>'+(tr.big?esc(tr.bigSub||""):tr.mult?"jangkauan":"kelipatan tidak diterbitkan")+'</small></span>'+
     '<b class="nm">'+esc(tr.nm)+'</b><p>'+esc(tr.desc)+'</p>'+
     (tr.when?'<span class="twhen">'+esc(tr.when)+'</span>':"")+'</button>'}).join("");
@@ -4831,20 +5128,22 @@ $("btn-copy-hook-id").onclick=function(){if(S.hookGen)copyText(S.hookGen.id+"\nT
 $("btn-copy-hook-en").onclick=function(){if(S.hookGen)copyText(S.hookGen.en+"\nOn-screen: "+S.hookGen.scrEn,"English hook copied")};
 $("btn-refresh-trend").onclick=function(){
   var n=$("trend-refresh-note");n.style.display="block";
-  n.innerHTML="<b>Riset ini bertanggal 21 Desember 2026</b> (Volume via vanpelt.studio 3 Des, Hook Studio 15 Des, New Engen 18 Des, SocialPilot Des, WK Media Indonesia 9–11 Des). Aplikasi ini sengaja tidak mengarang angka “live” dari dalam browser — tren diperbarui oleh Muse lewat riset sungguhan, jadwalnya <span class='mono'>kliplabs-update-tren-mingguan</span> tiap Senin sekitar 08.29 WITA, dan setiap pembaruan mencantumkan sumber serta tanggalnya. Kalau kamu mau pembaruan di luar jadwal, minta saja di chat: “Perbarui Trend Radar KlipLabs dari riset minggu ini.” "+
+  n.innerHTML="<b>Riset ini bertanggal 28 Desember 2026</b> (Volume diukur 27 Des, TrendRundown Reels 27 Des, OpusClip 23 Des, ShortsDNA Des 2026, Later 25 Des, TikTok Recap s.d. 6 Jan). Aplikasi ini sengaja tidak mengarang angka “live” dari dalam browser — tren diperbarui oleh Muse lewat riset sungguhan, jadwalnya <span class='mono'>kliplabs-update-tren-mingguan</span> tiap Senin sekitar 08.29 WITA, dan setiap pembaruan mencantumkan sumber serta tanggalnya. Kalau kamu mau pembaruan di luar jadwal, minta saja di chat: “Perbarui Trend Radar KlipLabs dari riset minggu ini.” "+
   "<span class='row' style='margin-top:10px'><button class='btn sm' id='btn-copy-refresh'>Copy permintaan pembaruan</button></span>";
   $("btn-copy-refresh").onclick=function(){copyText("Perbarui Trend Radar KlipLabs dari riset minggu ini — format hook terkuat TikTok, Reels, dan Shorts, lengkap dengan sumber dan tanggal snapshot, lalu terapkan ke aplikasinya.","Permintaan tersalin — tempel di chat Muse")};
 };
 
 
-/* hook siap pakai riset 21 Des 2026 — hanya skor >=60 */
+/* hook siap pakai riset 28 Des 2026 — hanya skor >=60 (skor-hook) */
 var READY_HOOKS=[
- {chan:"Simple Tax Law · EN",sc:88,hk:"If you earn $75,000, 20% fails",how:"Result-first: angkanya diucapkan dan tampil di layar dalam 0,8–1,5 detik, thesis line menetap di atas. Education only, bukan nasihat pajak."},
- {chan:"Review Semua",sc:82,hk:"Sebelum vs sesudah: [barang] Rp[harga terverifikasi]",how:"Before/After 15–35 detik. Harga hanya dari listing Shopee hari itu — kalau belum terlihat di dashboard, hook ini belum boleh terbit."},
- {chan:"Mukena / gamis",sc:80,hk:"Memakai vs menata mukena yang sama",how:"Wearing vs Styling 11–13 detik, potong di beat. Motif dan warna terkunci persis listing; satu detail berbeda berarti rekam ulang."},
- {chan:"Kajian",sc:78,hk:"3 hal yang kutinggalkan di 2026",how:"Leaving-Behind sebelum 31 Desember, lalu kembaran carouselnya untuk save dan share. Isinya dari kajianmu sendiri."},
- {chan:"TikTok GO",sc:76,hk:"POV: tempat ini sebelum vs sesudah jam 19.00",how:"POV bertemu Before/After. Tag lokasi dan voucher tetap dipasang lewat aplikasi TikTok, angkanya dicek ulang di sana."},
- {chan:"Airdropmania",sc:76,hk:"Hari ke-[N] garap gratis, tanpa deposit",how:"Day N dengan taruhan nyata. Isi [N] dengan hari sebenarnya dan sertakan link garapan resminya; gratis berarti benar-benar tanpa deposit."}
+ {chan:"Kajian / muhasabah",sc:88,hk:"8 hari ke Isra Mi'raj: perbaiki 1 salat",how:"Dated window: 27 Rajab = 5 Jan 2027 per KHGT/SKB (perkiraan/isbat). Dalil terverifikasi (QS Al-Isra 17:1, Bukhari 349), tanpa klaim amalan khusus 27 Rajab. Satu tindakan, payoff di kalimat kedua."},
+ {chan:"Simple Tax Law · EN",sc:90,hk:"18 days left: gig workers, January 15",how:"Dated window + say-exactly-this. Q4 estimated tax due Jan 15, 2027 (Form 1040-ES); education only, not tax advice. Simple Tax Law sedang berhenti — simpan untuk saat resume, jangan posting sekarang."},
+ {chan:"Review Semua",sc:86,hk:"Hasilnya dulu: [barang] Rp[harga terverifikasi]",how:"Flash finished first dalam 1,5 detik, lalu demo tanpa suara 6 detik loop. Harga hanya dari listing Shopee hari itu; belum terlihat di dashboard berarti belum boleh terbit."},
+ {chan:"TikTok GO",sc:82,hk:"Baru buka di [kota]: [tempat], voucher [cek GO]",how:"First look tempat baru. Nama/kota/voucher persis halaman POI, food close-up + promo + pengalaman layanan untuk kuliner, tag lokasi hijau dipasang manual setelah tayang."},
+ {chan:"Mukena / gamis",sc:80,hk:"Memakai vs menata mukena yang sama",how:"Wearing vs Styling 11–13 detik, flash hasil tataannya di detik pertama. Motif/warna terkunci persis listing; satu detail berbeda berarti rekam ulang, tanpa klaim kesehatan."},
+ {chan:"Airdropmania",sc:84,hk:"Sisa [X] hari: garap gratis tutup [tanggal resmi]",how:"Dated window dengan deadline terverifikasi dan link garapan resmi. Gratis berarti tanpa deposit; KYC/sign/claim tetap dikerjakan user sendiri."},
+ {chan:"Podcast",sc:79,hk:"Kirim ini ke yang selalu bilang [klaim lawan]",how:"Speak to both sides: kubu sebelah menjawab dalam klip yang sama. Bukti/proof tampil di layar, nilai pertama di kalimat kedua, jaga detik 4–10."},
+ {chan:"Gaming",sc:76,hk:"GTA VI belum rilis: siapkan [checklist] ini",how:"Save-worthy checklist menempel hype rilis besar (format gaming Volume). Tanpa kode/cheat karangan; checklist-nya harus benar-benar bisa dilakukan sekarang."}
 ];
 $("ready-hooks").innerHTML=READY_HOOKS.map(function(r,i){
   return '<div class="ready"><div class="top"><span class="chan">'+esc(r.chan)+'</span><span class="sc">'+r.sc+'/100</span></div>'+
@@ -4853,7 +5152,7 @@ $("ready-hooks").innerHTML=READY_HOOKS.map(function(r,i){
   '<button class="btn sm" data-ready-copy="'+i+'">Copy</button></div></div>'}).join("");
 $("ready-hooks").querySelectorAll("[data-ready-copy]").forEach(function(b){b.onclick=function(){
   var r=READY_HOOKS[+b.dataset.readyCopy];
-  copyText(r.hk+"\n\n"+r.chan+" · skor hook "+r.sc+"/100 (riset 21 Des 2026)\n"+r.how,"Hook "+r.chan+" tersalin");
+  copyText(r.hk+"\n\n"+r.chan+" · skor hook "+r.sc+"/100 (riset 28 Des 2026)\n"+r.how,"Hook "+r.chan+" tersalin");
 }});
 $("ready-hooks").querySelectorAll("[data-ready-use]").forEach(function(b){b.onclick=function(){
   var r=READY_HOOKS[+b.dataset.readyUse];
@@ -4924,7 +5223,9 @@ function renderQueue(){
 function openPlan(p){
   var ch=CHANNELS.filter(function(c){return c.nm===p.channel})[0];
   if(ch){S.channel=ch;buildPresets()}
-  if(p.layoutId)S.layout=p.layoutId;
+  if(p.layoutId==="podcast2"&&window.KL_PODCAST){KL_PODCAST.on=true;KL_PODCAST.hl.snap=true;
+    if(window.klPodcastSyncUi)klPodcastSyncUi()}
+  else if(p.layoutId&&LAYOUTS.filter(function(l){return l.id===p.layoutId})[0])S.layout=p.layoutId;
   var st=klStyleById(p.styleId);if(st)klSetStyle(st);
   buildLayouts();buildStyles();
   $("brand").value=p.brand||"";
@@ -5732,7 +6033,7 @@ var TOOLS=[
  ["Draf Balas Komentar","Research, Distribution & Library","BARU","Manual dulu","studio","reply-panel","Generator draf sesuai aturan Review Semua, Simple Tax Law, dan @worldofmoslem_. Balas otomatis belum aktif di platform mana pun hari ini."],
  ["Sports Highlight","Cut & Edit Clips","BARU","Butuh server/AI","","","Deteksi gol dan momen pertandingan butuh WhisperX plus analisis visual di server. Yang jalan hari ini: preset Gaming/Podcast, skor momen dari transkrip, dan split cam manual untuk rekaman milikmu sendiri."],
  ["Manual Setup","Cut & Edit Clips","","Jalan di HP","studio","","Titik mulai-selesai, fokus wajah, zoom, dan area aman platform."],
- ["Split Cam","Cut & Edit Clips","","Jalan di HP","studio","","Split Podcast dua wajah dan Split Gaming facecam + gameplay."],
+ ["Split Cam","Cut & Edit Clips","BARU","Jalan di HP","studio","podcast-panel","Podcast 2 Pembicara: split atas/bawah fokus terpisah per pembicara, penanda giliran A/B dari cue caption (manual + saran bergantian, bukan diarisasi AI), sorot pane yang sedang bicara di preview, export, dan batch. Split Gaming facecam + gameplay tetap ada."],
  ["Overlay Content","Cut & Edit Clips","","Jalan di HP","studio","","Hook 3 detik, caption karaoke, dan watermark brand di atas video."],
  ["Video Editor","Cut & Edit Clips","BARU","Jalan di HP","studio","","Studio lengkap: layout 9:16, potong, caption, voice over, export."],
  ["Merge Video","Cut & Edit Clips","BARU","Butuh server/AI","","","Menggabungkan beberapa file dengan rapi butuh FFmpeg di server atau tahap APK. Hari ini antrian bisa menampung urutan klipnya, lalu Muse menggabungkannya."],
@@ -8330,6 +8631,7 @@ window.klBatchSilReset=function(){
   if(AU.ctx)klApplyGains();
   klBatchRender();klBatchNote("");klSilRender();
   if(window.klRapikanReset)klRapikanReset();
+  if(window.klPodcastResetMarks)klPodcastResetMarks();
   if(window.klConnRefresh)klConnRefresh();
 };
 klSilRender();klBatchRender();
@@ -8709,6 +9011,152 @@ window.klRapikanReset=function(){
   setInterval(function(){
     if(klRapSig()!==KL_RAP.sigShown)klRapRender();
   },700);
+})();
+</script>
+<script>
+/* ================= podcast 2 pembicara: panel penanda giliran =================
+   UI untuk KL_POD (mesin split-nya di drawLayout/drawFrame). Daftar cue
+   segmen terpilih dengan tombol A | B | — per cue; saran otomatis
+   dilabeli apa adanya dan selalu bisa diubah. Tanda pilihan user
+   disimpan per cue (waktu mulai + teks) di memori sesi, jadi mengubah
+   trim/caption tidak menghapus tanda cue yang sama. */
+function klPodRenderSummary(c){
+  var box=$("podcast-summary");if(!box)return;
+  if(!c.hasCaption){
+    var adaCue=S.captionMode==="transcript"&&S.cues&&S.cues.length;
+    box.innerHTML='<div class="note" style="margin-top:12px"><b>'+
+      (adaCue
+        ?"Tidak ada cue caption di dalam segmen ini, jadi belum ada giliran yang bisa ditandai."
+        :"Belum ada caption, jadi penanda giliran bicara menunggu caption dulu.")+
+      '</b> Jalankan <b>Auto caption dari suara video</b> atau tempel transkrip di panel 04, lalu daftar cue-nya muncul di sini untuk ditandai A/B. Toggle dan slider fokus di atas tetap bisa diatur sekarang, dan split-nya tetap tampil di preview'+
+      (KL_POD.on?"":" begitu mode ini dinyalakan")+'.</div>';
+    return;
+  }
+  var s=c.sum;
+  box.innerHTML='<div class="pod-sum"><b>'+s.n+' cue</b> di segmen ini · <b>A '+esc(klPodName("A"))+
+    ': '+s.a+' cue</b> ('+klPodFmt(s.aDur)+' detik) · <b>B '+esc(klPodName("B"))+
+    ': '+s.b+' cue</b> ('+klPodFmt(s.bDur)+' detik) · <b>belum ditandai: '+s.none+'</b>'+
+    (s.saran?'<br><span class="dim">'+s.saran+' tanda di antaranya saran otomatis — periksa lagi, ketuk A/B/— untuk membetulkan. Saran datang dari awalan label di teks cue atau usulan bergantian setelah jeda minimal 0,8 detik, bukan dari mendengarkan suara.</span>':"")+
+    (KL_POD.on
+      ?'<br><span class="dim">Mode menyala: sorot + redup di preview dan export mengikuti tanda ini.</span>'
+      :'<br><span class="dim">Mode masih mati: tanda boleh disiapkan dulu, split baru dirender saat mode dinyalakan.</span>')+
+    (S.source==="demo"?'<br><span class="dim">Mode demo: caption contoh.</span>':"")+'</div>';
+}
+function klPodcastRender(){
+  var list=$("podcast-list");if(!list)return;
+  var c=klPodRows();
+  KL_POD.sigShown=klPodSig();
+  klPodRenderSummary(c);
+  if(!c.hasCaption){list.innerHTML="";return}
+  list.innerHTML='<div class="pod-list">'+c.rows.map(function(r,i){
+    function segBtn(who,label){
+      var on=r.mark===who;
+      return '<button type="button" data-pod-mark="'+who+'" data-pod-row="'+i+'"'+
+        ' class="'+(on?"on":"")+(on&&r.src==="saran"?" saran":"")+'"'+
+        ' aria-pressed="'+on+'" aria-label="Tandai cue '+(i+1)+
+        (who?" sebagai pembicara "+who:" sebagai belum ditandai")+'">'+label+'</button>';
+    }
+    return '<div class="pod-item" data-pod-item="'+i+'">'+
+      '<span class="tx"><span class="tm">'+klPodStamp(r.start)+'</span> '+
+      '<span class="ph">'+esc(r.text)+'</span>'+
+      (r.src==="saran"?'<span class="pod-badge">saran otomatis, periksa lagi</span>':"")+
+      '</span><span class="pod-seg" role="group" aria-label="Pembicara cue '+(i+1)+'">'+
+      segBtn("A","A")+segBtn("B","B")+segBtn("","—")+'</span></div>';
+  }).join("")+"</div>";
+  list.querySelectorAll("[data-pod-mark]").forEach(function(btn){
+    btn.onclick=function(){
+      var row=klPodRows().rows[+btn.dataset.podRow];if(!row)return;
+      KL_POD.marks[row.key]=btn.dataset.podMark;
+      KL_POD.marksVer++;KL_POD.cache=null;
+      klPodcastRender();
+      if(window.KL_HOOK_QA)KL_HOOK_QA.refresh(true);
+    };
+  });
+  KL_POD.activeShown="__";klPodSyncActiveRow();
+}
+window.klPodcastRender=klPodcastRender;
+window.klPodcastRefresh=function(){KL_POD.cache=null;klPodcastRender()};
+function klPodSyncActiveRow(){
+  var list=$("podcast-list");if(!list)return;
+  var t=curTime(),rows=klPodRows().rows,idx=-1;
+  for(var i=0;i<rows.length;i++){
+    if(t>=rows[i].start&&t<rows[i].end){idx=i;break}}
+  if(idx===KL_POD.activeShown)return;
+  KL_POD.activeShown=idx;
+  list.querySelectorAll("[data-pod-item]").forEach(function(el,i){
+    el.classList.toggle("on",i===idx)});
+}
+function klPodcastSyncUi(){
+  var tg=$("podcast-on");if(tg)tg.checked=!!KL_POD.on;
+  var na=$("pod-name-a"),nb=$("pod-name-b");
+  if(na&&document.activeElement!==na)na.value=KL_POD.nameA;
+  if(nb&&document.activeElement!==nb)nb.value=KL_POD.nameB;
+  [["pod-fxa","v-pod-fxa",KL_POD.fxA],["pod-fya","v-pod-fya",KL_POD.fyA],
+   ["pod-fxb","v-pod-fxb",KL_POD.fxB],["pod-fyb","v-pod-fyb",KL_POD.fyB]
+  ].forEach(function(m){
+    var el=$(m[0]);if(!el)return;
+    el.value=m[2];if(typeof paintRange==="function")paintRange(el);
+    var v=$(m[1]);if(v)v.textContent=m[2]+"%";
+  });
+}
+window.klPodcastSyncUi=klPodcastSyncUi;
+(function klPodInit(){
+  klPodcastSyncUi();
+  var tg=$("podcast-on");
+  if(tg)tg.addEventListener("change",function(){
+    KL_POD.on=!!tg.checked;KL_POD.hl.snap=true;klPodSave();
+    klPodcastRender();
+    if(window.KL_HOOK_QA)KL_HOOK_QA.refresh(true);
+    var s=klPodRows().sum;
+    toast(KL_POD.on
+      ?"Mode Podcast 2 Pembicara menyala — split atas "+klPodName("A")+", bawah "+klPodName("B")+
+        (s.n?" · A "+s.a+" cue / B "+s.b+" cue / "+s.none+" belum ditandai":" · belum ada caption untuk penanda giliran")
+      :"Mode Podcast 2 Pembicara mati — layout lama kembali persis");
+  });
+  [["pod-name-a","nameA"],["pod-name-b","nameB"]].forEach(function(m){
+    var el=$(m[0]);if(!el)return;
+    el.addEventListener("input",function(){
+      KL_POD[m[1]]=el.value.slice(0,24);KL_POD.cache=null;klPodSave();
+      klPodcastRender();
+      if(window.KL_HOOK_QA)KL_HOOK_QA.refresh(true);
+    });
+  });
+  [["pod-fxa","v-pod-fxa","fxA"],["pod-fya","v-pod-fya","fyA"],
+   ["pod-fxb","v-pod-fxb","fxB"],["pod-fyb","v-pod-fyb","fyB"]
+  ].forEach(function(m){
+    var el=$(m[0]);if(!el)return;
+    el.addEventListener("input",function(){
+      KL_POD[m[2]]=clamp(Math.round(+el.value)||0,0,100);
+      var v=$(m[1]);if(v)v.textContent=KL_POD[m[2]]+"%";
+      klPodSave();
+    });
+  });
+  var alt=$("btn-pod-alt");
+  if(alt)alt.onclick=function(){
+    var rows=klPodRows().rows;
+    if(!rows.length){toast("Belum ada cue caption di segmen ini untuk ditandai");return}
+    rows.forEach(function(r,i){KL_POD.marks[r.key]=i%2?"B":"A"});
+    KL_POD.marksVer++;KL_POD.cache=null;klPodcastRender();
+    if(window.KL_HOOK_QA)KL_HOOK_QA.refresh(true);
+    var s=klPodRows().sum;
+    toast("Semua cue ditandai bergantian mulai dari A — A "+s.a+" cue, B "+s.b+" cue. Periksa lagi, ini pola bergantian, bukan hasil mendengarkan suara");
+  };
+  var rst=$("btn-pod-reset");
+  if(rst)rst.onclick=function(){
+    var rows=klPodRows().rows;
+    if(!rows.length){toast("Belum ada cue caption di segmen ini");return}
+    rows.forEach(function(r){KL_POD.marks[r.key]=""});
+    KL_POD.marksVer++;KL_POD.cache=null;klPodcastRender();
+    if(window.KL_HOOK_QA)KL_HOOK_QA.refresh(true);
+    toast("Semua tanda giliran di segmen ini dihapus — kedua pane tampil normal tanpa sorot");
+  };
+  klPodcastRender();
+  /* daftar ter-update sendiri saat caption/trim berubah, pola yang
+     sama dengan rapikan ucapan + QA export */
+  setInterval(function(){
+    if(klPodSig()!==KL_POD.sigShown)klPodcastRender();
+    else klPodSyncActiveRow();
+  },400);
 })();
 </script>
 <script>
@@ -9938,6 +10386,7 @@ function klExportQaItems(score){
     items.push({st:"ok",t:"Audio video terdeteksi",d:"track audio terbaca browser"});
   else items.push({st:"warn",t:"Audio tidak terverifikasi",d:"browser tidak bisa memastikan track audio video ini — dengarkan preview-nya"});
   if(window.KL_RAPIKAN&&KL_RAPIKAN.qaItem)items.push(KL_RAPIKAN.qaItem());
+  if(window.KL_PODCAST&&KL_PODCAST.qaItem)items.push(KL_PODCAST.qaItem());
   var lay=(typeof LAYOUTS!=="undefined")?LAYOUTS.filter(function(l){return l.id===S.layout})[0]:null;
   items.push({st:"ok",t:"Layout & preset caption terpilih",
     d:(lay?lay.nm:S.layout)+" · "+(S.style?S.style.nm:"preset bawaan")});
@@ -9979,7 +10428,8 @@ function klSig(){
   return [$("hook").value,seg.src,h,t.length,clipStart().toFixed(2),clipEnd().toFixed(2),
     S.source,S.fileReady?1:0,S.loadError?1:0,$("rights").checked?1:0,
     (typeof AU!=="undefined"?AU.voName:""),S.layout,S.style?S.style.id:"",
-    (window.KL_RAPIKAN&&KL_RAPIKAN.sig)?KL_RAPIKAN.sig():""].join("|");
+    (window.KL_RAPIKAN&&KL_RAPIKAN.sig)?KL_RAPIKAN.sig():"",
+    (window.KL_PODCAST&&KL_PODCAST.sig)?KL_PODCAST.sig():""].join("|");
 }
 function klHookQaRefresh(force){
   var sig=klSig();
@@ -10098,7 +10548,7 @@ function gradientBase(){
 function frameBase(t){
   var cv=document.createElement("canvas");cv.width=W;cv.height=H;
   if(S.source==="demo")drawDemo(t);
-  drawLayout(cv.getContext("2d"),W,H);
+  drawLayout(cv.getContext("2d"),W,H,t);
   return cv;
 }
 function seekVideo(t){
