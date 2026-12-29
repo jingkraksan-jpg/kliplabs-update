@@ -7,17 +7,17 @@
 <meta name="theme-color" content="#edf0f3">
 <link rel="icon" href="data:,">
 <title>KlipLabs — AI Video Clipper Versi Kita</title>
-<meta name="kliplabs-web-version" content="2026.12.28.1150">
+<meta name="kliplabs-web-version" content="2026.12.29.1150">
 <script>
 /* Penanda versi bundle web. APK KlipLabs membaca ini (window.KLIPLABS_WEB_VERSION
    atau meta di atas) untuk membandingkan bundle yang terpasang dengan yang
    terbaru, lalu mengunduh bundle web baru saja — tanpa install ulang APK.
    String versi sengaja bisa diurutkan apa adanya: YYYY.MM.DD.HHMM (WITA). */
-window.KLIPLABS_WEB_VERSION="2026.12.28.1150";
+window.KLIPLABS_WEB_VERSION="2026.12.29.1150";
 window.KLIPLABS_WEB_BUILD={
-  version:"2026.12.28.1150",
-  builtAt:"2026-12-28T11:50:00+08:00",
-  notes:"Panel baru Podcast 2 Pembicara (28 Des 2026): toggle Mode Podcast 2 Pembicara default mati dan diingat di perangkat (localStorage) beserta nama Pembicara A/B (maks 24 karakter) dan slider fokus X/Y terpisah per pembicara (default A 30%/50%, B 70%/50%); mati berarti perilaku layout lama persis. Menyala, frame 9:16 dibagi dua pane bertumpuk (atas A, bawah B) dari video sumber yang sama dengan garis pemisah tipis, mengambil alih layout lama selama menyala dan kembali saat dimatikan, lewat jalur drawFrame yang sama untuk preview, export tunggal, batch Quick Process, dan cover. Penanda giliran bicara dari cue caption segmen terpilih: tiap cue tampil dengan timestamp [mm:ss] dan tombol A/B/belum ditandai, saran otomatis yang bisa diubah dari awalan label (A:, B:, Pembicara 1:/2:, nama pembicara diikuti titik dua) atau usulan bergantian hanya bila jeda antar-cue minimal 0,8 detik dan cue sebelumnya sudah ditandai — dilabeli saran otomatis, periksa lagi, bukan diarisasi AI sungguhan; tombol Tandai Bergantian A/B dan Reset Tanda, ringkasan jumlah cue + total detik per pembicara + yang belum ditandai, daftar ter-update sendiri saat caption/trim berubah dan tanda pilihanmu tidak hilang selama cue-nya sama (dicocokkan dari waktu mulai + teks). Sorot pembicara aktif mengikuti cue yang sedang tampil: pane aktif berbingkai aksen warna brand kit aktif + label nama di sudut pane dekat garis pemisah, pane lain diredupkan sekitar 25% dengan label nama tetap tampil lebih redup, transisi halus sekitar 150 ms; cue belum ditandai atau tidak ada cue berarti kedua pane normal tanpa redup. Caption karaoke, hook cold-open, dan watermark brand tetap tampil di atas split. Face-tracking otomatis multi-wajah dan punch-in pada pane split belum ada — fokus manual per pembicara yang dipakai (bila keyframe wajah tersedia dari jalur lain, pane aktif mengikutinya); QA Cek sebelum export menyebut status podcast (kuning bila ada cue belum ditandai, hijau bila semua tertandai, netral bila mati) tanpa memblokir export melebihi gerbang hak lama. Belum ada caption berarti penanda giliran menunggu caption dulu, tapi toggle dan slider fokus tetap bisa diatur dan split tetap tampil. Trend Radar diperbarui dari riset 28 Des 2026 (Volume diukur 27 Des: 719 post TikTok 1–26 Des; TrendRundown Reels 27 Des; OpusClip diperbarui 23 Des; ShortsDNA Des 2026; TikTok Recap 22 Des–6 Jan; Isra Mi'raj 5 Jan 2027 per KHGT/SKB; deadline pajak estimasi AS 15 Jan 2027): format teratas diganti jadi Pin timeless advice to a dated window, Wordless/silent looping demo, Flash finished first (hasil dalam 1,5 detik), Say exactly this, Speak to both sides, Countdown best-for-last, Recap/I haven't done much (hijack 48–72 jam, Recap s.d. 6 Jan), dan First look tempat baru; format Volume 3 Des dipertahankan di bawahnya (Nobody Tells You kini 8,7×). Hook siap pakai 8 channel hanya skor ≥60, satu format uji minggu ini (jendela bertanggal), durasi 6 detik loop / 11–18 / 25–45 dengan nilai di kalimat kedua dan jaga detik 4–10. Panel baru Rapikan Ucapan (27 Des 2026): analisis caption cue di segmen terpilih mendeteksi filler bunyi Indonesia/Melayu/Inggris (eee, ee, emm, em, hmm, hm, eh, ah, oh eh, um, uh, er, erm, anu), pengulangan kata berurutan, dan dugaan retake frasa yang diulang persis (hanya saran, tidak tercentang otomatis karena berisiko); kata bermakna seperti jadi/kayak/like/gitu tidak dipotong otomatis. Tiap temuan tampil dengan timestamp, jenis, durasi potong, dan checkbox (filler+pengulangan tercentang default), ringkasan jumlah temuan + estimasi detik dihemat + durasi segmen sebelum/sesudah, tombol Analisis Ulang, dan keadaan kosong jujur bila belum ada caption atau tidak ada filler. Rentang potong memakai timestamp kata Whisper bila tersedia (dilabeli timestamp kata), selain itu perkiraan proporsional dari timing baris (dilabeli jujur), dengan pengaman maks 1,2 detik per potongan, total maks 30% durasi segmen, rentang tumpang tindih digabung, bantalan 80 ms di tepi, dan tidak menembus batas segmen. Toggle Potong filler saat preview & export default mati dan diingat di perangkat (localStorage); saat menyala preview melompati rentang tercentang, export tunggal dan batch Quick Process melompati rentang yang sama lewat mekanisme skip potong hening yang sudah ada (satu jalur klExportClip), dan kata yang dipotong hilang dari caption karaoke yang tampil/dirender; saat mati perilaku lama persis. Analisis ter-update sendiri saat caption/trim berubah, dan QA Cek sebelum export menyebut status rapikan ucapan tanpa mengubah gerbang hak. Panel baru Cover & Judul (26 Des 2026): cover/thumbnail A/B 3 varian orisinal 1080×1920 (A hook besar bawah + kotak sorot brand, B hook tengah outline tebal, C hook atas + strip bawah) dari frame saat ini/awal/tengah/akhir segmen, teks cover terpisah dari hook video (maks 60 karakter), watermark brand kit mengikuti toggle-nya, latar gradien brand berlabel jujur bila belum ada frame video, unduh terpilih atau semua sebagai JPG/PNG tanpa mengubah export video; plus Title Optimizer lokal: 5 judul siap posting maks 100 karakter dari hook + caption/transkrip segmen (Pertanyaan, Angka/Fakta hanya bila angka asli ada di sumber, Kontras, Peringatan, Janji hasil), hitungan karakter, skor transparan beralasan, label sumber, tombol Salin dan Pakai sebagai caption posting yang mengisi judul paket posting + caption Shorts Auto Upload yang sudah ada — perkiraan lokal dari teks, bukan jaminan viral, tanpa fakta/angka karangan. Perbaikan auto caption di Muse Space (bug screenshot 25 Des 2026 13:52 WITA): loader transformers.js kini berlapis — global yang sudah termuat, lalu dynamic import() seperti sebelumnya (jalur APK WebView tidak berubah), lalu cadangan fetch teks library dari jsDelivr yang diubah dari ESM menjadi script klasik window.__KL_TRANSFORMERS__ (blob URL, inline bila ditolak) karena tunnel Muse Space memblokir dynamic import() URL eksternal. Pesan gagal auto caption kini menyebut sebab sebenarnya per kategori (diblokir Space / jaringan / model / provider), error teknis mentah hanya di detail lipat Detail teknis, dan kategori Space menampilkan panduan bahwa auto caption jalan penuh di aplikasi KlipLabs APK lewat Perbarui Aplikasi plus tombol ke panelnya; caption manual/tempel transkrip tetap jalan di Space. Hook cold-open 3 detik (toggle diingat di perangkat, default menyala: hook tampil besar hanya di 3 detik pertama segmen dengan animasi pop di preview, export tunggal, dan batch lewat drawFrame yang sama, lalu hilang agar caption terbaca; mati berarti hook tampil sepanjang klip seperti hook biasa) + skor momen transparan beralasan di panel hook (0-100 dari caption segmen terpilih dan hook saat ini, breakdown 6 komponen yang jumlahnya sama dengan total, alasan konkret dan saran perbaikan, ter-update otomatis, dilabeli perkiraan lokal dari teks bukan jaminan viral) + generator 5 varian hook cold-open dari kalimat inti caption/hook sumber tanpa mengarang fakta atau angka baru (maks 60 karakter, ketuk untuk memakai) + kartu QA Cek sebelum export di panel export (video, hak, caption bukan demo, hook, skor, durasi, audio/voice-over jujur tidak terverifikasi bila browser tidak bisa memastikan, layout/preset) yang memperingatkan tanpa memblokir export melebihi syarat lama. Preset gaya caption orisinal (11 preset: Klasik Putih, Kuning Sorot, Neon Mint, Kotak Hitam, Outline Tebal, Pastel Lembut, Merah Energi, Minimal Bawah, Biru Tenang, Pink Cerah, Elegan Emas) dengan contoh mini Aa, ketuk untuk pakai, preset aktif ditandai dan diingat di perangkat (localStorage), mengatur warna teks, sorot karaoke per kata, kotak/latar caption, ketebalan/ukuran relatif font, dan outline/shadow/glow — satu jalur render drawFrame yang sama untuk preview, export tunggal, dan batch Quick Process. Brand kit tersimpan per channel: sampai 8 profil bernama (4 contoh awal Review Semua, Sportscenterltd, World of Moslem, Simple Tax Law yang bisa diedit, tidak terhubung ke akun mana pun), tambah/ubah/hapus profil, nama channel/teks watermark, warna aksen swatch + color picker, posisi watermark 4 sudut, ukuran kecil/sedang, toggle tampil di preview+export, profil aktif diingat di perangkat (localStorage, lokal saja), dan opsi sorot karaoke mengikuti warna brand (default mati). Watermark digambar di sudut terpilih tanpa menutupi caption. Library persisten My Videos / All Clips di perangkat (IndexedDB): metadata proyek tersimpan otomatis saat video dimuat dan saat export/batch selesai — nama file, durasi, ukuran, tanggal, thumbnail kecil, hook/caption, status, dan riwayat export per klip; hitungan nyata dari IndexedDB, meter penyimpanan dari navigator.storage.estimate, maks 100 entri (tertua dibuang), aksi muat ulang caption/hook ke editor, salin caption, hapus per item dan hapus semua dengan konfirmasi dua ketuk. File video TIDAK disimpan di Library (hanya metadata + thumbnail) supaya kuota HP aman — untuk render lagi, pilih file-nya lagi dari galeri. Karaoke highlight per kata di preview DAN export: kata yang sedang diucapkan menyala warna aksen gaya caption + skala halus, memakai timestamp kata Whisper bila transkripsi menyediakannya (Whisper di perangkat kini meminta timestamp per kata, ElevenLabs/OpenAI API juga), selain itu perkiraan proporsional dari timing baris — sumbernya dilabeli jujur di panel Caption, toggle sorot kata default menyala dan pilihannya diingat di perangkat. Auto caption Whisper otomatis + perapi cue, batch multi-klip, potong hening + loudness, panel konektor incl. Repliz, paste link rights-only, Auto Upload, proxy sesi, API key sesi saja, voice-over Melayu/Indonesia/Inggris, dan Perbarui Aplikasi tetap."
+  version:"2026.12.29.1150",
+  builtAt:"2026-12-29T11:50:00+08:00",
+  notes:"Panel baru B-Roll & Hook Visual (29 Des 2026): toggle B-Roll aktif default mati dan diingat di perangkat (localStorage) beserta pengaturan tiap slot; mati atau belum ada file berarti perilaku lama persis. Maks 3 file dari perangkat user (gambar jpg/png/webp dan/atau video pendek mp4/webm) hanya hidup di sesi ini lewat object URL — tidak disimpan permanen dan tidak diunggah ke server, jadi setelah reload file perlu dipilih lagi sementara pengaturannya tetap teringat; hanya file milik sendiri/berizin, tanpa stok pihak ketiga. Tiap slot: thumbnail, nama, jenis, tombol Pilih/Ganti dan Hapus, mulai 0–30 detik dari awal segmen (langkah 0,5), durasi tampil 2–5 detik (slot pertama default mulai 0 detik durasi 3 detik sebagai hook visual), mode Layar Penuh atau Kotak Kecil PiP ±38% lebar frame di sudut pilihan (kanan/kiri atas/bawah) dengan sudut membulat dan bayangan halus. Satu jalur drawFrame yang sama untuk preview, export tunggal, dan batch Quick Process: gambar zoom perlahan Ken Burns ±1,00→1,08, video B-roll diputar sinkron selama jendelanya dalam keadaan muted (audio utama/voice over tetap yang terdengar, audio B-roll tidak dicampur; video yang lebih pendek dari jendelanya diulang), fade in/out ±200 ms di tepi jendela, dan caption karaoke, hook cold-open, serta watermark brand kit tetap tampil di atas B-roll. Jendela yang tumpang tindih: item yang mulai paling akhir tampil paling atas. QA Cek sebelum export menambah item B-Roll (hijau bila aktif dan terjadwal di dalam segmen, kuning bila aktif tapi belum ada file atau jendela melewati akhir segmen, netral bila mati) tanpa memblokir export melebihi gerbang hak lama. Belum ada: B-roll otomatis dari AI/stok berlisensi, transisi selain fade, dan audio B-roll. Panel baru Podcast 2 Pembicara (28 Des 2026): toggle Mode Podcast 2 Pembicara default mati dan diingat di perangkat (localStorage) beserta nama Pembicara A/B (maks 24 karakter) dan slider fokus X/Y terpisah per pembicara (default A 30%/50%, B 70%/50%); mati berarti perilaku layout lama persis. Menyala, frame 9:16 dibagi dua pane bertumpuk (atas A, bawah B) dari video sumber yang sama dengan garis pemisah tipis, mengambil alih layout lama selama menyala dan kembali saat dimatikan, lewat jalur drawFrame yang sama untuk preview, export tunggal, batch Quick Process, dan cover. Penanda giliran bicara dari cue caption segmen terpilih: tiap cue tampil dengan timestamp [mm:ss] dan tombol A/B/belum ditandai, saran otomatis yang bisa diubah dari awalan label (A:, B:, Pembicara 1:/2:, nama pembicara diikuti titik dua) atau usulan bergantian hanya bila jeda antar-cue minimal 0,8 detik dan cue sebelumnya sudah ditandai — dilabeli saran otomatis, periksa lagi, bukan diarisasi AI sungguhan; tombol Tandai Bergantian A/B dan Reset Tanda, ringkasan jumlah cue + total detik per pembicara + yang belum ditandai, daftar ter-update sendiri saat caption/trim berubah dan tanda pilihanmu tidak hilang selama cue-nya sama (dicocokkan dari waktu mulai + teks). Sorot pembicara aktif mengikuti cue yang sedang tampil: pane aktif berbingkai aksen warna brand kit aktif + label nama di sudut pane dekat garis pemisah, pane lain diredupkan sekitar 25% dengan label nama tetap tampil lebih redup, transisi halus sekitar 150 ms; cue belum ditandai atau tidak ada cue berarti kedua pane normal tanpa redup. Caption karaoke, hook cold-open, dan watermark brand tetap tampil di atas split. Face-tracking otomatis multi-wajah dan punch-in pada pane split belum ada — fokus manual per pembicara yang dipakai (bila keyframe wajah tersedia dari jalur lain, pane aktif mengikutinya); QA Cek sebelum export menyebut status podcast (kuning bila ada cue belum ditandai, hijau bila semua tertandai, netral bila mati) tanpa memblokir export melebihi gerbang hak lama. Belum ada caption berarti penanda giliran menunggu caption dulu, tapi toggle dan slider fokus tetap bisa diatur dan split tetap tampil. Trend Radar diperbarui dari riset 28 Des 2026 (Volume diukur 27 Des: 719 post TikTok 1–26 Des; TrendRundown Reels 27 Des; OpusClip diperbarui 23 Des; ShortsDNA Des 2026; TikTok Recap 22 Des–6 Jan; Isra Mi'raj 5 Jan 2027 per KHGT/SKB; deadline pajak estimasi AS 15 Jan 2027): format teratas diganti jadi Pin timeless advice to a dated window, Wordless/silent looping demo, Flash finished first (hasil dalam 1,5 detik), Say exactly this, Speak to both sides, Countdown best-for-last, Recap/I haven't done much (hijack 48–72 jam, Recap s.d. 6 Jan), dan First look tempat baru; format Volume 3 Des dipertahankan di bawahnya (Nobody Tells You kini 8,7×). Hook siap pakai 8 channel hanya skor ≥60, satu format uji minggu ini (jendela bertanggal), durasi 6 detik loop / 11–18 / 25–45 dengan nilai di kalimat kedua dan jaga detik 4–10. Panel baru Rapikan Ucapan (27 Des 2026): analisis caption cue di segmen terpilih mendeteksi filler bunyi Indonesia/Melayu/Inggris (eee, ee, emm, em, hmm, hm, eh, ah, oh eh, um, uh, er, erm, anu), pengulangan kata berurutan, dan dugaan retake frasa yang diulang persis (hanya saran, tidak tercentang otomatis karena berisiko); kata bermakna seperti jadi/kayak/like/gitu tidak dipotong otomatis. Tiap temuan tampil dengan timestamp, jenis, durasi potong, dan checkbox (filler+pengulangan tercentang default), ringkasan jumlah temuan + estimasi detik dihemat + durasi segmen sebelum/sesudah, tombol Analisis Ulang, dan keadaan kosong jujur bila belum ada caption atau tidak ada filler. Rentang potong memakai timestamp kata Whisper bila tersedia (dilabeli timestamp kata), selain itu perkiraan proporsional dari timing baris (dilabeli jujur), dengan pengaman maks 1,2 detik per potongan, total maks 30% durasi segmen, rentang tumpang tindih digabung, bantalan 80 ms di tepi, dan tidak menembus batas segmen. Toggle Potong filler saat preview & export default mati dan diingat di perangkat (localStorage); saat menyala preview melompati rentang tercentang, export tunggal dan batch Quick Process melompati rentang yang sama lewat mekanisme skip potong hening yang sudah ada (satu jalur klExportClip), dan kata yang dipotong hilang dari caption karaoke yang tampil/dirender; saat mati perilaku lama persis. Analisis ter-update sendiri saat caption/trim berubah, dan QA Cek sebelum export menyebut status rapikan ucapan tanpa mengubah gerbang hak. Panel baru Cover & Judul (26 Des 2026): cover/thumbnail A/B 3 varian orisinal 1080×1920 (A hook besar bawah + kotak sorot brand, B hook tengah outline tebal, C hook atas + strip bawah) dari frame saat ini/awal/tengah/akhir segmen, teks cover terpisah dari hook video (maks 60 karakter), watermark brand kit mengikuti toggle-nya, latar gradien brand berlabel jujur bila belum ada frame video, unduh terpilih atau semua sebagai JPG/PNG tanpa mengubah export video; plus Title Optimizer lokal: 5 judul siap posting maks 100 karakter dari hook + caption/transkrip segmen (Pertanyaan, Angka/Fakta hanya bila angka asli ada di sumber, Kontras, Peringatan, Janji hasil), hitungan karakter, skor transparan beralasan, label sumber, tombol Salin dan Pakai sebagai caption posting yang mengisi judul paket posting + caption Shorts Auto Upload yang sudah ada — perkiraan lokal dari teks, bukan jaminan viral, tanpa fakta/angka karangan. Perbaikan auto caption di Muse Space (bug screenshot 25 Des 2026 13:52 WITA): loader transformers.js kini berlapis — global yang sudah termuat, lalu dynamic import() seperti sebelumnya (jalur APK WebView tidak berubah), lalu cadangan fetch teks library dari jsDelivr yang diubah dari ESM menjadi script klasik window.__KL_TRANSFORMERS__ (blob URL, inline bila ditolak) karena tunnel Muse Space memblokir dynamic import() URL eksternal. Pesan gagal auto caption kini menyebut sebab sebenarnya per kategori (diblokir Space / jaringan / model / provider), error teknis mentah hanya di detail lipat Detail teknis, dan kategori Space menampilkan panduan bahwa auto caption jalan penuh di aplikasi KlipLabs APK lewat Perbarui Aplikasi plus tombol ke panelnya; caption manual/tempel transkrip tetap jalan di Space. Hook cold-open 3 detik (toggle diingat di perangkat, default menyala: hook tampil besar hanya di 3 detik pertama segmen dengan animasi pop di preview, export tunggal, dan batch lewat drawFrame yang sama, lalu hilang agar caption terbaca; mati berarti hook tampil sepanjang klip seperti hook biasa) + skor momen transparan beralasan di panel hook (0-100 dari caption segmen terpilih dan hook saat ini, breakdown 6 komponen yang jumlahnya sama dengan total, alasan konkret dan saran perbaikan, ter-update otomatis, dilabeli perkiraan lokal dari teks bukan jaminan viral) + generator 5 varian hook cold-open dari kalimat inti caption/hook sumber tanpa mengarang fakta atau angka baru (maks 60 karakter, ketuk untuk memakai) + kartu QA Cek sebelum export di panel export (video, hak, caption bukan demo, hook, skor, durasi, audio/voice-over jujur tidak terverifikasi bila browser tidak bisa memastikan, layout/preset) yang memperingatkan tanpa memblokir export melebihi syarat lama. Preset gaya caption orisinal (11 preset: Klasik Putih, Kuning Sorot, Neon Mint, Kotak Hitam, Outline Tebal, Pastel Lembut, Merah Energi, Minimal Bawah, Biru Tenang, Pink Cerah, Elegan Emas) dengan contoh mini Aa, ketuk untuk pakai, preset aktif ditandai dan diingat di perangkat (localStorage), mengatur warna teks, sorot karaoke per kata, kotak/latar caption, ketebalan/ukuran relatif font, dan outline/shadow/glow — satu jalur render drawFrame yang sama untuk preview, export tunggal, dan batch Quick Process. Brand kit tersimpan per channel: sampai 8 profil bernama (4 contoh awal Review Semua, Sportscenterltd, World of Moslem, Simple Tax Law yang bisa diedit, tidak terhubung ke akun mana pun), tambah/ubah/hapus profil, nama channel/teks watermark, warna aksen swatch + color picker, posisi watermark 4 sudut, ukuran kecil/sedang, toggle tampil di preview+export, profil aktif diingat di perangkat (localStorage, lokal saja), dan opsi sorot karaoke mengikuti warna brand (default mati). Watermark digambar di sudut terpilih tanpa menutupi caption. Library persisten My Videos / All Clips di perangkat (IndexedDB): metadata proyek tersimpan otomatis saat video dimuat dan saat export/batch selesai — nama file, durasi, ukuran, tanggal, thumbnail kecil, hook/caption, status, dan riwayat export per klip; hitungan nyata dari IndexedDB, meter penyimpanan dari navigator.storage.estimate, maks 100 entri (tertua dibuang), aksi muat ulang caption/hook ke editor, salin caption, hapus per item dan hapus semua dengan konfirmasi dua ketuk. File video TIDAK disimpan di Library (hanya metadata + thumbnail) supaya kuota HP aman — untuk render lagi, pilih file-nya lagi dari galeri. Karaoke highlight per kata di preview DAN export: kata yang sedang diucapkan menyala warna aksen gaya caption + skala halus, memakai timestamp kata Whisper bila transkripsi menyediakannya (Whisper di perangkat kini meminta timestamp per kata, ElevenLabs/OpenAI API juga), selain itu perkiraan proporsional dari timing baris — sumbernya dilabeli jujur di panel Caption, toggle sorot kata default menyala dan pilihannya diingat di perangkat. Auto caption Whisper otomatis + perapi cue, batch multi-klip, potong hening + loudness, panel konektor incl. Repliz, paste link rights-only, Auto Upload, proxy sesi, API key sesi saja, voice-over Melayu/Indonesia/Inggris, dan Perbarui Aplikasi tetap."
 };
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -697,6 +697,26 @@ nav.bottom button.on .nl{display:inline}
 .pod-seg button.on{background:#121417;color:#fff}
 .pod-seg button.on.saran{background:#8a6d00}
 @media(max-width:430px){.pod-item{align-items:flex-start;flex-wrap:wrap}.pod-seg{margin-left:auto}}
+/* b-roll & hook visual (29 Des 2026) */
+.br-slots{display:grid;gap:11px;margin-top:12px}
+.br-slot{background:#f4f6f8;border:1px solid var(--line);border-radius:18px;padding:13px;min-width:0}
+.br-slot.filled{background:#fff8db;border-color:var(--y2)}
+.br-top{display:flex;gap:12px;align-items:flex-start;min-width:0}
+.br-thumb{width:74px;aspect-ratio:9/13;border-radius:12px;background:#e8edf0;display:grid;place-items:center;
+  overflow:hidden;flex:none;text-align:center;padding:6px}
+.br-thumb span{font-size:11px;font-weight:700;color:var(--dim);line-height:1.35}
+.br-thumb img,.br-thumb video{width:100%;height:100%;object-fit:cover;display:block;border-radius:9px}
+.br-meta{flex:1;min-width:0}
+.br-meta b{font-size:14.5px;display:block}
+.br-name{display:block;font-size:13px;font-weight:700;overflow-wrap:anywhere;margin-top:2px}
+.br-kind{display:block;font-size:12px;color:var(--dim);line-height:1.45;overflow-wrap:anywhere}
+.br-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;margin-top:6px}
+.br-grid>*{min-width:0}
+.br-win{font-family:var(--mono);font-size:11.5px;font-weight:600;color:#6b5600;background:#fff0bf;
+  border-radius:999px;padding:4px 11px;display:inline-block;margin:9px 0 0;overflow-wrap:anywhere}
+.br-win.over{color:#8a1f1f;background:#ffe1e1}
+.kl-qa-item.netral .ic{background:#e8edf0;color:#5b6670}
+@media(max-width:430px){.br-thumb{width:62px}.br-grid{gap:2px 12px}}
 </style>
 </head>
 <body>
@@ -1238,6 +1258,99 @@ nav.bottom button.on .nl{display:inline}
         </div>
         <div id="podcast-summary" aria-live="polite"></div>
         <div id="podcast-list" aria-live="polite"></div>
+      </div>
+
+      <div class="panel" id="broll-panel">
+        <div class="panel-head"><span class="no">BR</span><h2>B-Roll &amp; Hook Visual</h2><span class="sub">maks 3 file milikmu · sesi ini saja</span></div>
+        <p class="small mut" style="margin-top:0">Tampilkan gambar atau video pendek milikmu di atas klip pada detik yang kamu atur — misalnya <b>hook visual 3 detik</b> di awal (produk atau hasil akhir duluan, baru ceritanya), atau <b>B-roll tengah</b> untuk detail/close-up saat kamu menyebutkannya. Gambar bergerak zoom perlahan (Ken Burns halus), video B-roll diputar sinkron selama jendelanya, dan semuanya masuk-keluar dengan fade ±200&nbsp;ms. Caption karaoke, hook cold-open, dan watermark brand tetap tampil <b>di atas</b> B-roll, di preview, export tunggal, dan batch Quick Process lewat jalur render yang sama.</p>
+        <label class="switchrow"><span class="tx"><b>B-Roll aktif</b><span>Menyala: slot yang ada file-nya tampil sesuai jadwalnya. Mati (default): perilaku lama persis, tidak ada perubahan render. Toggle dan pengaturan slot diingat di perangkat ini.</span></span>
+          <span class="sw"><input type="checkbox" id="broll-on" aria-label="B-Roll aktif"><i></i></span></label>
+        <div class="note" style="margin-top:8px"><b>File hanya di sesi ini.</b> File B-roll yang kamu pilih <b>tidak disimpan permanen dan tidak diunggah ke server</b> — ia hanya hidup sebagai object URL di tab/aplikasi ini, jadi setelah reload file B-roll perlu dipilih lagi (pengaturan mulai/durasi/mode/sudutnya tetap teringat). Pakai hanya file <b>milikmu sendiri atau yang kamu punya izinnya</b>; KlipLabs tidak menyediakan stok pihak ketiga di panel ini. Audio video B-roll selalu muted — yang terdengar tetap audio utama/voice over, audio B-roll tidak dicampur.</div>
+        <div class="row mt">
+          <button type="button" class="btn" id="broll-add" style="min-height:50px">Tambah file B-roll (maks 3)</button>
+          <span class="tiny dim" style="align-self:center">atau isi per slot di bawah. Jendela yang tumpang tindih: item yang mulai paling akhir tampil paling atas.</span>
+        </div>
+        <input type="file" id="broll-file-add" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,.jpg,.jpeg,.png,.webp,.mp4,.webm" multiple hidden>
+        <input type="file" id="broll-file-one" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,.jpg,.jpeg,.png,.webp,.mp4,.webm" hidden>
+        <div id="broll-summary" aria-live="polite"></div>
+        <div class="br-slots">
+          <div class="br-slot" id="broll-slot-0">
+            <div class="br-top">
+              <div class="br-thumb" id="broll-thumb-0"><span>Belum ada file</span></div>
+              <div class="br-meta">
+                <b>B-Roll 1 · hook visual</b>
+                <span class="br-name" id="broll-name-0">Slot kosong</span>
+                <span class="br-kind" id="broll-kind-0">Gambar jpg/png/webp atau video pendek mp4/webm milikmu</span>
+                <div class="row" style="margin-top:8px">
+                  <button type="button" class="btn sm" id="broll-pick-0" style="min-height:44px">Pilih file</button>
+                  <button type="button" class="btn sm ghost danger" id="broll-del-0" style="min-height:44px" disabled>Hapus</button>
+                </div>
+              </div>
+            </div>
+            <div class="br-grid">
+              <div class="slider"><div class="top"><b>Mulai dari awal segmen</b><span class="val" id="v-broll-off-0">0,0 dtk</span></div>
+                <input type="range" id="broll-off-0" min="0" max="30" step="0.5" value="0" aria-label="B-Roll 1 mulai pada detik ke berapa dari awal segmen"></div>
+              <div class="slider"><div class="top"><b>Durasi tampil</b><span class="val" id="v-broll-dur-0">3,0 dtk</span></div>
+                <input type="range" id="broll-dur-0" min="2" max="5" step="0.5" value="3" aria-label="B-Roll 1 durasi tampil dalam detik"></div>
+              <div><label class="f" for="broll-mode-0">Mode tampil</label>
+                <select id="broll-mode-0"><option value="full">Layar Penuh</option><option value="pip">Kotak Kecil (PiP)</option></select></div>
+              <div><label class="f" for="broll-corner-0">Sudut PiP</label>
+                <select id="broll-corner-0"><option value="kanan-atas">Kanan atas</option><option value="kiri-atas">Kiri atas</option><option value="kanan-bawah">Kanan bawah</option><option value="kiri-bawah">Kiri bawah</option></select></div>
+            </div>
+            <p class="br-win" id="broll-win-0"></p>
+          </div>
+          <div class="br-slot" id="broll-slot-1">
+            <div class="br-top">
+              <div class="br-thumb" id="broll-thumb-1"><span>Belum ada file</span></div>
+              <div class="br-meta">
+                <b>B-Roll 2</b>
+                <span class="br-name" id="broll-name-1">Slot kosong</span>
+                <span class="br-kind" id="broll-kind-1">Gambar jpg/png/webp atau video pendek mp4/webm milikmu</span>
+                <div class="row" style="margin-top:8px">
+                  <button type="button" class="btn sm" id="broll-pick-1" style="min-height:44px">Pilih file</button>
+                  <button type="button" class="btn sm ghost danger" id="broll-del-1" style="min-height:44px" disabled>Hapus</button>
+                </div>
+              </div>
+            </div>
+            <div class="br-grid">
+              <div class="slider"><div class="top"><b>Mulai dari awal segmen</b><span class="val" id="v-broll-off-1">0,0 dtk</span></div>
+                <input type="range" id="broll-off-1" min="0" max="30" step="0.5" value="0" aria-label="B-Roll 2 mulai pada detik ke berapa dari awal segmen"></div>
+              <div class="slider"><div class="top"><b>Durasi tampil</b><span class="val" id="v-broll-dur-1">3,0 dtk</span></div>
+                <input type="range" id="broll-dur-1" min="2" max="5" step="0.5" value="3" aria-label="B-Roll 2 durasi tampil dalam detik"></div>
+              <div><label class="f" for="broll-mode-1">Mode tampil</label>
+                <select id="broll-mode-1"><option value="full">Layar Penuh</option><option value="pip">Kotak Kecil (PiP)</option></select></div>
+              <div><label class="f" for="broll-corner-1">Sudut PiP</label>
+                <select id="broll-corner-1"><option value="kanan-atas">Kanan atas</option><option value="kiri-atas">Kiri atas</option><option value="kanan-bawah">Kanan bawah</option><option value="kiri-bawah">Kiri bawah</option></select></div>
+            </div>
+            <p class="br-win" id="broll-win-1"></p>
+          </div>
+          <div class="br-slot" id="broll-slot-2">
+            <div class="br-top">
+              <div class="br-thumb" id="broll-thumb-2"><span>Belum ada file</span></div>
+              <div class="br-meta">
+                <b>B-Roll 3</b>
+                <span class="br-name" id="broll-name-2">Slot kosong</span>
+                <span class="br-kind" id="broll-kind-2">Gambar jpg/png/webp atau video pendek mp4/webm milikmu</span>
+                <div class="row" style="margin-top:8px">
+                  <button type="button" class="btn sm" id="broll-pick-2" style="min-height:44px">Pilih file</button>
+                  <button type="button" class="btn sm ghost danger" id="broll-del-2" style="min-height:44px" disabled>Hapus</button>
+                </div>
+              </div>
+            </div>
+            <div class="br-grid">
+              <div class="slider"><div class="top"><b>Mulai dari awal segmen</b><span class="val" id="v-broll-off-2">0,0 dtk</span></div>
+                <input type="range" id="broll-off-2" min="0" max="30" step="0.5" value="0" aria-label="B-Roll 3 mulai pada detik ke berapa dari awal segmen"></div>
+              <div class="slider"><div class="top"><b>Durasi tampil</b><span class="val" id="v-broll-dur-2">3,0 dtk</span></div>
+                <input type="range" id="broll-dur-2" min="2" max="5" step="0.5" value="3" aria-label="B-Roll 3 durasi tampil dalam detik"></div>
+              <div><label class="f" for="broll-mode-2">Mode tampil</label>
+                <select id="broll-mode-2"><option value="full">Layar Penuh</option><option value="pip">Kotak Kecil (PiP)</option></select></div>
+              <div><label class="f" for="broll-corner-2">Sudut PiP</label>
+                <select id="broll-corner-2"><option value="kanan-atas">Kanan atas</option><option value="kiri-atas">Kiri atas</option><option value="kanan-bawah">Kanan bawah</option><option value="kiri-bawah">Kiri bawah</option></select></div>
+            </div>
+            <p class="br-win" id="broll-win-2"></p>
+          </div>
+        </div>
+        <p class="tiny dim" style="margin-top:11px">Contoh pakai: slot 1 mulai 0 detik durasi 3 detik Layar Penuh berisi foto hasil akhir/produk (hook visual); slot 2 mulai di detik kamu menyebut detailnya, mode Kotak Kecil di kanan atas, supaya wajahmu tetap terlihat. Video B-roll yang lebih pendek dari jendelanya akan diulang sampai jendelanya habis. <b>Belum ada:</b> B-roll otomatis dari AI atau stok berlisensi, transisi selain fade, dan audio B-roll — ketiganya belum disediakan, jadi tidak ada tombol pura-pura untuk itu di sini.</p>
       </div>
 
       <div class="panel" id="brandkit-panel">
@@ -2730,6 +2843,293 @@ function drawPodcastSplit(c,W,H,t){
   klPodDrawLabel(c,W,H,klPodName("B"),H-lh-H*.02,
     active==="A"?0.62:0.96,accent,active==="B");
 }
+/* ================= b-roll & hook visual (29 Des 2026) =================
+   Maks 3 file milik user/berizin (gambar jpg/png/webp, video mp4/webm)
+   hanya hidup di sesi ini sebagai object URL — tidak disimpan permanen,
+   tidak diunggah ke server. Yang diingat di perangkat (localStorage,
+   preferensi non-rahasia, pola yang sama dengan podcast/brand kit)
+   hanya toggle + pengaturan slot (mulai/durasi/mode/sudut); setelah
+   reload file-nya kosong dan panel mengatakannya apa adanya.
+   Render satu jalur drawFrame untuk preview, export tunggal, dan batch:
+   gambar Ken Burns halus 1,00→1,08, video sinkron muted selama
+   jendelanya (lebih pendek dari jendela = diulang), fade ±200 ms.
+   Caption/hook/watermark digambar sesudahnya, jadi tetap di atas.
+   Jendela tumpang tindih: yang mulai paling akhir digambar paling atas.
+   Toggle mati atau tidak ada file = perilaku lama persis. */
+var KL_BROLL_KEY="kliplabs-broll-v1";
+var KL_BROLL={on:false,
+  slots:[{offset:0,dur:3,mode:"full",corner:"kanan-atas"},
+         {offset:5,dur:3,mode:"pip",corner:"kanan-atas"},
+         {offset:10,dur:3,mode:"pip",corner:"kiri-atas"}],
+  items:[null,null,null],sigShown:""};
+(function(){
+  try{
+    var raw=JSON.parse(localStorage.getItem(KL_BROLL_KEY)||"null");
+    if(raw&&typeof raw==="object"){
+      KL_BROLL.on=raw.on===true;
+      if(Array.isArray(raw.slots))raw.slots.slice(0,3).forEach(function(s,i){
+        if(!s||typeof s!=="object")return;
+        var d=KL_BROLL.slots[i];
+        if(isFinite(+s.offset))d.offset=clamp(Math.round(+s.offset*2)/2,0,30);
+        if(isFinite(+s.dur))d.dur=clamp(Math.round(+s.dur*2)/2,2,5);
+        if(s.mode==="full"||s.mode==="pip")d.mode=s.mode;
+        if(["kanan-atas","kiri-atas","kanan-bawah","kiri-bawah"].indexOf(s.corner)>=0)d.corner=s.corner;
+      });
+    }
+  }catch(e){}
+})();
+window.KL_BROLL=KL_BROLL;
+function klBrollSave(){
+  try{localStorage.setItem(KL_BROLL_KEY,JSON.stringify(
+    {on:!!KL_BROLL.on,slots:KL_BROLL.slots}))}catch(e){}
+}
+function klBrollFmt(x){return (+x).toFixed(1).replace(".",",")}
+function klBrollSegDur(){return Math.max(0,clipEnd()-clipStart())}
+function klBrollCount(){return KL_BROLL.items.filter(Boolean).length}
+KL_BROLL.sig=function(){
+  return (KL_BROLL.on?"1":"0")+":"
+    +KL_BROLL.slots.map(function(s){return s.offset+"/"+s.dur+"/"+s.mode+"/"+s.corner}).join(",")+":"
+    +KL_BROLL.items.map(function(it){return it?it.name:"-"}).join(",")+":"
+    +klBrollSegDur().toFixed(1);
+};
+KL_BROLL.qaItem=function(){
+  if(!KL_BROLL.on)return {st:"netral",t:"B-Roll mati",
+    d:"tidak ada B-roll yang dirender, export seperti biasa"};
+  var n=klBrollCount(),seg=klBrollSegDur();
+  if(!n)return {st:"warn",t:"B-Roll aktif, belum ada file",
+    d:"file B-roll perlu dipilih lagi di panel B-Roll & Hook Visual — export tetap jalan tanpa B-roll"};
+  var over=[],inside=0;
+  KL_BROLL.items.forEach(function(it,i){
+    if(!it)return;
+    var s=KL_BROLL.slots[i];
+    if(s.offset>=seg||s.offset+s.dur>seg+.001)over.push(i+1);
+    else inside++;
+  });
+  if(over.length)return {st:"warn",
+    t:"B-Roll slot "+over.join(", ")+" melewati akhir segmen",
+    d:"jendelanya berakhir setelah segmen "+klBrollFmt(seg)+" detik selesai — geser mulainya lebih awal atau pendekkan durasinya"};
+  return {st:"ok",t:"B-Roll terjadwal di dalam segmen",
+    d:inside+" file tampil sesuai jadwalnya, caption/hook/watermark tetap di atasnya"};
+};
+function klBrollCover(c,el,sw,sh,dx,dy,dw,dh,zoom){
+  var ta=dw/dh,sa=sw/sh,cw,ch;
+  if(sa>ta){ch=sh;cw=sh*ta}else{cw=sw;ch=sw/ta}
+  cw/=zoom;ch/=zoom;
+  c.drawImage(el,(sw-cw)/2,(sh-ch)/2,cw,ch,dx,dy,dw,dh);
+}
+function klBrollSyncVideo(it,localT){
+  var v=it.el;if(!v||v.readyState<1)return;
+  var dur=(v.duration&&isFinite(v.duration))?v.duration:0;
+  var want=dur>0?(localT%dur):localT;
+  if(!v.seeking&&Math.abs((v.currentTime||0)-want)>.35){
+    try{v.currentTime=want}catch(e){}
+  }
+  if((S.playing||S.exporting)&&v.paused){
+    var p=v.play();if(p&&p.catch)p.catch(function(){});
+  }else if(!S.playing&&!S.exporting&&!v.paused)v.pause();
+}
+function drawBroll(c,W,H,t){
+  var el=t-clipStart();
+  if(!KL_BROLL.on){
+    KL_BROLL.items.forEach(function(it){
+      if(it&&it.kind==="video"&&it.el&&!it.el.paused)it.el.pause()});
+    return;
+  }
+  var order=KL_BROLL.items.map(function(it,i){return {it:it,i:i,s:KL_BROLL.slots[i]}})
+    .filter(function(o){return o.it&&o.it.ready})
+    .sort(function(x,y){return (x.s.offset-y.s.offset)||(x.i-y.i)});
+  order.forEach(function(o){
+    var s=o.s,it=o.it,local=el-s.offset;
+    if(local<0||local>=s.dur){
+      if(it.kind==="video"&&it.el&&!it.el.paused)it.el.pause();
+      return;
+    }
+    var alpha=clamp(Math.min(local/.2,(s.dur-local)/.2),0,1);
+    if(alpha<=0||!it.w||!it.h)return;
+    if(it.kind==="video")klBrollSyncVideo(it,local);
+    var p=clamp(local/s.dur,0,1);
+    var zoom=it.kind==="image"?(1+.08*p):1;
+    c.save();c.globalAlpha=alpha;
+    if(s.mode==="full"){
+      klBrollCover(c,it.el,it.w,it.h,0,0,W,H,zoom);
+    }else{
+      var pw=W*.38,ph=clamp(pw*it.h/it.w,pw*.5,H*.42);
+      var mx=W*.045,x=s.corner.indexOf("kiri")===0?mx:W-mx-pw;
+      var y=s.corner.indexOf("bawah")>0?(H*.86-ph):H*.028;
+      var rad=W*.035;
+      c.shadowColor="rgba(0,0,0,.45)";c.shadowBlur=W*.03;c.shadowOffsetY=W*.012;
+      c.fillStyle="#000";rr(c,x,y,pw,ph,rad);c.fill();
+      c.shadowBlur=0;c.shadowOffsetY=0;
+      c.save();rr(c,x,y,pw,ph,rad);c.clip();
+      klBrollCover(c,it.el,it.w,it.h,x,y,pw,ph,zoom);
+      c.restore();
+      c.strokeStyle="rgba(255,255,255,.55)";c.lineWidth=Math.max(1,W*.0025);
+      rr(c,x,y,pw,ph,rad);c.stroke();
+    }
+    c.restore();
+  });
+}
+/* ---- panel B-Roll: thumbnail, jadwal, pilih/ganti/hapus ---- */
+function klBrollPaintRange(el){
+  if(typeof paintRange==="function"){paintRange(el);return}
+  var p=(el.value-el.min)/Math.max(.0001,(el.max-el.min))*100;
+  el.style.setProperty("--fill",p+"%");
+}
+function klBrollRender(){
+  var tg=$("broll-on");if(tg)tg.checked=!!KL_BROLL.on;
+  var seg=klBrollSegDur(),n=klBrollCount();
+  var sum=$("broll-summary");
+  if(sum){
+    if(!KL_BROLL.on)sum.innerHTML='<div class="note" style="margin-top:12px"><b>B-Roll mati.</b> '
+      +(n?n+" file sudah dipilih di sesi ini, tapi tidak dirender selama toggle mati. "
+         :"Belum ada file yang dipilih. ")
+      +'Preview dan export berjalan persis seperti sebelumnya.</div>';
+    else if(!n)sum.innerHTML='<div class="note" style="margin-top:12px"><b>B-Roll aktif, tapi belum ada file — file B-roll perlu dipilih lagi.</b> '
+      +'Pengaturan slot di bawah tetap teringat dari sebelumnya; pilih file milikmu untuk mengisinya. Export tetap jalan tanpa B-roll selama slotnya kosong.</div>';
+    else sum.innerHTML='<div class="note ok-note" style="margin-top:12px"><b>B-Roll aktif: '+n+' dari maks 3 file terjadwal.</b> '
+      +'Geser preview ke detik jendelanya untuk melihatnya; caption, hook, dan watermark tetap di atasnya.</div>';
+  }
+  KL_BROLL.slots.forEach(function(s,i){
+    var it=KL_BROLL.items[i];
+    var card=$("broll-slot-"+i);if(card)card.className="br-slot"+(it?" filled":"");
+    var thumb=$("broll-thumb-"+i);
+    if(thumb&&thumb._brItem!==it){
+      thumb._brItem=it;thumb.innerHTML="";
+      if(it)thumb.appendChild(it.el);
+      else thumb.innerHTML="<span>Belum ada file</span>";
+    }
+    var nm=$("broll-name-"+i),kd=$("broll-kind-"+i);
+    if(nm)nm.textContent=it?it.name:"Slot kosong";
+    if(kd)kd.textContent=it
+      ?((it.kind==="image"?"Gambar":"Video (muted)")+" · "+(it.w&&it.h?it.w+"×"+it.h+" · ":"")
+        +(typeof fmtSize==="function"&&it.size?fmtSize(it.size)+" · ":"")+"sesi ini saja")
+      :"Gambar jpg/png/webp atau video pendek mp4/webm milikmu";
+    var pick=$("broll-pick-"+i),del=$("broll-del-"+i);
+    if(pick)pick.textContent=it?"Ganti":"Pilih file";
+    if(del)del.disabled=!it;
+    var off=$("broll-off-"+i),dur=$("broll-dur-"+i),
+        mode=$("broll-mode-"+i),corner=$("broll-corner-"+i);
+    if(off&&document.activeElement!==off){off.value=s.offset;klBrollPaintRange(off)}
+    if(dur&&document.activeElement!==dur){dur.value=s.dur;klBrollPaintRange(dur)}
+    if(mode&&document.activeElement!==mode)mode.value=s.mode;
+    if(corner){if(document.activeElement!==corner)corner.value=s.corner;
+      corner.disabled=s.mode!=="pip"}
+    var vo=$("v-broll-off-"+i),vd=$("v-broll-dur-"+i),win=$("broll-win-"+i);
+    if(vo)vo.textContent=klBrollFmt(s.offset)+" dtk";
+    if(vd)vd.textContent=klBrollFmt(s.dur)+" dtk";
+    if(win){
+      var over=s.offset>=seg||s.offset+s.dur>seg+.001;
+      win.className="br-win"+(over?" over":"");
+      win.textContent="Tampil "+klBrollFmt(s.offset)+"–"+klBrollFmt(s.offset+s.dur)
+        +" dtk dari awal segmen ("+klBrollFmt(seg)+" dtk) · "
+        +(s.mode==="full"?"Layar Penuh":"Kotak Kecil "+s.corner.replace("-"," "))
+        +(s.offset===0?" · hook visual":"")
+        +(over?" · melewati akhir segmen":"");
+    }
+  });
+  KL_BROLL.sigShown=KL_BROLL.sig();
+}
+function klBrollClear(i,quiet){
+  var it=KL_BROLL.items[i];if(!it)return;
+  if(it.kind==="video"&&it.el){try{it.el.pause()}catch(e){}}
+  try{URL.revokeObjectURL(it.url)}catch(e){}
+  KL_BROLL.items[i]=null;
+  if(!quiet){klBrollRender();toast("B-Roll "+(i+1)+" dihapus dari sesi ini")}
+}
+function klBrollSetFile(i,file){
+  if(!file)return false;
+  var type=file.type||"",name=file.name||"file-b-roll";
+  var ext=(name.split(".").pop()||"").toLowerCase();
+  var kind="";
+  if(type.indexOf("image/")===0||["jpg","jpeg","png","webp"].indexOf(ext)>=0)kind="image";
+  else if(type.indexOf("video/")===0||["mp4","webm"].indexOf(ext)>=0)kind="video";
+  if(!kind||(kind==="image"&&type&&["image/jpeg","image/png","image/webp"].indexOf(type)<0)
+     ||(kind==="video"&&type&&["video/mp4","video/webm"].indexOf(type)<0)){
+    toast("File "+name+" tidak dipakai — B-roll hanya gambar jpg/png/webp atau video mp4/webm");
+    return false;
+  }
+  klBrollClear(i,true);
+  var url=URL.createObjectURL(file);
+  var it={name:name,kind:kind,url:url,size:file.size||0,ready:false,w:0,h:0,el:null};
+  if(kind==="image"){
+    var img=document.createElement("img");
+    img.alt="";img.src=url;
+    img.onload=function(){it.w=img.naturalWidth;it.h=img.naturalHeight;
+      it.ready=!!(it.w&&it.h);klBrollRender()};
+    img.onerror=function(){toast("Gambar "+name+" tidak terbaca browser ini");klBrollClear(i)};
+    it.el=img;
+  }else{
+    var v=document.createElement("video");
+    v.muted=true;v.playsInline=true;v.loop=true;v.preload="auto";v.src=url;
+    v.setAttribute("muted","");v.setAttribute("playsinline","");
+    v.onloadedmetadata=function(){it.w=v.videoWidth;it.h=v.videoHeight;
+      it.ready=!!(it.w&&it.h);klBrollRender()};
+    v.onerror=function(){toast("Video "+name+" tidak terbaca browser ini — coba mp4 H.264 atau webm");klBrollClear(i)};
+    it.el=v;
+  }
+  KL_BROLL.items[i]=it;
+  klBrollRender();
+  return true;
+}
+(function(){
+  var tg=$("broll-on");
+  if(tg)tg.addEventListener("change",function(){
+    KL_BROLL.on=!!tg.checked;klBrollSave();klBrollRender();
+    if(window.KL_HOOK_QA)KL_HOOK_QA.refresh(true);
+    toast(KL_BROLL.on
+      ?(klBrollCount()?"B-Roll aktif — tampil sesuai jadwal slotnya"
+                      :"B-Roll aktif — pilih file milikmu dulu, slotnya masih kosong")
+      :"B-Roll mati — preview & export seperti biasa");
+  });
+  var addBtn=$("broll-add"),addIn=$("broll-file-add"),oneIn=$("broll-file-one");
+  var targetSlot=0;
+  if(addBtn&&addIn)addBtn.onclick=function(){
+    if(klBrollCount()>=3){toast("Sudah 3 file B-roll — hapus atau ganti satu slot dulu");return}
+    addIn.value="";addIn.click();
+  };
+  if(addIn)addIn.addEventListener("change",function(){
+    var files=Array.prototype.slice.call(addIn.files||[]),added=0;
+    files.forEach(function(f){
+      var empty=KL_BROLL.items.indexOf(null);
+      if(empty<0)return;
+      if(klBrollSetFile(empty,f))added++;
+    });
+    if(added)toast(added+" file B-roll masuk sesi ini — atur jadwalnya di slot masing-masing");
+    else if(files.length&&klBrollCount()>=3)toast("Sudah 3 file B-roll — hapus atau ganti satu slot dulu");
+    if(window.KL_HOOK_QA)KL_HOOK_QA.refresh(true);
+  });
+  if(oneIn)oneIn.addEventListener("change",function(){
+    var f=(oneIn.files||[])[0];
+    if(f&&klBrollSetFile(targetSlot,f))
+      toast("B-Roll "+(targetSlot+1)+" terisi: "+f.name+" (sesi ini saja)");
+    if(window.KL_HOOK_QA)KL_HOOK_QA.refresh(true);
+  });
+  KL_BROLL.slots.forEach(function(s,i){
+    var pick=$("broll-pick-"+i),del=$("broll-del-"+i);
+    if(pick&&oneIn)pick.onclick=function(){targetSlot=i;oneIn.value="";oneIn.click()};
+    if(del)del.onclick=function(){klBrollClear(i);
+      if(window.KL_HOOK_QA)KL_HOOK_QA.refresh(true)};
+    var off=$("broll-off-"+i),dur=$("broll-dur-"+i),
+        mode=$("broll-mode-"+i),corner=$("broll-corner-"+i);
+    if(off)off.addEventListener("input",function(){
+      s.offset=clamp(Math.round((+off.value)*2)/2,0,30);
+      klBrollPaintRange(off);klBrollSave();klBrollRender()});
+    if(dur)dur.addEventListener("input",function(){
+      s.dur=clamp(Math.round((+dur.value)*2)/2,2,5);
+      klBrollPaintRange(dur);klBrollSave();klBrollRender()});
+    if(mode)mode.addEventListener("change",function(){
+      s.mode=mode.value==="pip"?"pip":"full";
+      klBrollSave();klBrollRender();
+      toast("B-Roll "+(i+1)+": "+(s.mode==="full"?"Layar Penuh":"Kotak Kecil (PiP)"))});
+    if(corner)corner.addEventListener("change",function(){
+      s.corner=corner.value;klBrollSave();klBrollRender()});
+  });
+  klBrollRender();
+  /* label jendela mengikuti trim segmen yang berubah */
+  setInterval(function(){
+    if(KL_BROLL.sig()!==KL_BROLL.sigShown)klBrollRender();
+  },900);
+})();
 function drawLayout(c,W,H,t){
   var fx=($("fx").value)/100,fy=($("fy").value)/100,zoom=($("zoom").value)/100;
   c.fillStyle="#101014";c.fillRect(0,0,W,H);
@@ -2904,6 +3304,7 @@ function drawFrame(c,W,H,t,opts){
   opts=opts||{};
   if(S.source==="demo")drawDemo(t);
   drawLayout(c,W,H,t);
+  if(!opts.cover)drawBroll(c,W,H,t);
   if(!opts.cover){drawCaption(c,W,H,t);drawHook(c,W,H,t)}
   drawBrand(c,W,H);
   if(opts.safe)drawSafe(c,W,H);
@@ -6043,7 +6444,7 @@ var TOOLS=[
  ["Subtitle Presets","Cut & Edit Clips","","Jalan di HP","studio","caption-panel","11 preset gaya caption orisinal (Klasik Putih sampai Elegan Emas), ketuk untuk pakai, tersimpan di perangkat, sama di preview/export/batch."],
  ["Brand Kit","Cut & Edit Clips","BARU","Jalan di HP","studio","brandkit-panel","Profil brand kit tersimpan per channel (maks 8): watermark, warna aksen, posisi 4 sudut, ukuran, toggle tampil — lokal di perangkat."],
  ["Auto Pilot","Cut & Edit Clips","BARU","Rancang di HP","pilot","","Workflow channel milikmu: trigger, filter, resep, branch skor, Auto Upload atau kotak tinjau."],
- ["B-roll Studio","Cut & Edit Clips","BARU","Butuh server/AI","","","B-roll berlisensi Pexels/Pixabay disiapkan Muse dengan aturan sumber tidak diulang 14 hari, lalu file-nya kamu muat ke Studio."],
+ ["B-roll Studio","Cut & Edit Clips","BARU","Jalan di HP","studio","broll-panel","Panel B-Roll & Hook Visual: maks 3 file gambar/video milikmu di sesi ini (tidak disimpan permanen, tidak diunggah), jadwal mulai/durasi per slot, Layar Penuh atau Kotak Kecil PiP 4 sudut, Ken Burns + fade, video muted sinkron — sama di preview, export, dan batch. B-roll otomatis AI/stok berlisensi belum ada."],
  ["Motion Graphic","AI Creation","BARU","Sebagian jalan","studio","","Hook, karaoke, dan cover bergerak sudah jalan; motion graphic penuh lewat Remotion di mesin Muse."],
  ["Content Creator","AI Creation","VIRAL","Butuh server/AI","","","Topik jadi video utuh memakai pipeline Muse (naskah, suara, Remotion). Di HP, Trend Radar dan generator hook-nya sudah jalan untuk menyiapkan topiknya."],
  ["Story Studio","AI Creation","BARU","Butuh server/AI","","","Cerita vertikal dengan narasi disiapkan Muse; voice over dan caption-nya bisa kamu rapikan di Studio."],
@@ -10387,6 +10788,7 @@ function klExportQaItems(score){
   else items.push({st:"warn",t:"Audio tidak terverifikasi",d:"browser tidak bisa memastikan track audio video ini — dengarkan preview-nya"});
   if(window.KL_RAPIKAN&&KL_RAPIKAN.qaItem)items.push(KL_RAPIKAN.qaItem());
   if(window.KL_PODCAST&&KL_PODCAST.qaItem)items.push(KL_PODCAST.qaItem());
+  if(window.KL_BROLL&&KL_BROLL.qaItem)items.push(KL_BROLL.qaItem());
   var lay=(typeof LAYOUTS!=="undefined")?LAYOUTS.filter(function(l){return l.id===S.layout})[0]:null;
   items.push({st:"ok",t:"Layout & preset caption terpilih",
     d:(lay?lay.nm:S.layout)+" · "+(S.style?S.style.nm:"preset bawaan")});
@@ -10411,8 +10813,8 @@ function klRenderScore(score){
 function klRenderQa(score){
   var box=$("export-qa");if(!box)return;
   var items=klExportQaItems(score);
-  var bad=items.filter(function(i){return i.st!=="ok"}).length;
-  var icon={ok:"✓",warn:"⚠",bad:"✕"};
+  var bad=items.filter(function(i){return i.st==="warn"||i.st==="bad"}).length;
+  var icon={ok:"✓",warn:"⚠",bad:"✕",netral:"–"};
   box.innerHTML='<h3>Cek sebelum export</h3>'
     +'<div class="kl-qa-sum '+(bad?"warn":"ok")+'">'+(bad?("Ada "+bad+" hal perlu dicek"):"Siap export")+'</div>'
     +'<p class="tiny dim" style="margin:3px 0 0">Checklist otomatis ini hanya memperingatkan — export tidak diblokir melebihi syarat lama (pernyataan hak).</p>'
@@ -10429,7 +10831,8 @@ function klSig(){
     S.source,S.fileReady?1:0,S.loadError?1:0,$("rights").checked?1:0,
     (typeof AU!=="undefined"?AU.voName:""),S.layout,S.style?S.style.id:"",
     (window.KL_RAPIKAN&&KL_RAPIKAN.sig)?KL_RAPIKAN.sig():"",
-    (window.KL_PODCAST&&KL_PODCAST.sig)?KL_PODCAST.sig():""].join("|");
+    (window.KL_PODCAST&&KL_PODCAST.sig)?KL_PODCAST.sig():"",
+    (window.KL_BROLL&&KL_BROLL.sig)?KL_BROLL.sig():""].join("|");
 }
 function klHookQaRefresh(force){
   var sig=klSig();
